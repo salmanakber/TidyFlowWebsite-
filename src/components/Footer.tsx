@@ -136,6 +136,9 @@ export default function Footer({ language }: FooterProps) {
               <Link href="/commercial-cleaning-software" className="hover:text-brand-amber transition-colors">
                 {getSeoLandingNavLabel("commercial-cleaning-software", language)}
               </Link>
+              <Link href="/best-commercial-cleaning-software" className="hover:text-brand-amber transition-colors">
+                Best commercial cleaning software
+              </Link>
               <Link href="/cleaning-scheduling-software" className="hover:text-brand-amber transition-colors">
                 {getSeoLandingNavLabel("cleaning-scheduling-software", language)}
               </Link>

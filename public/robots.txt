@@ -15,8 +15,9 @@ Allow: /features
 Allow: /pricing
 Allow: /integrations
 
-# Language is cookie-based; do not treat query variants as separate pages
-# (middleware 301s ?lang= to the clean canonical URL)
+# UI language uses ?lang= (and a cookie). Those query variants are noindexed
+# and canonicalize to the clean English URL — do not treat them as separate
+# indexable pages. The sitemap lists English URLs only.
 
 # RSS is a feed, not a sitemap — list only the XML sitemap here
 Sitemap: https://tidyflowapp.com/sitemap.xml

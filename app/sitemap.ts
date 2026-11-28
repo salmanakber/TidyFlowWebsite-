@@ -1,30 +1,34 @@
 /**
- * Sitemap includes language variants (?lang=) for marketing pages so
- * each locale can rank. Blog articles stay English canonical URLs.
+ * Sitemap lists English clean URLs only.
+ * ?lang= variants remain usable for UI but are noindexed and must not be discovered here.
  */
 
 import type { MetadataRoute } from "next";
 import { NEW_FEATURE_SLUGS } from "@/src/content/newFeatures";
 import { SEO_LANDING_SLUGS } from "@/src/content/seoLandings/registry";
 import { getAllPosts } from "@/src/content/blogPosts";
-import { SEO_LANGUAGE_CODES, localizedUrl } from "@/src/utils/seo";
+import { canonicalUrl } from "@/src/utils/seo";
 
 function entry(
   path: string,
-  lang: string,
   priority: number,
-  changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"]
+  changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"],
+  lastModified?: Date
 ): MetadataRoute.Sitemap[number] {
   return {
-    url: localizedUrl(path, lang),
-    lastModified: new Date(),
+    url: canonicalUrl(path),
+    lastModified: lastModified ?? new Date(),
     changeFrequency,
-    priority: lang === "en" ? priority : Math.max(0.4, priority - 0.15),
+    priority,
   };
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const corePaths: { path: string; priority: number; freq: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
+  const corePaths: {
+    path: string;
+    priority: number;
+    freq: MetadataRoute.Sitemap[number]["changeFrequency"];
+  }[] = [
     { path: "/", priority: 1.0, freq: "weekly" },
     { path: "/features", priority: 0.9, freq: "monthly" },
     { path: "/whats-new", priority: 0.9, freq: "weekly" },
@@ -48,13 +52,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  const localized: MetadataRoute.Sitemap = corePaths.flatMap(({ path, priority, freq }) =>
-    SEO_LANGUAGE_CODES.map((lang) => entry(path, lang, priority, freq))
+  const core: MetadataRoute.Sitemap = corePaths.map(({ path, priority, freq }) =>
+    entry(path, priority, freq)
   );
 
   const posts: MetadataRoute.Sitemap = getAllPosts().map((post) =>
-    entry(`/blog/${post.slug}`, "en", 0.7, "monthly")
+    entry(`/blog/${post.slug}`, 0.7, "monthly")
   );
 
-  return [...localized, ...posts];
+  const englishOnlyGuides: MetadataRoute.Sitemap = [
+    entry("/best-commercial-cleaning-software", 0.85, "monthly", new Date("2026-11-28")),
+  ];
+
+  return [...core, ...posts, ...englishOnlyGuides];
 }

@@ -2,7 +2,7 @@
 
 export const homeStripI18n: Record<string, Record<string, string>> = {
   en: {
-    reviewOnCapterra: "on Capterra",
+    reviewOnCapterra: "Capterra",
     reviewOnG2: "on G2 Crowd",
     trustedOperators: "Trusted by cleaning companies and facilities teams worldwide.",
     trustedByEyebrow: "Built for real cleaning operations",
@@ -44,7 +44,7 @@ export const homeStripI18n: Record<string, Record<string, string>> = {
     blogEnglishNote: "This article is published in English.",
   },
   pt: {
-    reviewOnCapterra: "no Capterra",
+    reviewOnCapterra: "Capterra",
     reviewOnG2: "no G2 Crowd",
     trustedOperators: "Empresas de limpeza e equipes de facilities confiam no TidyFlow.",
     trustedByEyebrow: "Feito para operações reais de limpeza",
@@ -91,7 +91,7 @@ export const homeStripI18n: Record<string, Record<string, string>> = {
     blogEnglishNote: "Este artigo está publicado em inglês.",
   },
   es: {
-    reviewOnCapterra: "en Capterra",
+    reviewOnCapterra: "Capterra",
     reviewOnG2: "en G2 Crowd",
     trustedOperators: "Empresas de limpieza y equipos de facilities confían en TidyFlow.",
     trustedByEyebrow: "Hecho para operaciones reales de limpieza",
@@ -138,7 +138,7 @@ export const homeStripI18n: Record<string, Record<string, string>> = {
     blogEnglishNote: "Este artículo está publicado en inglés.",
   },
   ar: {
-    reviewOnCapterra: "على Capterra",
+    reviewOnCapterra: "Capterra",
     reviewOnG2: "على G2 Crowd",
     trustedOperators: "تثق به شركات التنظيف وفرق المرافق حول العالم.",
     trustedByEyebrow: "مصمم لعمليات تنظيف حقيقية",
@@ -185,7 +185,7 @@ export const homeStripI18n: Record<string, Record<string, string>> = {
     blogEnglishNote: "نُشر هذا المقال بالإنجليزية.",
   },
   cn: {
-    reviewOnCapterra: "来自 Capterra",
+    reviewOnCapterra: "Capterra",
     reviewOnG2: "来自 G2 Crowd",
     trustedOperators: "保洁公司与设施团队都在使用 TidyFlow。",
     trustedByEyebrow: "为真实保洁作业打造",
@@ -231,7 +231,7 @@ export const homeStripI18n: Record<string, Record<string, string>> = {
     blogEnglishNote: "本文以英文发布。",
   },
   fr: {
-    reviewOnCapterra: "sur Capterra",
+    reviewOnCapterra: "Capterra",
     reviewOnG2: "sur G2 Crowd",
     trustedOperators: "Des entreprises de nettoyage et équipes facilities nous font confiance.",
     trustedByEyebrow: "Conçu pour de vraies opérations de nettoyage",
@@ -278,7 +278,7 @@ export const homeStripI18n: Record<string, Record<string, string>> = {
     blogEnglishNote: "Cet article est publié en anglais.",
   },
   de: {
-    reviewOnCapterra: "auf Capterra",
+    reviewOnCapterra: "Capterra",
     reviewOnG2: "auf G2 Crowd",
     trustedOperators: "Reinigungsunternehmen und Facility-Teams vertrauen auf TidyFlow.",
     trustedByEyebrow: "Für echte Reinigungsbetriebe gebaut",
@@ -325,7 +325,7 @@ export const homeStripI18n: Record<string, Record<string, string>> = {
     blogEnglishNote: "Dieser Artikel ist auf Englisch veröffentlicht.",
   },
   pl: {
-    reviewOnCapterra: "na Capterra",
+    reviewOnCapterra: "Capterra",
     reviewOnG2: "na G2 Crowd",
     trustedOperators: "Firmy sprzątające i zespoły facilities ufają TidyFlow.",
     trustedByEyebrow: "Stworzone do prawdziwych operacji sprzątania",
@@ -372,7 +372,7 @@ export const homeStripI18n: Record<string, Record<string, string>> = {
     blogEnglishNote: "Ten artykuł jest opublikowany po angielsku.",
   },
   no: {
-    reviewOnCapterra: "på Capterra",
+    reviewOnCapterra: "Capterra",
     reviewOnG2: "på G2 Crowd",
     trustedOperators: "Rengjøringsbedrifter og facility-team stoler på TidyFlow.",
     trustedByEyebrow: "Bygget for ekte rengjøringsdrift",
@@ -419,7 +419,7 @@ export const homeStripI18n: Record<string, Record<string, string>> = {
     blogEnglishNote: "Denne artikkelen er publisert på engelsk.",
   },
   sv: {
-    reviewOnCapterra: "på Capterra",
+    reviewOnCapterra: "Capterra",
     reviewOnG2: "på G2 Crowd",
     trustedOperators: "Städföretag och facility-team litar på TidyFlow.",
     trustedByEyebrow: "Byggt för riktig städdrift",
@@ -466,7 +466,7 @@ export const homeStripI18n: Record<string, Record<string, string>> = {
     blogEnglishNote: "Den här artikeln är publicerad på engelska.",
   },
   it: {
-    reviewOnCapterra: "su Capterra",
+    reviewOnCapterra: "Capterra",
     reviewOnG2: "su G2 Crowd",
     trustedOperators: "Imprese di pulizie e team facility si affidano a TidyFlow.",
     trustedByEyebrow: "Pensato per operazioni di pulizia reali",

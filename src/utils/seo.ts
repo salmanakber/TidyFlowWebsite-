@@ -70,13 +70,21 @@ export function getExtraPageSeo(
   return pack[resolveSeoLanguage(language)] || pack.en;
 }
 
-/** Self-canonical URL for a language. English stays clean; others use ?lang=. */
+/**
+ * User-facing locale URL. English stays clean; other UI langs use ?lang=.
+ * These variants are UX-only — they are noindexed and canonicalize to English.
+ */
 export function localizedUrl(canonicalPath: string, language: string): string {
   const resolved = resolveSeoLanguage(language);
   const path = canonicalPath === "/" ? "" : canonicalPath;
   const base = `${SITE_URL}${path}` || SITE_URL;
   if (resolved === "en") return base;
   return `${base}?lang=${resolved}`;
+}
+
+/** Indexable canonical — always the clean English URL (never ?lang=). */
+export function canonicalUrl(canonicalPath: string): string {
+  return localizedUrl(canonicalPath, "en");
 }
 
 function metadataShell(options: {
@@ -88,12 +96,11 @@ function metadataShell(options: {
   includeSiteVerification?: boolean;
 }) {
   const resolved = resolveSeoLanguage(options.language);
-  const canonical = localizedUrl(options.canonicalPath, resolved);
+  const isLangVariant = resolved !== "en";
+  // Always consolidate indexing onto the clean English URL.
+  const canonical = canonicalUrl(options.canonicalPath);
   const htmlLang = getHtmlLang(resolved);
   const ogLocale = htmlLang.replace("-", "_");
-  const alternateLocales = Object.values(HREFLANG_MAP)
-    .map((h) => h.replace("-", "_"))
-    .filter((h) => h !== ogLocale);
   const keywordList = options.keywords.split(",").map((k) => k.trim()).filter(Boolean);
 
   return {
@@ -112,10 +119,10 @@ function metadataShell(options: {
       telephone: false,
     },
     robots: {
-      index: true,
+      index: !isLangVariant,
       follow: true,
       googleBot: {
-        index: true,
+        index: !isLangVariant,
         follow: true,
         "max-image-preview": "large" as const,
         "max-snippet": -1,
@@ -133,7 +140,6 @@ function metadataShell(options: {
       title: options.title,
       description: options.description,
       locale: ogLocale,
-      alternateLocale: alternateLocales,
       images: [
         {
           url: OG_IMAGE,
@@ -204,15 +210,16 @@ export function pathForPage(pageId: string): string {
   return `/${pageId}`;
 }
 
-/** hreflang: English = clean URL, other languages = ?lang= code. */
+/**
+ * hreflang: only English + x-default on the clean URL.
+ * Do not advertise ?lang= variants — they are noindexed UX locales.
+ */
 export function buildAlternateLanguages(canonicalPath: string): Record<string, string> {
-  const languages: Record<string, string> = {
-    "x-default": localizedUrl(canonicalPath, "en"),
+  const clean = canonicalUrl(canonicalPath);
+  return {
+    "x-default": clean,
+    en: clean,
   };
-  Object.keys(HREFLANG_MAP).forEach((code) => {
-    languages[HREFLANG_MAP[code]] = localizedUrl(canonicalPath, code);
-  });
-  return languages;
 }
 
 /** Generic Next metadata for dynamic marketing pages with full multilingual alternates. */
@@ -273,16 +280,21 @@ function injectJsonLd(id: string, data: object) {
 
 export function applySeoMeta(meta: SeoMeta, language: string): void {
   const resolved = resolveSeoLanguage(language);
-  const canonical = localizedUrl(meta.canonicalPath, resolved);
+  const queryLang = new URLSearchParams(window.location.search).get("lang");
+  const isLangVariant = Boolean(queryLang && queryLang !== "en" && byLang[queryLang]);
+  const canonical = canonicalUrl(meta.canonicalPath);
   const htmlLang = getHtmlLang(resolved);
   const alternates = buildAlternateLanguages(meta.canonicalPath);
+  const robots = isLangVariant
+    ? "noindex, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 
   document.title = meta.title;
   document.documentElement.lang = htmlLang;
 
   setMeta("description", meta.description);
   setMeta("keywords", meta.keywords);
-  setMeta("robots", "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
+  setMeta("robots", robots);
   setMeta("author", "TidyFlow");
   setMeta("application-name", "TidyFlow");
 
@@ -337,7 +349,7 @@ export function applySeoMeta(meta: SeoMeta, language: string): void {
       priceCurrency: "USD",
       offerCount: 3,
       description: "14-day free trial · Startup from $25/month · Standard $79 · Premium $149",
-      url: localizedUrl("/pricing", resolved),
+      url: canonicalUrl("/pricing"),
     },
     featureList: [
       "Offline field app",
@@ -361,7 +373,7 @@ export function applySeoMeta(meta: SeoMeta, language: string): void {
     name: "TidyFlow",
     url: SITE_URL,
     description: meta.description,
-    inLanguage: Object.values(HREFLANG_MAP),
+    inLanguage: ["en"],
     potentialAction: {
       "@type": "SearchAction",
       target: `${SITE_URL}/documentation?q={search_term_string}`,

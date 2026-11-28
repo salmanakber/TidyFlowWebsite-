@@ -16,9 +16,9 @@ const SUPPORTED_LANGS = new Set([
 ]);
 
 /**
- * Keep ?lang=pt (etc.) as real, indexable pages so each language has its
- * own title/description/hreflang URL. Persist language on the request and cookie.
- * English stays on the clean URL (no ?lang=en).
+ * Persist UI language from ?lang= onto the request header + cookie.
+ * These variants are for the interface only — metadata noindexes them and
+ * canonicalizes to the clean English URL. English stays on the clean path.
  */
 export function middleware(request: NextRequest) {
   const { searchParams } = request.nextUrl;

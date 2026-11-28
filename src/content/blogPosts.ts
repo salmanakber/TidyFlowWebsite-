@@ -648,6 +648,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "10 min read",
     author: "TidyFlow Operations Team",
     relatedSolutions: [
+      { href: "/best-commercial-cleaning-software", label: "Best commercial cleaning software (2026)" },
       { href: "/cleaning-company-software", label: "Cleaning company software" },
       { href: "/offline-cleaning-software", label: "Offline cleaning software" },
       { href: "/cleaning-payroll-software", label: "Cleaning payroll software" },
@@ -659,7 +660,7 @@ export const BLOG_POSTS: BlogPost[] = [
         paragraphs: [
           "Many cleaning companies choose software by counting checkboxes. In practice, the best platform is the one that matches how your team actually works from first job assignment to payroll export.",
           "Before demos, map your current process for scheduling, cleaner check-ins, quality proof, and payroll approvals. If a tool creates extra handoffs at any of those stages, total admin time will rise even if the product looks modern.",
-          "Write the path for one commercial site: who assigns the job, how the cleaner clocks in, what checklist and photos are required, who approves hours, and how the client gets proof. Score every vendor against that path — or start from our [cleaning company software](/cleaning-company-software) overview.",
+          "Write the path for one commercial site: who assigns the job, how the cleaner clocks in, what checklist and photos are required, who approves hours, and how the client gets proof. Score every vendor against that path — then compare nine tools in our [best commercial cleaning software](/best-commercial-cleaning-software) guide, or start from our [cleaning company software](/cleaning-company-software) overview.",
         ],
       },
       {

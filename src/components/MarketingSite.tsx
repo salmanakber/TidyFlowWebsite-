@@ -165,17 +165,17 @@ function LocalReviewBadges({ language }: { language: string }) {
     <div className="space-y-5">
       <div className="flex flex-wrap gap-3 items-center">
         <div className="flex items-center gap-2.5 bg-slate-900/50 border border-slate-800 px-5 py-3 rounded-2xl backdrop-blur-sm">
-          <div className="flex text-brand-amber gap-0.5">
+          <div className="flex text-brand-amber gap-0.5" aria-hidden>
             {[...Array(5)].map((_, i) => (
               <Star key={i} size={15} fill="currentColor" className="stroke-none" />
             ))}
           </div>
           <div className="text-sm text-slate-300 font-medium">
-            <span className="text-white font-bold">4.8 / 5</span> {mt("reviewOnCapterra")}
+            <span className="text-white font-bold">{mt("reviewOnCapterra")}</span>
           </div>
         </div>
         <div className="flex items-center gap-2.5 bg-slate-900/50 border border-slate-800 px-5 py-3 rounded-2xl backdrop-blur-sm">
-          <div className="flex text-brand-amber gap-0.5">
+          <div className="flex text-brand-amber gap-0.5" aria-hidden>
             {[...Array(5)].map((_, i) => (
               <Star key={i} size={15} fill="currentColor" className="stroke-none" />
             ))}
@@ -277,6 +277,16 @@ function LocalSolutionsBand({ language }: { language: string }) {
             <h2 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white tracking-tight">
               {mt("solutionsHeading")}
             </h2>
+            <p className="text-sm text-slate-400 leading-relaxed">
+              Comparing vendors? Read our{" "}
+              <Link
+                href="/best-commercial-cleaning-software"
+                className="text-brand-amber hover:text-amber-300 font-semibold"
+              >
+                best commercial cleaning software
+              </Link>{" "}
+              guide for 2026.
+            </p>
           </div>
           <Link href="/features" className="text-sm font-semibold text-brand-amber hover:text-amber-300 inline-flex items-center gap-1.5">
             {mt("solutionsSeeAll")} <ArrowRight size={15} />

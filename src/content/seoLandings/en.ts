@@ -283,7 +283,7 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
       title: "Commercial workflows from bid to proof",
       paragraphs: [
         "TidyFlow ties commercial scheduling to quality verification and client-facing reports. Managers run QA scoring on completed jobs, log issues per property, and share branded PDF proof.",
-        "Invoicing and QuickBooks sync on supported plans keep finance aligned with completed contract work.",
+        "Invoicing and QuickBooks sync on supported plans keep finance aligned with completed contract work. Comparing vendors? Read our best commercial cleaning software guide for 2026 — nine tools on scheduling, GPS, inspections, and payroll.",
       ],
     },
     features: [
@@ -293,6 +293,13 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
         benefit: "One view of every site in the contract.",
         linkHref: "/cleaning-scheduling-software",
         linkLabel: "Scheduling",
+      },
+      {
+        title: "2026 vendor comparison",
+        description: "See how commercial cleaning platforms compare on scheduling, GPS hours, inspections, and payroll.",
+        benefit: "Shortlist tools with an honest pros/cons table before you demo.",
+        linkHref: "/best-commercial-cleaning-software",
+        linkLabel: "Best commercial cleaning software",
       },
       {
         title: "Client proof & PDF reports",
@@ -340,6 +347,10 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
       { q: "Can clients see job photos?", a: "You control client-facing proof via PDF reports and portal links — not internal manager chat." },
       { q: "Does TidyFlow support multi-location contracts?", a: "Yes. Properties, recurring jobs, and rotas scale to multi-site commercial portfolios." },
       { q: "Can we collect client reviews?", a: "Yes. TidyFlow includes client review collection with routing for negative feedback." },
+      {
+        q: "How does TidyFlow compare to other commercial cleaning software?",
+        a: "See our English comparison of nine tools — scheduling, GPS time tracking, inspections, payroll, and pricing — in the best commercial cleaning software guide at /best-commercial-cleaning-software.",
+      },
     ],
   },
 

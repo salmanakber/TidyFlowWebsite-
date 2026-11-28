@@ -104,7 +104,7 @@ export function ReviewBadges({ language }: { language: string }) {
       />
       <ReviewBadge
         provider={mt("reviewCapterra")}
-        rating="4.7 / 5"
+        rating="Listed on Capterra"
         colorClass="border-blue-500/30"
         icon={
           <div className="w-7 h-7 rounded-lg bg-[#0167FF] flex items-center justify-center text-white text-[9px] font-extrabold">
