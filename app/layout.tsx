@@ -11,35 +11,39 @@ import "./globals.css";
 const GA_MEASUREMENT_ID = "G-EZE0WTS5ZR";
 
 const inter = Inter({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
   variable: "--font-inter",
   preload: true,
+  adjustFontFallback: true,
 });
 
 const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin", "latin-ext"],
-  weight: ["500", "600", "700"],
+  subsets: ["latin"],
+  weight: ["600", "700"],
   display: "swap",
   variable: "--font-space-grotesk",
   preload: true,
+  adjustFontFallback: true,
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
+  subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
   variable: "--font-jetbrains-mono",
   preload: false,
+  adjustFontFallback: true,
 });
 
 const notoSansArabic = Noto_Sans_Arabic({
   subsets: ["arabic"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600", "700"],
   display: "swap",
   variable: "--font-noto-sans-arabic",
   preload: false,
+  adjustFontFallback: true,
 });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -86,9 +90,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${notoSansArabic.variable}`}
     >
       <head>
-        {/* GA origin only — script itself loads lazyOnload below. */}
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
       </head>
       <body className="min-h-screen antialiased font-sans">
         <Script

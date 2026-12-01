@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  /* next/font CSS variables from app/layout.tsx — self-hosted, display:swap */
-  --font-sans: var(--font-inter), var(--font-noto-sans-arabic), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), var(--font-noto-sans-arabic), sans-serif;
+  /* next/font CSS variables — keep Arabic off the default stack so EN does not download it */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
   --color-brand-navy: #0D1B2A;
   --color-brand-navy-mid: #1A2E44;

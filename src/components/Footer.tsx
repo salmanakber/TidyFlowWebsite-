@@ -93,9 +93,9 @@ export default function Footer({ language }: FooterProps) {
 
           {/* Product Links */}
           <div className="space-y-4">
-            <h4 className="font-display font-bold text-xs text-slate-100 uppercase tracking-widest border-l-2 border-brand-amber pl-2.5">
+            <p className="font-display font-bold text-xs text-slate-100 uppercase tracking-widest border-l-2 border-brand-amber pl-2.5">
               {getT("sitemapPages")}
-            </h4>
+            </p>
             <div className="flex flex-col gap-3 text-xs sm:text-sm">
               <Link href="/" className="hover:text-brand-amber transition-colors">{getT("footerHome")}</Link>
               <Link href="/features" className="hover:text-brand-amber transition-colors">{getT("footerFeatures")}</Link>
@@ -110,9 +110,9 @@ export default function Footer({ language }: FooterProps) {
 
           {/* Persona Pages */}
           <div className="space-y-4">
-            <h4 className="font-display font-bold text-xs text-slate-100 uppercase tracking-widest border-l-2 border-brand-amber pl-2.5">
+            <p className="font-display font-bold text-xs text-slate-100 uppercase tracking-widest border-l-2 border-brand-amber pl-2.5">
               {getT("whoItsFor")}
-            </h4>
+            </p>
             <div className="flex flex-col gap-3 text-xs sm:text-sm">
               <Link href="/personas" className="hover:text-brand-amber transition-colors">{getT("ownersLabel")}</Link>
               <Link href="/personas" className="hover:text-brand-amber transition-colors">{getT("managersLabel")}</Link>
@@ -125,9 +125,9 @@ export default function Footer({ language }: FooterProps) {
 
           {/* Solutions — SEO landing pages */}
           <div className="space-y-4">
-            <h4 className="font-display font-bold text-xs text-slate-100 uppercase tracking-widest border-l-2 border-brand-amber pl-2.5">
+            <p className="font-display font-bold text-xs text-slate-100 uppercase tracking-widest border-l-2 border-brand-amber pl-2.5">
               {getT("footerSolutions")}
-            </h4>
+            </p>
             <div className="flex flex-col gap-3 text-xs sm:text-sm">
               {SOLUTIONS_NAV.map((link) => {
                 const slug = link.href.slice(1);
@@ -157,9 +157,9 @@ export default function Footer({ language }: FooterProps) {
 
           {/* App Download Stores (Improved high-fidelity UI) */}
           <div className="space-y-4">
-            <h4 className="font-display font-bold text-xs text-slate-100 uppercase tracking-widest border-l-2 border-brand-amber pl-2.5">
+            <p className="font-display font-bold text-xs text-slate-100 uppercase tracking-widest border-l-2 border-brand-amber pl-2.5">
               {getT("downloadApp")}
-            </h4>
+            </p>
             <p className="text-[11px] text-slate-400">
               {getT("minimumOS")}
             </p>

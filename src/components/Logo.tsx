@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 
 interface LogoProps {
   className?: string;
@@ -9,14 +10,16 @@ interface LogoProps {
 export default function Logo({ className = "", size = 40, showText = true }: LogoProps) {
   return (
     <div className={`flex items-center gap-2 select-none ${className}`}>
-      <img
-        src="/logo.png"
+      <Image
+        src="/logo-mark.png"
         alt="TidyFlow cleaning operations software"
-        width={size}
-        height={size}
+        width={128}
+        height={128}
+        sizes={`${size}px`}
+        quality={80}
+        priority
         className="shrink-0 rounded-xl transition-transform hover:scale-105 duration-200 object-cover"
         style={{ width: size, height: size }}
-        decoding="async"
       />
 
       {showText && (

@@ -521,7 +521,7 @@ function LiveTimerSimulator() {
   };
 
   return (
-    <div ref={hostRef} className="flex flex-col h-full text-left p-4 justify-between bg-slate-950" aria-hidden>
+    <div ref={hostRef} className="flex flex-col h-full text-left p-4 justify-between bg-slate-950" inert>
       {/* Top Header Card */}
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3 shadow-md">
         <div className="flex justify-between items-center">
@@ -607,7 +607,7 @@ function AiDispatchSimulator() {
   }, [animate]);
 
   return (
-    <div ref={hostRef} className="flex flex-col h-full p-4 justify-between bg-slate-950 text-left" aria-hidden>
+    <div ref={hostRef} className="flex flex-col h-full p-4 justify-between bg-slate-950 text-left" inert>
       <div className="space-y-1">
         <div className="flex items-center gap-1.5">
           <Sparkles size={14} className="text-brand-amber animate-pulse" />
@@ -705,7 +705,7 @@ function AiDispatchSimulator() {
       </div>
 
       {/* Dispatch Actions Bar */}
-      <button className="w-full py-3 bg-brand-amber text-slate-950 font-bold text-xs rounded-xl shadow-md flex items-center justify-center gap-1.5 hover:bg-brand-amber/90 transition-colors">
+      <button type="button" tabIndex={-1} className="w-full py-3 bg-brand-amber text-slate-950 font-bold text-xs rounded-xl shadow-md flex items-center justify-center gap-1.5 hover:bg-brand-amber/90 transition-colors" aria-hidden="true">
         <Sparkles size={12} /> Auto-Approve Match
       </button>
     </div>
@@ -732,7 +732,7 @@ function OfflineAppSimulator() {
   ];
 
   return (
-    <div ref={hostRef} className="flex flex-col h-full p-4 justify-between bg-slate-950 text-left" aria-hidden>
+    <div ref={hostRef} className="flex flex-col h-full p-4 justify-between bg-slate-950 text-left" inert>
       <div className="flex justify-between items-start">
         <div>
           <span className="text-[10px] font-mono text-brand-amber font-bold uppercase tracking-wider block">Field Terminal</span>
@@ -821,7 +821,7 @@ function GpsTrackerSimulator() {
   const onSite = phase !== 3;
 
   return (
-    <div ref={hostRef} className="flex flex-col h-full p-4 justify-between bg-slate-950 text-left" aria-hidden>
+    <div ref={hostRef} className="flex flex-col h-full p-4 justify-between bg-slate-950 text-left" inert>
       <div className="space-y-1">
         <div className="flex items-center gap-1.5">
           <MapPin size={14} className={onSite ? "text-emerald-400 animate-pulse" : "text-amber-400 animate-pulse"} />
@@ -922,7 +922,7 @@ function PhotoProofSimulator() {
   }, [animate]);
 
   return (
-    <div ref={hostRef} className="flex flex-col h-full p-4 justify-between bg-slate-950 text-left" aria-hidden>
+    <div ref={hostRef} className="flex flex-col h-full p-4 justify-between bg-slate-950 text-left" inert>
       <div className="space-y-1">
         <span className="text-[10px] font-mono text-brand-amber font-bold uppercase tracking-wider block">Verifiable Quality portal</span>
         <p className="text-sm font-bold text-white">Real-Time Client Reports</p>
@@ -1040,7 +1040,7 @@ function SheetIntegrationSimulator() {
   }, [animate]);
 
   return (
-    <div ref={hostRef} className="bg-slate-950 rounded-2xl border border-slate-900/80 p-5 space-y-5 text-left w-full h-full flex flex-col justify-between" aria-hidden>
+    <div ref={hostRef} className="bg-slate-950 rounded-2xl border border-slate-900/80 p-5 space-y-5 text-left w-full h-full flex flex-col justify-between" inert>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 bg-emerald-600 rounded-lg text-white font-bold flex items-center justify-center text-xs">田</div>
