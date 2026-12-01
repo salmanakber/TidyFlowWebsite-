@@ -136,12 +136,12 @@ export default function HeroVideoCta({ language }: HeroVideoCtaProps) {
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 sm:px-10 text-center">
             <div className="relative mb-7 sm:mb-9">
               <span
-                className="absolute inset-0 rounded-full bg-brand-amber/30 animate-ping"
+                className="absolute inset-0 rounded-full bg-brand-amber/30 motion-safe:animate-ping"
                 style={{ animationDuration: "2.6s" }}
                 aria-hidden
               />
               <span
-                className="absolute -inset-4 sm:-inset-5 rounded-full border border-brand-amber/40 animate-[pulse_2.8s_ease-in-out_infinite]"
+                className="absolute -inset-4 sm:-inset-5 rounded-full border border-brand-amber/40 motion-safe:animate-[pulse_2.8s_ease-in-out_infinite]"
                 aria-hidden
               />
               <span

@@ -1,14 +1,15 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import InteractiveMockup from "./InteractiveMockup";
 import { getTranslation } from "../utils/translations";
 import { getSheetTranslation } from "../utils/sheetMockupTranslations";
 import { getMarketingTranslation, formatMarketingTranslation } from "../utils/marketingTranslations";
 import { HERO_SUB_LINKS, HOME_LINKS, LINKS } from "../lib/internalLinks";
+import { useInViewOnce, useInViewActive, usePrefersReducedMotion } from "../hooks/useInViewOnce";
 
 /** Homepage inline links — inherit body tone (no amber). */
 const HOME_INLINE_LINK_CLASS =
@@ -23,7 +24,6 @@ import {
   type PlanCode
 } from "../utils/plansApi";
 import { subscribeUrlForPlan } from "../config/appLinks";
-import TurnstileWidget from "./TurnstileWidget";
 import { useSite } from "../context/SiteContext";
 import {
   Calendar,
@@ -60,11 +60,51 @@ import {
   CloudOff
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import { WhatsNewHomeStrip } from "./WhatsNewHomeStrip";
-import HeroVideoCta from "./HeroVideoCta";
 import AppStoreButtons from "./AppStoreButtons";
 import { FeaturePromoImage, PlatformIntroBand } from "./PlatformIntroBand";
 import { getPlatformIntro } from "../content/platformIntroI18n";
+
+const InteractiveMockup = dynamic(() => import("./InteractiveMockup"), {
+  ssr: false,
+  loading: () => <div className="w-full min-h-[360px] rounded-2xl bg-slate-900/40 border border-slate-800" aria-hidden />,
+});
+
+const HeroVideoCta = dynamic(() => import("./HeroVideoCta"), {
+  ssr: true,
+  loading: () => <div className="w-full min-h-[72vh] bg-slate-950" aria-hidden />,
+});
+
+const WhatsNewHomeStrip = dynamic(
+  () => import("./WhatsNewHomeStrip").then((m) => m.WhatsNewHomeStrip),
+  { ssr: false, loading: () => null }
+);
+
+const TurnstileWidget = dynamic(() => import("./TurnstileWidget"), {
+  ssr: false,
+  loading: () => null,
+});
+
+/** Mount children only after they scroll near the viewport (cuts unused JS/DOM). */
+function DeferredMount({
+  children,
+  minHeight = 240,
+  className = "",
+}: {
+  children: React.ReactNode;
+  minHeight?: number;
+  className?: string;
+}) {
+  const [ref, ready] = useInViewOnce<HTMLDivElement>("280px 0px");
+  return (
+    <div
+      ref={ref}
+      className={className}
+      style={ready ? undefined : { minHeight }}
+    >
+      {ready ? children : null}
+    </div>
+  );
+}
 
 export function MarketingShell({ children }: { children: React.ReactNode }) {
   return (
@@ -187,7 +227,7 @@ function LocalReviewBadges({ language }: { language: string }) {
             ))}
           </div>
           <div className="text-sm text-slate-300 font-medium">
-            <span className="text-white font-bold">4.9 / 5</span> {mt("reviewOnG2")}
+            <span className="text-white font-bold">{mt("reviewOnG2")}</span>
           </div>
         </div>
       </div>
@@ -435,6 +475,9 @@ function LiveTimerSimulator() {
   const [seconds, setSeconds] = useState(0);
   const [activeStep, setActiveStep] = useState(0);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const [hostRef, visible] = useInViewActive<HTMLDivElement>();
+  const reducedMotion = usePrefersReducedMotion();
+  const animate = visible && !reducedMotion;
 
   const steps = [
     { id: 1, text: "Sanitize lobby main entry handles", done: true },
@@ -447,31 +490,29 @@ function LiveTimerSimulator() {
 
   // Simulated Timer Clock
   useEffect(() => {
+    if (!animate) return;
     const interval = setInterval(() => {
       setSeconds((prev) => (prev + 1) % 3600);
     }, 1000);
     return () => clearInterval(interval);
-  }, []);
+  }, [animate]);
 
   // Simulated Auto-Click & Auto-Scroll checklist actions
   useEffect(() => {
+    if (!animate) return;
     const stepInterval = setInterval(() => {
       setActiveStep((prev) => (prev + 1) % (steps.length + 1));
     }, 3500);
     return () => clearInterval(stepInterval);
-  }, [steps.length]);
+  }, [animate, steps.length]);
 
   useEffect(() => {
-    if (scrollContainerRef.current) {
-      const activeElement = scrollContainerRef.current.children[Math.min(activeStep, steps.length - 1)] as HTMLElement;
-      if (activeElement) {
-        scrollContainerRef.current.scrollTo({
-          top: activeElement.offsetTop - 80,
-          behavior: "smooth",
-        });
-      }
-    }
-  }, [activeStep, steps.length]);
+    if (!animate) return;
+    const activeElement = scrollContainerRef.current?.children[
+      Math.min(activeStep, steps.length - 1)
+    ] as HTMLElement | undefined;
+    activeElement?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [animate, activeStep, steps.length]);
 
   const formatClock = (sec: number) => {
     const m = Math.floor(sec / 60).toString().padStart(2, "0");
@@ -480,13 +521,13 @@ function LiveTimerSimulator() {
   };
 
   return (
-    <div className="flex flex-col h-full text-left p-4 justify-between bg-slate-950">
+    <div ref={hostRef} className="flex flex-col h-full text-left p-4 justify-between bg-slate-950" aria-hidden>
       {/* Top Header Card */}
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3 shadow-md">
         <div className="flex justify-between items-center">
           <div>
             <span className="text-[10px] font-mono text-brand-amber font-bold uppercase tracking-wider block">Currently Cleaning</span>
-            <h4 className="text-sm font-bold text-white mt-0.5">Vanguard Corporate Hub</h4>
+            <p className="text-sm font-bold text-white mt-0.5">Vanguard Corporate Hub</p>
           </div>
           <span className="px-2.5 py-1 bg-emerald-500/10 text-emerald-400 font-mono text-[9px] font-bold rounded-lg border border-emerald-500/20">
             Geofenced
@@ -553,22 +594,26 @@ function LiveTimerSimulator() {
 // Simulator 2: AI Dispatch & Optimizer
 function AiDispatchSimulator() {
   const [dispatchStage, setDispatchStage] = useState(0);
+  const [hostRef, visible] = useInViewActive<HTMLDivElement>();
+  const reducedMotion = usePrefersReducedMotion();
+  const animate = visible && !reducedMotion;
 
   useEffect(() => {
+    if (!animate) return;
     const cycle = setInterval(() => {
       setDispatchStage((prev) => (prev + 1) % 4);
     }, 3000);
     return () => clearInterval(cycle);
-  }, []);
+  }, [animate]);
 
   return (
-    <div className="flex flex-col h-full p-4 justify-between bg-slate-950 text-left">
+    <div ref={hostRef} className="flex flex-col h-full p-4 justify-between bg-slate-950 text-left" aria-hidden>
       <div className="space-y-1">
         <div className="flex items-center gap-1.5">
           <Sparkles size={14} className="text-brand-amber animate-pulse" />
           <span className="text-[10px] font-mono text-brand-amber font-bold uppercase tracking-wider">TidyFlow Optimizer AI</span>
         </div>
-        <h4 className="text-sm font-bold text-white">Smart dispatch recommender</h4>
+        <p className="text-sm font-bold text-white">Smart dispatch recommender</p>
       </div>
 
       {/* Live Matching Visual Core */}
@@ -670,11 +715,15 @@ function AiDispatchSimulator() {
 // Simulator: Offline mode — queue & sync animation
 function OfflineAppSimulator() {
   const [phase, setPhase] = useState(0);
+  const [hostRef, visible] = useInViewActive<HTMLDivElement>();
+  const reducedMotion = usePrefersReducedMotion();
+  const animate = visible && !reducedMotion;
 
   useEffect(() => {
+    if (!animate) return;
     const cycle = setInterval(() => setPhase((p) => (p + 1) % 4), 2800);
     return () => clearInterval(cycle);
-  }, []);
+  }, [animate]);
 
   const queueItems = [
     { label: "Timer session · 02:14:08", status: phase >= 2 ? "synced" : "queued" },
@@ -683,11 +732,11 @@ function OfflineAppSimulator() {
   ];
 
   return (
-    <div className="flex flex-col h-full p-4 justify-between bg-slate-950 text-left">
+    <div ref={hostRef} className="flex flex-col h-full p-4 justify-between bg-slate-950 text-left" aria-hidden>
       <div className="flex justify-between items-start">
         <div>
           <span className="text-[10px] font-mono text-brand-amber font-bold uppercase tracking-wider block">Field Terminal</span>
-          <h4 className="text-sm font-bold text-white mt-0.5">Basement Level · B2</h4>
+          <p className="text-sm font-bold text-white mt-0.5">Basement Level · B2</p>
         </div>
         <AnimatePresence mode="wait">
           {phase < 2 ? (
@@ -757,18 +806,22 @@ function OfflineAppSimulator() {
 // Simulator: Live GPS tracker with geofence
 function GpsTrackerSimulator() {
   const [tick, setTick] = useState(0);
+  const [hostRef, visible] = useInViewActive<HTMLDivElement>();
+  const reducedMotion = usePrefersReducedMotion();
+  const animate = visible && !reducedMotion;
 
   useEffect(() => {
+    if (!animate) return;
     const interval = setInterval(() => setTick((t) => t + 1), 2800);
     return () => clearInterval(interval);
-  }, []);
+  }, [animate]);
 
   // Cycle: on-site (verified) → brief off-site alert → back on-site
   const phase = tick % 5;
   const onSite = phase !== 3;
 
   return (
-    <div className="flex flex-col h-full p-4 justify-between bg-slate-950 text-left">
+    <div ref={hostRef} className="flex flex-col h-full p-4 justify-between bg-slate-950 text-left" aria-hidden>
       <div className="space-y-1">
         <div className="flex items-center gap-1.5">
           <MapPin size={14} className={onSite ? "text-emerald-400 animate-pulse" : "text-amber-400 animate-pulse"} />
@@ -776,7 +829,7 @@ function GpsTrackerSimulator() {
             On-site Geofence
           </span>
         </div>
-        <h4 className="text-sm font-bold text-white">Vanguard Corporate Hub</h4>
+        <p className="text-sm font-bold text-white">Vanguard Corporate Hub</p>
       </div>
 
       <div className="flex-1 my-4 relative bg-slate-900/50 rounded-2xl border border-slate-900 overflow-hidden">
@@ -856,19 +909,23 @@ function GpsTrackerSimulator() {
 // Simulator 3: Photo Proof-of-Work Review Feed
 function PhotoProofSimulator() {
   const [photoStep, setPhotoStep] = useState(0);
+  const [hostRef, visible] = useInViewActive<HTMLDivElement>();
+  const reducedMotion = usePrefersReducedMotion();
+  const animate = visible && !reducedMotion;
 
   useEffect(() => {
+    if (!animate) return;
     const cycle = setInterval(() => {
       setPhotoStep((prev) => (prev + 1) % 3);
     }, 4000);
     return () => clearInterval(cycle);
-  }, []);
+  }, [animate]);
 
   return (
-    <div className="flex flex-col h-full p-4 justify-between bg-slate-950 text-left">
+    <div ref={hostRef} className="flex flex-col h-full p-4 justify-between bg-slate-950 text-left" aria-hidden>
       <div className="space-y-1">
         <span className="text-[10px] font-mono text-brand-amber font-bold uppercase tracking-wider block">Verifiable Quality portal</span>
-        <h4 className="text-sm font-bold text-white">Real-Time Client Reports</h4>
+        <p className="text-sm font-bold text-white">Real-Time Client Reports</p>
       </div>
 
       {/* Simulator Viewer Frame */}
@@ -966,7 +1023,12 @@ function SheetIntegrationSimulator() {
     { cell1: "Crest Towers", cell2: "Bob S.", cell3: "$220.00", status: "Pending", isNew: true },
   ];
 
+  const [hostRef, visible] = useInViewActive<HTMLDivElement>();
+  const reducedMotion = usePrefersReducedMotion();
+  const animate = visible && !reducedMotion;
+
   useEffect(() => {
+    if (!animate) return;
     const cycle = setInterval(() => {
       setSyncStatus("syncing");
       setTimeout(() => {
@@ -975,15 +1037,15 @@ function SheetIntegrationSimulator() {
       }, 1200);
     }, 5000);
     return () => clearInterval(cycle);
-  }, []);
+  }, [animate]);
 
   return (
-    <div className="bg-slate-950 rounded-2xl border border-slate-900/80 p-5 space-y-5 text-left w-full h-full flex flex-col justify-between">
+    <div ref={hostRef} className="bg-slate-950 rounded-2xl border border-slate-900/80 p-5 space-y-5 text-left w-full h-full flex flex-col justify-between" aria-hidden>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 bg-emerald-600 rounded-lg text-white font-bold flex items-center justify-center text-xs">田</div>
           <div>
-            <h4 className="text-sm font-bold text-white">Google Sheet Sync Stream</h4>
+            <p className="text-sm font-bold text-white">Google Sheet Sync Stream</p>
             <p className="text-[10px] text-slate-400">Two-way operational spreadsheet pipeline</p>
           </div>
         </div>
@@ -1274,7 +1336,9 @@ function HomePage({
 
       <LocalSolutionsBand language={language} />
 
-      <WhatsNewHomeStrip language={language} />
+      <DeferredMount minHeight={120}>
+        <WhatsNewHomeStrip language={language} />
+      </DeferredMount>
 
       {/* SECTION 2: LANDING SHOWCASE - FEATURE STEPS */}
       <section className="space-y-48">
@@ -1556,7 +1620,7 @@ function HomePage({
                 <div className="p-5 flex flex-col h-full justify-between bg-slate-950 text-left">
                   <div className="space-y-1">
                     <span className="text-[10px] font-mono text-rose-450 font-bold uppercase tracking-wider block">{mt("homeSosMockBadge")}</span>
-                    <h4 className="text-sm font-bold text-white">{mt("homeSosMockTitle")}</h4>
+                    <p className="text-sm font-bold text-white">{mt("homeSosMockTitle")}</p>
                   </div>
 
                   <div className="flex-1 my-6 bg-rose-500/[0.02] border border-rose-500/10 rounded-2xl p-5 flex flex-col justify-center items-center text-center space-y-4">
@@ -1632,7 +1696,7 @@ function HomePage({
             <div className="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-400 border border-rose-500/20 font-bold">
               <X size={18} />
             </div>
-            <h4 className="font-display font-bold text-white text-lg">{mt("whatsappTitle")}</h4>
+            <h3 className="font-display font-bold text-white text-lg">{mt("whatsappTitle")}</h3>
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{mt("whatsappDesc")}</p>
             <LearnMoreLink
               href={HOME_LINKS.whatsappTaskChat.href}
@@ -1646,7 +1710,7 @@ function HomePage({
             <div className="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-400 border border-rose-500/20 font-bold">
               <X size={18} />
             </div>
-            <h4 className="font-display font-bold text-white text-lg">{mt("spreadsheetTitle")}</h4>
+            <h3 className="font-display font-bold text-white text-lg">{mt("spreadsheetTitle")}</h3>
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{mt("spreadsheetDesc")}</p>
             <LearnMoreLink
               href={HOME_LINKS.staleSpreadsheetScheduling.href}
@@ -1660,7 +1724,7 @@ function HomePage({
             <div className="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-400 border border-rose-500/20 font-bold">
               <X size={18} />
             </div>
-            <h4 className="font-display font-bold text-white text-lg">{mt("payrollTitle")}</h4>
+            <h3 className="font-display font-bold text-white text-lg">{mt("payrollTitle")}</h3>
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{mt("payrollDesc")}</p>
             <div className="flex flex-wrap gap-x-4 gap-y-1">
               <LearnMoreLink
@@ -1695,7 +1759,7 @@ function HomePage({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             <div className="lg:col-span-5 space-y-6">
-              <h3 className="font-display font-bold text-3xl text-white tracking-tight">{mt("pipelineTitle")}</h3>
+              <h2 className="font-display font-bold text-3xl text-white tracking-tight">{mt("pipelineTitle")}</h2>
               <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{mt("pipelineDesc")}</p>
 
               <div className="space-y-6 pt-6 border-t border-slate-900">
@@ -1710,7 +1774,7 @@ function HomePage({
                       {i + 1}
                     </div>
                     <div>
-                      <h5 className="font-bold text-sm text-white">{step.title}</h5>
+                      <h3 className="font-bold text-sm text-white">{step.title}</h3>
                       <p className="text-xs text-slate-400 mt-1 leading-relaxed">{step.desc}</p>
                     </div>
                   </div>
@@ -1719,7 +1783,7 @@ function HomePage({
             </div>
 
             <div className="lg:col-span-7 bg-slate-950/60 p-8 sm:p-10 rounded-3xl border border-slate-900 shadow-xl relative backdrop-blur-sm">
-              <h4 className="font-display font-bold text-[10px] text-slate-500 mb-8 uppercase tracking-widest">{mt("diagramTitle")}</h4>
+              <p className="font-display font-bold text-[10px] text-slate-400 mb-8 uppercase tracking-widest">{mt("diagramTitle")}</p>
               <div className="space-y-4">
                 {[
                   { role: mt("diagramRole1"), sub: mt("diagramRole1Sub"), meta: mt("diagramRole1Meta"), accent: "text-brand-amber bg-brand-amber/5 border-brand-amber/20" },
@@ -1812,7 +1876,7 @@ function HomePage({
                 <div className="w-10 h-10 rounded-xl bg-brand-amber/10 border border-brand-amber/10 text-brand-amber flex items-center justify-center group-hover:scale-[1.03] transition-transform duration-200">
                   <Icon size={18} />
                 </div>
-                <h4 className="font-display font-bold text-white text-base group-hover:text-brand-amber transition-colors duration-200">{pillar.title}</h4>
+                <h3 className="font-display font-bold text-white text-base group-hover:text-brand-amber transition-colors duration-200">{pillar.title}</h3>
                 <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{pillar.desc}</p>
                 <LearnMoreLink
                   href={pillar.href}
@@ -1852,7 +1916,7 @@ function HomePage({
                 }`}>
                   {i + 1}
                 </div>
-                <h4 className="font-display font-bold text-white text-base pt-2">{step.title}</h4>
+                <h3 className="font-display font-bold text-white text-base pt-2">{step.title}</h3>
                 <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{step.desc}</p>
               </div>
             ))}
@@ -1883,15 +1947,19 @@ function HomePage({
           </div>
 
           <div className="lg:col-span-6 relative z-10 flex justify-center">
-            <InteractiveMockup type="pdf" language={language} />
+            <DeferredMount minHeight={380}>
+              <InteractiveMockup type="pdf" language={language} />
+            </DeferredMount>
           </div>
         </div>
       </section>
 
       {/* SECTION 8: FAQ */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
-        <h3 className="font-display font-bold text-3xl text-white text-center mb-12 tracking-tight">{mt("faqTitle")}</h3>
-        <FaqAccordion language={language} />
+        <h2 className="font-display font-bold text-3xl text-white text-center mb-12 tracking-tight">{mt("faqTitle")}</h2>
+        <DeferredMount minHeight={280}>
+          <FaqAccordion language={language} />
+        </DeferredMount>
       </section>
 
       {/* SECTION 9: CALL TO ACTION */}
@@ -2951,11 +3019,15 @@ function ContactPage({ language }: { language: string }) {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="block text-slate-400 font-semibold">{getTranslation("formTeam", language)}</label>
+                  <label htmlFor="contact-team-size" className="block text-slate-300 font-semibold">
+                    {getTranslation("formTeam", language)}
+                  </label>
                   <select
+                    id="contact-team-size"
                     value={formData.size}
                     onChange={(e) => setFormData({ ...formData, size: e.target.value })}
-                    className="w-full p-4 bg-slate-900 border border-slate-800 rounded-xl text-slate-300 focus:border-brand-amber text-xs sm:text-sm focus:outline-none"
+                    className="w-full p-4 bg-slate-900 border border-slate-800 rounded-xl text-slate-200 focus:border-brand-amber text-xs sm:text-sm focus:outline-none"
+                    aria-label={getTranslation("formTeam", language)}
                   >
                     <option value="1-10">{mt("optCleaners1")}</option>
                     <option value="11-49">{mt("optCleaners2")}</option>
@@ -2964,11 +3036,15 @@ function ContactPage({ language }: { language: string }) {
                   </select>
                 </div>
                 <div className="space-y-1.5">
-                  <label className="block text-slate-400 font-semibold">{getTranslation("formSheets", language)}</label>
+                  <label htmlFor="contact-sheets-use" className="block text-slate-300 font-semibold">
+                    {getTranslation("formSheets", language)}
+                  </label>
                   <select
+                    id="contact-sheets-use"
                     value={formData.sheetUse}
                     onChange={(e) => setFormData({ ...formData, sheetUse: e.target.value })}
-                    className="w-full p-4 bg-slate-900 border border-slate-800 rounded-xl text-slate-300 focus:border-brand-amber text-xs sm:text-sm focus:outline-none"
+                    className="w-full p-4 bg-slate-900 border border-slate-800 rounded-xl text-slate-200 focus:border-brand-amber text-xs sm:text-sm focus:outline-none"
+                    aria-label={getTranslation("formSheets", language)}
                   >
                     <option value="yes">{mt("optSheetsYes")}</option>
                     <option value="no">{mt("optSheetsNo")}</option>

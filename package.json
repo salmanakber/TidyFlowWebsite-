@@ -9,6 +9,14 @@
     "lint": "tsc --noEmit",
     "check:content": "node scripts/check-no-todo-verify.mjs"
   },
+  "browserslist": [
+    "chrome >= 92",
+    "firefox >= 90",
+    "safari >= 15",
+    "edge >= 92",
+    "not dead",
+    "not op_mini all"
+  ],
   "dependencies": {
     "@google/genai": "^2.4.0",
     "@tailwindcss/postcss": "^4.3.2",
