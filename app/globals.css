@@ -1,10 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", "Noto Sans Arabic", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", "Noto Sans Arabic", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  /* next/font CSS variables from app/layout.tsx — self-hosted, display:swap */
+  --font-sans: var(--font-inter), var(--font-noto-sans-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-noto-sans-arabic), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
   --color-brand-navy: #0D1B2A;
   --color-brand-navy-mid: #1A2E44;
   --color-brand-navy-light: #2A435E;
@@ -56,7 +56,7 @@ body {
 
 /* Ensure Noto Sans Arabic is prioritized for RTL/Arabic languages */
 [dir="rtl"], [lang="ar"], .rtl {
-  font-family: "Noto Sans Arabic", system-ui, -apple-system, sans-serif !important;
+  font-family: var(--font-noto-sans-arabic), system-ui, -apple-system, sans-serif !important;
 }
 
 /* ==========================================================================
@@ -374,9 +374,10 @@ html.light-mode [class*="bg-brand-amber/"],
 /* ==========================================================================
    SPREADSHEET SYNC LIVE ANIMATIONS
    ========================================================================== */
+/* Compositor-friendly: transform + opacity only (no top/left). */
 @keyframes flow-x {
   0% {
-    left: 0%;
+    transform: translateX(0%);
     opacity: 0;
   }
   10% {
@@ -386,34 +387,36 @@ html.light-mode [class*="bg-brand-amber/"],
     opacity: 1;
   }
   100% {
-    left: 100%;
+    transform: translateX(100%);
     opacity: 0;
   }
 }
 
 @keyframes laser-sweep {
   0% {
-    top: 0%;
+    transform: translateY(0%);
   }
   50% {
-    top: 100%;
+    transform: translateY(100%);
   }
   100% {
-    top: 0%;
+    transform: translateY(0%);
   }
 }
 
 .animate-flow-x-fast {
   animation: flow-x 0.7s linear infinite;
+  will-change: transform, opacity;
 }
 
 .animate-flow-x-normal {
   animation: flow-x 2s linear infinite;
+  will-change: transform, opacity;
 }
 
 @keyframes flow-y {
   0% {
-    top: 0%;
+    transform: translateY(0%);
     opacity: 0;
   }
   10% {
@@ -423,21 +426,24 @@ html.light-mode [class*="bg-brand-amber/"],
     opacity: 1;
   }
   100% {
-    top: 100%;
+    transform: translateY(100%);
     opacity: 0;
   }
 }
 
 .animate-flow-y-fast {
   animation: flow-y 0.7s linear infinite;
+  will-change: transform, opacity;
 }
 
 .animate-flow-y-normal {
   animation: flow-y 2s linear infinite;
+  will-change: transform, opacity;
 }
 
 .animate-laser-sweep {
   animation: laser-sweep 2s ease-in-out infinite;
+  will-change: transform;
 }
 
 @keyframes trust-marquee {
@@ -468,6 +474,24 @@ html.light-mode [class*="bg-brand-amber/"],
 
 .animate-scan {
   animation: scan 2.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flow-x-fast,
+  .animate-flow-x-normal,
+  .animate-flow-y-fast,
+  .animate-flow-y-normal,
+  .animate-laser-sweep,
+  .animate-scan,
+  .trust-marquee-track,
+  .animate-pulse,
+  .animate-ping,
+  .animate-spin,
+  .animate-fadeIn {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* Mobile polish */
