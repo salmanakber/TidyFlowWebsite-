@@ -255,10 +255,15 @@ export default function CareersPage() {
                   placeholder={mt("careersPhone")}
                   className="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-brand-amber outline-none"
                 />
+                <label htmlFor="careers-role" className="sr-only">
+                  Role
+                </label>
                 <select
+                  id="careers-role"
                   value={formData.role}
                   onChange={(e) => setFormData((p) => ({ ...p, role: e.target.value }))}
                   className="w-full p-3.5 rounded-xl bg-slate-950 border border-slate-800 focus:border-brand-amber outline-none"
+                  aria-label="Role"
                 >
                   <option value="Operations Manager">{mt("careersRoleOps")}</option>
                   <option value="Customer Success Specialist">{mt("careersRoleCs")}</option>

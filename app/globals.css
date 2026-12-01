@@ -71,7 +71,8 @@ body {
   --theme-surface-deep: #020617;
   --theme-text-primary: #f8fafc;
   --theme-text-secondary: #cbd5e1;
-  --theme-text-muted: #94a3b8;
+  /* #94a3b8 on #0f172a fails AA for small text; bump muted for WCAG AA */
+  --theme-text-muted: #a8b6c8;
   --theme-border: #1e293b;
   --theme-border-light: #334155;
   --theme-shadow: 0 10px 30px -15px rgba(2, 6, 23, 0.7);
@@ -87,8 +88,9 @@ html.light-mode,
   --theme-surface-dark: #eef2f6;
   --theme-surface-deep: #e8edf3;
   --theme-text-primary: #0f172a;
-  --theme-text-secondary: #475569;
-  --theme-text-muted: #64748b;
+  --theme-text-secondary: #334155;
+  /* Darker muted text for AA on white/near-white */
+  --theme-text-muted: #475569;
   --theme-border: #e2e8f0;
   --theme-border-light: #edf1f5;
   --theme-shadow: 0 10px 30px -18px rgba(15, 23, 42, 0.12);
@@ -103,7 +105,7 @@ html.light-mode,
   --theme-surface-deep: #020617;
   --theme-text-primary: #f8fafc;
   --theme-text-secondary: #cbd5e1;
-  --theme-text-muted: #94a3b8;
+  --theme-text-muted: #a8b6c8;
   --theme-border: #1e293b;
   --theme-border-light: #334155;
   --theme-shadow: 0 10px 30px -15px rgba(2, 6, 23, 0.7);
@@ -703,4 +705,19 @@ html.light-mode .app-store-btn:hover .app-store-btn__title,
   .system-mode .app-store-btn:hover .app-store-btn__title {
     color: #b45309 !important;
   }
+}
+
+/* WCAG AA: Tailwind slate-500 (#64748b) on slate-950 fails; bump body muted text. */
+html:not(.light-mode) .text-slate-500,
+html:not(.light-mode) .text-slate-550,
+.dark-mode .text-slate-500 {
+  color: #a8b6c8;
+}
+html:not(.light-mode) .text-slate-400 {
+  color: #b6c2d1;
+}
+/* Amber text on pale amber chips: use darker amber for readable small labels */
+html.light-mode .bg-brand-amber\/10 .text-brand-amber,
+.light-mode .bg-brand-amber\/10 .text-brand-amber {
+  color: #b45309 !important;
 }

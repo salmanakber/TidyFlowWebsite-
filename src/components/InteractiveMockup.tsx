@@ -991,25 +991,29 @@ function PdfMockup({ language = "en" }: { language?: string }) {
         </h4>
         
         <div>
-          <label className="block text-[10px] text-slate-400 mb-1">
+          <label htmlFor="pdf-company-name" className="block text-[10px] text-slate-300 mb-1">
             {language === "pt" ? "Nome da Empresa" : language === "es" ? "Nombre de la Empresa" : language === "cn" ? "保洁公司名称" : language === "ar" ? "اسم الشركة" : "Company Name"}
           </label>
           <input
+            id="pdf-company-name"
             type="text"
             value={compName}
             onChange={(e) => setCompName(e.target.value)}
             className="w-full p-1.5 bg-slate-950 border border-slate-800 rounded text-xs text-white focus:border-brand-amber focus:ring-1 focus:ring-brand-amber"
+            aria-label={language === "pt" ? "Nome da Empresa" : language === "es" ? "Nombre de la Empresa" : language === "cn" ? "保洁公司名称" : language === "ar" ? "اسم الشركة" : "Company Name"}
           />
         </div>
 
         <div>
-          <label className="block text-[10px] text-slate-400 mb-1">
+          <label htmlFor="pdf-currency-setting" className="block text-[10px] text-slate-300 mb-1">
             {language === "pt" ? "Símbolo Monetário" : language === "es" ? "Moneda" : language === "cn" ? "结算货币设置" : language === "ar" ? "إعداد العملة" : "Currency Setting"}
           </label>
           <select
+            id="pdf-currency-setting"
             value={currency}
             onChange={(e) => setCurrency(e.target.value)}
             className="w-full p-1.5 bg-slate-950 border border-slate-800 rounded text-xs text-white focus:border-brand-amber"
+            aria-label={language === "pt" ? "Símbolo Monetário" : language === "es" ? "Moneda" : language === "cn" ? "结算货币设置" : language === "ar" ? "إعداد العملة" : "Currency Setting"}
           >
             <option value="£">£ (GBP)</option>
             <option value="$">$ (USD)</option>
