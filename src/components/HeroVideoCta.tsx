@@ -10,7 +10,8 @@ import { useSite } from "../context/SiteContext";
 export const TIDYFLOW_DEMO_VIDEO_ID = "6-BmD8CsnZo";
 export const TIDYFLOW_DEMO_VIDEO_URL = `https://youtu.be/${TIDYFLOW_DEMO_VIDEO_ID}`;
 
-const VIDEO_THUMBNAIL = "/video-thumbnail.png";
+/** Lightweight poster — full player iframe loads only after click. */
+const VIDEO_THUMBNAIL = "/video-thumbnail.jpg";
 
 type HeroVideoCtaProps = {
   language: string;
@@ -75,7 +76,9 @@ export default function HeroVideoCta({ language }: HeroVideoCtaProps) {
             alt={t("videoCtaAlt")}
             fill
             priority={false}
-            sizes="100vw"
+            loading="lazy"
+            quality={70}
+            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 100vw, 1280px"
             className={`object-cover object-center transition-transform duration-[1.1s] ease-out group-hover:scale-[1.035] ${
               isLight ? "brightness-[1.05] contrast-[0.98]" : ""
             }`}

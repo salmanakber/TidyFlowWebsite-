@@ -1,12 +1,18 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import InteractiveMockup from "./InteractiveMockup";
 import { getTranslation } from "../utils/translations";
 import { getSheetTranslation } from "../utils/sheetMockupTranslations";
 import { getMarketingTranslation, formatMarketingTranslation } from "../utils/marketingTranslations";
+import { HERO_SUB_LINKS, HOME_LINKS, LINKS } from "../lib/internalLinks";
+
+/** Homepage inline links — inherit body tone (no amber). */
+const HOME_INLINE_LINK_CLASS =
+  "text-slate-200 hover:text-white font-semibold no-underline";
 import {
   FALLBACK_PLANS,
   fetchPublicPlans,
@@ -186,14 +192,9 @@ function LocalReviewBadges({ language }: { language: string }) {
         </div>
       </div>
 
-      <div className="flex items-center gap-3 bg-slate-900/40 p-3 rounded-xl border border-slate-800 max-w-md">
-        <div className="flex -space-x-2">
-          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=64&h=64&q=80" alt="" className="w-8 h-8 rounded-full border-2 border-slate-950 object-cover" />
-          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=64&h=64&q=80" alt="" className="w-8 h-8 rounded-full border-2 border-slate-950 object-cover" />
-          <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=64&h=64&q=80" alt="" className="w-8 h-8 rounded-full border-2 border-slate-950 object-cover" />
-        </div>
-        <p className="text-sm text-slate-300 leading-snug">{operators}</p>
-      </div>
+      <p className="text-sm text-slate-300 leading-snug bg-slate-900/40 p-3 rounded-xl border border-slate-800 max-w-md">
+        {operators}
+      </p>
     </div>
   );
 }
@@ -219,7 +220,22 @@ function LocalTrustedByStrip({ language }: { language: string }) {
             {mt("trustedByHeading")}
           </h2>
           <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-3xl mx-auto">
-            {mt("trustedByBody")}
+            {language === "en" ? (
+              <>
+                TidyFlow is{" "}
+                <Link
+                  href={LINKS.cleaningCompanySoftware.href}
+                  title={LINKS.cleaningCompanySoftware.title}
+                  className={HOME_INLINE_LINK_CLASS}
+                >
+                  cleaning company software
+                </Link>{" "}
+                that cleaning contractors and facilities teams use to dispatch jobs, prove work, and
+                close payroll — from night shifts in towers to multi-site commercial contracts.
+              </>
+            ) : (
+              mt("trustedByBody")
+            )}
           </p>
         </div>
 
@@ -239,6 +255,75 @@ function LocalTrustedByStrip({ language }: { language: string }) {
       </div>
     </section>
   );
+}
+
+/** Wrap the first occurrence of `phrase` in an internal Link; otherwise return plain text. */
+function LinkedPhrase({
+  text,
+  phrase,
+  href,
+  title,
+  className = HOME_INLINE_LINK_CLASS,
+}: {
+  text: string;
+  phrase: string;
+  href: string;
+  title?: string;
+  className?: string;
+}) {
+  const i = text.indexOf(phrase);
+  if (i < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, i)}
+      <Link href={href} title={title} className={className}>
+        {phrase}
+      </Link>
+      {text.slice(i + phrase.length)}
+    </>
+  );
+}
+
+/** Apply multiple non-overlapping keyword links (first match each; max one URL). */
+function LinkedPhrases({
+  text,
+  links,
+  className = HOME_INLINE_LINK_CLASS,
+}: {
+  text: string;
+  links: { anchor: string; href: string; title?: string }[];
+  className?: string;
+}) {
+  type Hit = { start: number; end: number; href: string; title?: string; anchor: string };
+  const hits: Hit[] = [];
+  const usedHrefs = new Set<string>();
+
+  for (const link of links) {
+    if (usedHrefs.has(link.href)) continue;
+    const start = text.indexOf(link.anchor);
+    if (start < 0) continue;
+    const end = start + link.anchor.length;
+    if (hits.some((h) => !(end <= h.start || start >= h.end))) continue;
+    hits.push({ start, end, href: link.href, title: link.title, anchor: link.anchor });
+    usedHrefs.add(link.href);
+  }
+
+  hits.sort((a, b) => a.start - b.start);
+  if (!hits.length) return <>{text}</>;
+
+  const nodes: React.ReactNode[] = [];
+  let cursor = 0;
+  hits.forEach((hit, idx) => {
+    if (hit.start > cursor) nodes.push(text.slice(cursor, hit.start));
+    nodes.push(
+      <Link key={`${hit.href}-${idx}`} href={hit.href} title={hit.title} className={className}>
+        {hit.anchor}
+      </Link>
+    );
+    cursor = hit.end;
+  });
+  if (cursor < text.length) nodes.push(text.slice(cursor));
+  return <>{nodes}</>;
 }
 
 function LocalSolutionsBand({ language }: { language: string }) {
@@ -278,12 +363,45 @@ function LocalSolutionsBand({ language }: { language: string }) {
               {mt("solutionsHeading")}
             </h2>
             <p className="text-sm text-slate-400 leading-relaxed">
-              Comparing vendors? Read our{" "}
+              Built for teams evaluating{" "}
               <Link
-                href="/best-commercial-cleaning-software"
-                className="text-brand-amber hover:text-amber-300 font-semibold"
+                href={HOME_LINKS.whoItsForCommercial.href}
+                title={HOME_LINKS.whoItsForCommercial.title}
+                className={HOME_INLINE_LINK_CLASS}
               >
-                best commercial cleaning software
+                {HOME_LINKS.whoItsForCommercial.anchor}
+              </Link>
+              ,{" "}
+              <Link
+                href={LINKS.contractCleaningSoftware.href}
+                title={LINKS.contractCleaningSoftware.title}
+                className={HOME_INLINE_LINK_CLASS}
+              >
+                {LINKS.contractCleaningSoftware.anchor}
+              </Link>
+              ,{" "}
+              <Link
+                href={LINKS.janitorialSoftware.href}
+                title={LINKS.janitorialSoftware.title}
+                className={HOME_INLINE_LINK_CLASS}
+              >
+                {LINKS.janitorialSoftware.anchor}
+              </Link>
+              , and{" "}
+              <Link
+                href={LINKS.janitorialSchedulingSoftware.href}
+                title={LINKS.janitorialSchedulingSoftware.title}
+                className={HOME_INLINE_LINK_CLASS}
+              >
+                {LINKS.janitorialSchedulingSoftware.anchor}
+              </Link>
+              . Comparing vendors? Read our{" "}
+              <Link
+                href={LINKS.bestCommercialCleaningSoftware.href}
+                title={LINKS.bestCommercialCleaningSoftware.title}
+                className={HOME_INLINE_LINK_CLASS}
+              >
+                {LINKS.bestCommercialCleaningSoftware.anchor}
               </Link>{" "}
               guide for 2026.
             </p>
@@ -926,26 +1044,33 @@ function SheetIntegrationSimulator() {
 
 function LearnMoreLink({
   href,
+  anchor,
+  title,
   language,
   tone = "amber",
 }: {
   href: string;
+  /** Descriptive keyword anchor; falls back to translated "Learn more" only if omitted. */
+  anchor?: string;
+  title?: string;
   language: string;
   tone?: "amber" | "violet" | "emerald" | "rose" | "sky";
 }) {
+  // Homepage CTAs: keep weight, avoid amber “active” look on keyword links
   const tones = {
-    amber: "text-brand-amber hover:text-amber-300",
-    violet: "text-violet-300 hover:text-violet-200",
-    emerald: "text-emerald-400 hover:text-emerald-300",
-    rose: "text-rose-400 hover:text-rose-300",
-    sky: "text-sky-300 hover:text-sky-200",
+    amber: "text-slate-200 hover:text-white",
+    violet: "text-slate-200 hover:text-white",
+    emerald: "text-slate-200 hover:text-white",
+    rose: "text-slate-200 hover:text-white",
+    sky: "text-slate-200 hover:text-white",
   };
   return (
     <Link
       href={href}
-      className={`inline-flex items-center gap-1.5 text-sm font-semibold pt-1 transition-colors ${tones[tone]}`}
+      title={title}
+      className={`inline-flex items-center gap-1.5 text-sm font-semibold pt-1 transition-colors no-underline ${tones[tone]}`}
     >
-      {getMarketingTranslation("learnMore", language)}
+      {anchor || getMarketingTranslation("learnMore", language)}
       <ArrowRight size={14} />
     </Link>
   );
@@ -955,11 +1080,41 @@ function LearnMoreLink({
 function FaqAccordion({ language }: { language: string }) {
   const mt = (key: string) => getMarketingTranslation(key, language);
   const faqs = [
-    { q: mt("faq1Q"), a: mt("faq1A") },
-    { q: mt("faq2Q"), a: mt("faq2A") },
+    {
+      q: mt("faq1Q"),
+      a: (
+        <LinkedPhrase
+          text={mt("faq1A")}
+          phrase="completely offline"
+          href={HOME_LINKS.faqOffline.href}
+          title={HOME_LINKS.faqOffline.title}
+        />
+      ),
+    },
+    {
+      q: mt("faq2Q"),
+      a: (
+        <LinkedPhrase
+          text={mt("faq2A")}
+          phrase="Google Sheets"
+          href={HOME_LINKS.faqIntegrations.href}
+          title={HOME_LINKS.faqIntegrations.title}
+        />
+      ),
+    },
     { q: mt("faq3Q"), a: mt("faq3A") },
     { q: mt("faq4Q"), a: mt("faq4A") },
-    { q: mt("faq5Q"), a: mt("faq5A") },
+    {
+      q: mt("faq5Q"),
+      a: (
+        <LinkedPhrase
+          text={mt("faq5A")}
+          phrase="flat-rate tiers"
+          href={HOME_LINKS.faqPricing.href}
+          title={HOME_LINKS.faqPricing.title}
+        />
+      ),
+    },
     { q: mt("faq6Q"), a: mt("faq6A") },
   ];
 
@@ -1016,7 +1171,7 @@ function HomePage({
       <div className="space-y-0">
       {/* SECTION 1: HERO */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 lg:pt-12 pb-16 lg:pb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 items-start">
           <div className="lg:col-span-6 space-y-8 text-left relative z-10">
             <div className="flex flex-col gap-3">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-brand-amber/10 text-brand-amber text-xs font-semibold rounded-full border border-brand-amber/20 self-start backdrop-blur-sm">
@@ -1033,7 +1188,7 @@ function HomePage({
             </h1>
 
             <p className="text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed max-w-xl">
-              {getTranslation("heroSub", language)}
+              <LinkedPhrases text={getTranslation("heroSub", language)} links={HERO_SUB_LINKS} />
             </p>
 
             <div className="flex flex-wrap gap-4 pt-2">
@@ -1054,7 +1209,12 @@ function HomePage({
             </div>
 
             <p className="text-xs text-slate-500 font-medium">
-              {getTranslation("heroTrialNote", language)}
+              <LinkedPhrase
+                text={getTranslation("heroTrialNote", language)}
+                phrase="plans from $25/mo"
+                href={HOME_LINKS.pricing.href}
+                title={HOME_LINKS.pricing.title}
+              />
             </p>
 
             <AppDownloadButtons language={language} />
@@ -1074,7 +1234,9 @@ function HomePage({
               </div>
               <div className="flex items-center gap-2.5">
                 <CheckCircle size={15} className="text-brand-amber shrink-0" />
-                <span>{getTranslation("badgeSOS", language)}</span>
+                <Link href={LINKS.features.href} title={LINKS.features.title} className={HOME_INLINE_LINK_CLASS}>
+                  {getTranslation("badgeSOS", language)}
+                </Link>
               </div>
             </div>
 
@@ -1083,12 +1245,22 @@ function HomePage({
             </div>
           </div>
 
-          {/* Hero Smartphone Visualization with Live Timer Simulation */}
-          <div className="lg:col-span-6 flex justify-center items-center relative">
+          {/* Hero product mockup — web Mission Control + mobile language picker */}
+          <div className="lg:col-span-6 flex justify-center items-start relative lg:-mt-6 xl:-mt-10">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-brand-amber/10 via-transparent to-transparent opacity-60 blur-3xl pointer-events-none" />
-            <PhoneFrame>
-              <LiveTimerSimulator />
-            </PhoneFrame>
+            <div className="relative w-full max-w-[560px] lg:max-w-none lg:translate-y-[-12px] xl:translate-y-[-28px]">
+              <Image
+                src="/images/tidyflow-web-mobile-hero.png"
+                alt="TidyFlow software dashboard showing mission control dispatch board on a laptop and mobile language selection menu on a smartphone"
+                width={1024}
+                height={682}
+                priority
+                quality={78}
+                fetchPriority="high"
+                className="w-full h-auto object-contain drop-shadow-2xl"
+                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 85vw, 560px"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -1124,7 +1296,14 @@ function HomePage({
               <h3 className="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight leading-[1.15]">
                 {mt("offlineTitle")}
               </h3>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">{mt("offlineDesc")}</p>
+              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+                <LinkedPhrase
+                  text={mt("offlineDesc")}
+                  phrase="commercial towers"
+                  href={LINKS.commercialCleaningSoftware.href}
+                  title={LINKS.commercialCleaningSoftware.title}
+                />
+              </p>
               <ul className="space-y-4 text-xs sm:text-sm text-slate-400 pt-2">
                 {[mt("offlineCheck1"), mt("offlineCheck2"), mt("offlineCheck3")].map((text) => (
                   <li key={text} className="flex gap-3 items-start">
@@ -1133,7 +1312,13 @@ function HomePage({
                   </li>
                 ))}
               </ul>
-              <LearnMoreLink href="/whats-new/offline-gps" language={language} tone="violet" />
+              <LearnMoreLink
+                href={HOME_LINKS.offlineBlock.href}
+                anchor={HOME_LINKS.offlineBlock.anchor}
+                title={HOME_LINKS.offlineBlock.title}
+                language={language}
+                tone="violet"
+              />
             </div>
           </div>
         </div>
@@ -1158,7 +1343,14 @@ function HomePage({
                   </li>
                 ))}
               </ul>
-              <LearnMoreLink href="/whats-new/smart-addresses" language={language} tone="emerald" />
+              {/* Geofencing: /whats-new/smart-addresses covers geofence pins + live tracking */}
+              <LearnMoreLink
+                href={HOME_LINKS.geofencing.href}
+                anchor={HOME_LINKS.geofencing.anchor}
+                title={HOME_LINKS.geofencing.title}
+                language={language}
+                tone="emerald"
+              />
             </div>
             <div className="lg:col-span-6 flex justify-center relative">
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-emerald-500/5 via-transparent to-transparent opacity-40 blur-2xl pointer-events-none" />
@@ -1181,9 +1373,7 @@ function HomePage({
               <h3 className="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight leading-[1.15]">
                 {mt("homeSheetsTitle")}
               </h3>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                {mt("homeSheetsDesc")}
-              </p>
+              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">{mt("homeSheetsDesc")}</p>
               <ul className="space-y-4 text-xs sm:text-sm text-slate-400 pt-2">
                 <li className="flex gap-3 items-start">
                   <span className="w-5.5 h-5.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center font-mono font-bold shrink-0 mt-0.5">✓</span>
@@ -1194,7 +1384,13 @@ function HomePage({
                   <span>{mt("homeSheetsCheck2")}</span>
                 </li>
               </ul>
-              <LearnMoreLink href="/whats-new/integrations-hub" language={language} tone="emerald" />
+              <LearnMoreLink
+                href={HOME_LINKS.googleSheets.href}
+                anchor={HOME_LINKS.googleSheets.anchor}
+                title={HOME_LINKS.googleSheets.title}
+                language={language}
+                tone="emerald"
+              />
             </div>
 
             <div className="lg:col-span-7 relative">
@@ -1229,7 +1425,12 @@ function HomePage({
                 {mt("homeAiTitle")}
               </h3>
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                {mt("homeAiDesc")}
+                <LinkedPhrase
+                  text={mt("homeAiDesc")}
+                  phrase="staff calendars"
+                  href={LINKS.cleaningSchedulingSoftware.href}
+                  title={LINKS.cleaningSchedulingSoftware.title}
+                />
               </p>
               <ul className="space-y-4 text-xs sm:text-sm text-slate-400 pt-2">
                 <li className="flex gap-3 items-start">
@@ -1241,7 +1442,12 @@ function HomePage({
                   <span>{mt("homeAiCheck2")}</span>
                 </li>
               </ul>
-              <LearnMoreLink href="/whats-new/ai-setup" language={language} />
+              <LearnMoreLink
+                href={HOME_LINKS.aiScheduling.href}
+                anchor={HOME_LINKS.aiScheduling.anchor}
+                title={HOME_LINKS.aiScheduling.title}
+                language={language}
+              />
             </div>
 
           </div>
@@ -1260,7 +1466,12 @@ function HomePage({
                 {mt("homePhotoTitle")}
               </h3>
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                {mt("homePhotoDesc")}
+                <LinkedPhrase
+                  text={mt("homePhotoDesc")}
+                  phrase="SLA standards"
+                  href={LINKS.contractCleaningSoftware.href}
+                  title={LINKS.contractCleaningSoftware.title}
+                />
               </p>
               <ul className="space-y-4 text-xs sm:text-sm text-slate-400 pt-2">
                 <li className="flex gap-3 items-start">
@@ -1272,7 +1483,13 @@ function HomePage({
                   <span>{mt("homePhotoCheck2")}</span>
                 </li>
               </ul>
-              <LearnMoreLink href="/features" language={language} tone="emerald" />
+              <LearnMoreLink
+                href={HOME_LINKS.beforeAfterProof.href}
+                anchor={HOME_LINKS.beforeAfterProof.anchor}
+                title={HOME_LINKS.beforeAfterProof.title}
+                language={language}
+                tone="emerald"
+              />
             </div>
 
             <div className="lg:col-span-6 relative">
@@ -1317,7 +1534,13 @@ function HomePage({
                   )
                 )}
               </ul>
-              <LearnMoreLink href="/features" language={language} tone="sky" />
+              <LearnMoreLink
+                href={HOME_LINKS.onlineBooking.href}
+                anchor={HOME_LINKS.onlineBooking.anchor}
+                title={HOME_LINKS.onlineBooking.title}
+                language={language}
+                tone="sky"
+              />
             </div>
           </div>
         </div>
@@ -1383,7 +1606,13 @@ function HomePage({
                   <span>{mt("homeSosCheck2")}</span>
                 </li>
               </ul>
-              <LearnMoreLink href="/features" language={language} tone="rose" />
+              <LearnMoreLink
+                href={HOME_LINKS.loneWorkerSos.href}
+                anchor={HOME_LINKS.loneWorkerSos.anchor}
+                title={HOME_LINKS.loneWorkerSos.title}
+                language={language}
+                tone="rose"
+              />
             </div>
 
           </div>
@@ -1405,7 +1634,13 @@ function HomePage({
             </div>
             <h4 className="font-display font-bold text-white text-lg">{mt("whatsappTitle")}</h4>
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{mt("whatsappDesc")}</p>
-            <LearnMoreLink href="/whats-new/task-chat" language={language} tone="rose" />
+            <LearnMoreLink
+              href={HOME_LINKS.whatsappTaskChat.href}
+              anchor={HOME_LINKS.whatsappTaskChat.anchor}
+              title={HOME_LINKS.whatsappTaskChat.title}
+              language={language}
+              tone="rose"
+            />
           </div>
           <div className="bg-slate-900/10 backdrop-blur-sm border border-slate-900 p-8 rounded-2xl text-left space-y-4 hover:border-slate-800 hover:-translate-y-1 transition-all duration-300 shadow-sm">
             <div className="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-400 border border-rose-500/20 font-bold">
@@ -1413,6 +1648,13 @@ function HomePage({
             </div>
             <h4 className="font-display font-bold text-white text-lg">{mt("spreadsheetTitle")}</h4>
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{mt("spreadsheetDesc")}</p>
+            <LearnMoreLink
+              href={HOME_LINKS.staleSpreadsheetScheduling.href}
+              anchor={HOME_LINKS.staleSpreadsheetScheduling.anchor}
+              title={HOME_LINKS.staleSpreadsheetScheduling.title}
+              language={language}
+              tone="rose"
+            />
           </div>
           <div className="bg-slate-900/10 backdrop-blur-sm border border-slate-900 p-8 rounded-2xl text-left space-y-4 hover:border-slate-800 hover:-translate-y-1 transition-all duration-300 shadow-sm">
             <div className="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-400 border border-rose-500/20 font-bold">
@@ -1420,6 +1662,29 @@ function HomePage({
             </div>
             <h4 className="font-display font-bold text-white text-lg">{mt("payrollTitle")}</h4>
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{mt("payrollDesc")}</p>
+            <div className="flex flex-wrap gap-x-4 gap-y-1">
+              <LearnMoreLink
+                href={HOME_LINKS.payrollSection.href}
+                anchor={HOME_LINKS.payrollSection.anchor}
+                title={HOME_LINKS.payrollSection.title}
+                language={language}
+                tone="rose"
+              />
+              <LearnMoreLink
+                href={HOME_LINKS.payrollQuickbooks.href}
+                anchor={HOME_LINKS.payrollQuickbooks.anchor}
+                title={HOME_LINKS.payrollQuickbooks.title}
+                language={language}
+                tone="rose"
+              />
+              <LearnMoreLink
+                href={HOME_LINKS.payrollRevenueAi.href}
+                anchor={HOME_LINKS.payrollRevenueAi.anchor}
+                title={HOME_LINKS.payrollRevenueAi.title}
+                language={language}
+                tone="rose"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -1492,12 +1757,54 @@ function HomePage({
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-left">
           {[
-            { icon: Calendar, title: mt("pillar1Title"), desc: mt("pillar1Desc"), href: "/features" },
-            { icon: Clock, title: mt("pillar2Title"), desc: mt("pillar2Desc"), href: "/whats-new/offline-gps" },
-            { icon: CameraIcon, title: mt("pillar3Title"), desc: mt("pillar3Desc"), href: "/features" },
-            { icon: Database, title: mt("pillar4Title"), desc: mt("pillar4Desc"), href: "/whats-new/integrations-hub" },
-            { icon: Users, title: mt("pillar5Title"), desc: mt("pillar5Desc"), href: "/whats-new/task-chat" },
-            { icon: Sparkles, title: mt("pillar6Title"), desc: mt("pillar6Desc"), href: "/whats-new/ai-setup" },
+            {
+              icon: Calendar,
+              title: mt("pillar1Title"),
+              desc: mt("pillar1Desc"),
+              href: HOME_LINKS.schedulingDispatch.href,
+              anchor: HOME_LINKS.schedulingDispatch.anchor,
+              titleAttr: HOME_LINKS.schedulingDispatch.title,
+            },
+            {
+              icon: Clock,
+              title: mt("pillar2Title"),
+              desc: mt("pillar2Desc"),
+              href: HOME_LINKS.offlineBlock.href,
+              anchor: "GPS timers that work offline",
+              titleAttr: HOME_LINKS.offlineBlock.title,
+            },
+            {
+              icon: CameraIcon,
+              title: mt("pillar3Title"),
+              desc: mt("pillar3Desc"),
+              href: HOME_LINKS.beforeAfterProof.href,
+              anchor: HOME_LINKS.beforeAfterProof.anchor,
+              titleAttr: HOME_LINKS.beforeAfterProof.title,
+            },
+            {
+              icon: Database,
+              title: mt("pillar4Title"),
+              desc: mt("pillar4Desc"),
+              href: HOME_LINKS.googleSheets.href,
+              anchor: HOME_LINKS.googleSheets.anchor,
+              titleAttr: HOME_LINKS.googleSheets.title,
+            },
+            {
+              icon: Users,
+              title: mt("pillar5Title"),
+              desc: mt("pillar5Desc"),
+              href: HOME_LINKS.teamPayrollHr.href,
+              anchor: HOME_LINKS.teamPayrollHr.anchor,
+              titleAttr: HOME_LINKS.teamPayrollHr.title,
+            },
+            {
+              icon: Sparkles,
+              title: mt("pillar6Title"),
+              desc: mt("pillar6Desc"),
+              href: HOME_LINKS.aiScheduling.href,
+              anchor: HOME_LINKS.aiScheduling.anchor,
+              titleAttr: HOME_LINKS.aiScheduling.title,
+            },
           ].map((pillar, i) => {
             const Icon = pillar.icon;
             return (
@@ -1507,7 +1814,12 @@ function HomePage({
                 </div>
                 <h4 className="font-display font-bold text-white text-base group-hover:text-brand-amber transition-colors duration-200">{pillar.title}</h4>
                 <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{pillar.desc}</p>
-                <LearnMoreLink href={pillar.href} language={language} />
+                <LearnMoreLink
+                  href={pillar.href}
+                  anchor={pillar.anchor}
+                  title={pillar.titleAttr}
+                  language={language}
+                />
               </div>
             );
           })}
@@ -1556,16 +1868,18 @@ function HomePage({
             <span className="px-3 py-1 bg-emerald-500/10 text-emerald-400 text-[10px] font-mono font-bold rounded-lg border border-emerald-500/20">{mt("billingBadge")}</span>
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight leading-none">{mt("billingTitle")}</h2>
             <p className="text-xs sm:text-sm text-slate-305 leading-relaxed">
-              {mt("billingDesc")}
+              <LinkedPhrases
+                text={mt("billingDesc")}
+                links={[
+                  { anchor: "work hours", href: LINKS.cleaningPayrollSoftware.href, title: LINKS.cleaningPayrollSoftware.title },
+                  { anchor: "customer invoice", href: LINKS.whatsNewQuickbooks.href, title: LINKS.whatsNewQuickbooks.title },
+                ]}
+              />
             </p>
             <ul className="space-y-4 text-xs sm:text-sm text-slate-400 pt-2">
               <li className="flex gap-3 items-center"><span className="text-brand-amber text-lg">✓</span><span>{mt("billingCheck1")}</span></li>
               <li className="flex gap-3 items-center"><span className="text-brand-amber text-lg">✓</span><span>{mt("billingCheck2")}</span></li>
             </ul>
-            <div className="flex flex-wrap gap-4 pt-1">
-              <LearnMoreLink href="/whats-new/self-serve-billing" language={language} />
-              <LearnMoreLink href="/whats-new/revenue-ai" language={language} />
-            </div>
           </div>
 
           <div className="lg:col-span-6 relative z-10 flex justify-center">

@@ -16,6 +16,7 @@ function PromoVisual({
   sizes,
   className = "",
   priority = false,
+  quality = 72,
 }: {
   src: string;
   alt: string;
@@ -24,6 +25,8 @@ function PromoVisual({
   sizes: string;
   className?: string;
   priority?: boolean;
+  /** Dashboard/screenshot mockups tolerate mild compression. */
+  quality?: number;
 }) {
   return (
     <div className={`relative promo-visual ${className}`}>
@@ -37,7 +40,9 @@ function PromoVisual({
           height={height}
           className="promo-visual__img w-full h-auto object-contain"
           sizes={sizes}
+          quality={quality}
           priority={priority}
+          loading={priority ? undefined : "lazy"}
         />
       </div>
     </div>
@@ -92,7 +97,8 @@ export function PlatformIntroBand({ language }: { language: string }) {
             alt={copy.platformImgAlt}
             width={1704}
             height={1100}
-            sizes="(max-width: 1024px) 100vw, 60vw"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 700px"
+            quality={72}
           />
         </div>
       </div>
@@ -115,7 +121,8 @@ export function FeaturePromoImage({
       alt={alt}
       width={1600}
       height={1000}
-      sizes="(max-width: 1024px) 100vw, 55vw"
+      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 560px"
+      quality={70}
       className={className}
     />
   );
