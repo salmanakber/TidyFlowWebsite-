@@ -27,6 +27,7 @@ import {
   getWhatsNewUi,
   type NewFeatureSlug,
 } from "../content/newFeatures";
+import { INTERNAL_LINK_CLASS, WHATS_NEW_SOLUTION_LINK } from "../lib/internalLinks";
 import { getFeaturePageExtra } from "../content/featurePageExtra";
 import { getMarketingTranslation } from "../utils/marketingTranslations";
 
@@ -191,6 +192,19 @@ export function WhatsNewFeaturePage({ slug }: { slug: NewFeatureSlug }) {
                 {copy.headline}
               </h1>
               <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">{copy.body}</p>
+              {WHATS_NEW_SOLUTION_LINK[slug] && (
+                <p className="text-sm text-slate-400 leading-relaxed">
+                  Explore the matching{" "}
+                  <Link
+                    href={WHATS_NEW_SOLUTION_LINK[slug].href}
+                    title={WHATS_NEW_SOLUTION_LINK[slug].title}
+                    className={INTERNAL_LINK_CLASS}
+                  >
+                    {WHATS_NEW_SOLUTION_LINK[slug].anchor}
+                  </Link>{" "}
+                  page for the full workflow.
+                </p>
+              )}
               <p className="text-brand-amber/90 text-sm font-medium italic">{copy.cta}</p>
             </header>
 

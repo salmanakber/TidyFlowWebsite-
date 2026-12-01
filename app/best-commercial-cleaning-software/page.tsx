@@ -9,6 +9,7 @@ import {
   formatFeature,
   getToolById,
 } from "@/src/content/best-commercial-cleaning-software";
+import { SOLUTION_RELATED } from "@/src/lib/internalLinks";
 import { OG_IMAGE, SITE_URL } from "@/src/utils/seo";
 
 const CANONICAL = `${SITE_URL}/${PAGE_META.slug}`;
@@ -395,8 +396,33 @@ export default async function BestCommercialCleaningSoftwarePage(_props: PagePro
             <Link href="/contact" className="text-brand-amber hover:text-amber-300 font-semibold">
               book a demo
             </Link>
+            . Also read the{" "}
+            <Link
+              href="/blog/cleaning-software-buying-guide"
+              className="text-brand-amber hover:text-amber-300 font-semibold"
+            >
+              cleaning software buying guide
+            </Link>
             .
           </p>
+          <div className="pt-2">
+            <h3 className="font-display font-bold text-sm text-slate-200 uppercase tracking-wider mb-3">
+              Related solutions
+            </h3>
+            <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+              {(SOLUTION_RELATED["best-commercial-cleaning-software"] || []).map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    title={link.title}
+                    className="text-brand-amber hover:text-amber-300 font-semibold"
+                  >
+                    {link.anchor}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         {/* FAQ as H3 + paragraph */}

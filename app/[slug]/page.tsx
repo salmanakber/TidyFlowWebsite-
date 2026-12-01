@@ -116,13 +116,20 @@ export default async function SeoLandingRoute({ params, searchParams }: LandingR
     isPartOf: { "@type": "SoftwareApplication", name: "TidyFlow", url: SITE_URL },
   };
 
+  // New scheduling landing: BreadcrumbList + FAQPage only (no Offer / Review schema).
+  const omitSoftwareOffer = slug === "janitorial-scheduling-software";
+
   return (
     <>
       <SeoLandingPage slug={slug as SeoLandingSlug} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPage) }} />
+      {!omitSoftwareOffer && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPage) }} />
+      )}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />
+      {!omitSoftwareOffer && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />
+      )}
     </>
   );
 }

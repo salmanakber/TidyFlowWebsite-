@@ -206,8 +206,8 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
         title: "Recurring janitorial routes",
         description: "Automate weekly and monthly visits per property with team assignment.",
         benefit: "Contract schedules regenerate without manual copy-paste.",
-        linkHref: "/cleaning-scheduling-software",
-        linkLabel: "Scheduling software",
+        linkHref: "/janitorial-scheduling-software",
+        linkLabel: "janitorial scheduling software",
       },
       {
         title: "Offline janitorial app",
@@ -255,6 +255,207 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
       { q: "Can janitors clock in without signal?", a: "Yes. The field app queues GPS and job events offline and syncs when connectivity returns." },
       { q: "Can we share proof with facility managers?", a: "Yes. PDF job reports and secure client portal links share completion evidence." },
       { q: "Does TidyFlow handle recurring night shifts?", a: "Yes. Recurring jobs and rota tools support fixed night routes and rotating teams." },
+    ],
+  },
+
+  "janitorial-scheduling-software": {
+    seoTitle: "Janitorial Scheduling Software with GPS Proof | TidyFlow",
+    seoDescription:
+      "Schedule janitorial crews, verify GPS clock-ins and photo proof offline, and run payroll in one app. Start a 14-day free trial — no card needed.",
+    keywords:
+      "janitorial scheduling software, janitorial service scheduling software, janitorial crew scheduling, cleaning crew scheduling, janitorial rota software, TidyFlow",
+    eyebrow: "Janitorial scheduling software",
+    h1: "Janitorial scheduling software for crews that work offline",
+    heroSubtitle:
+      "TidyFlow is janitorial service scheduling software that plans recurring routes, assigns crews, and verifies every shift with GPS and photos. Cleaners finish jobs in basements with no signal. Hours flow to payroll without a second spreadsheet.",
+    navLabel: "Janitorial scheduling",
+    problems: {
+      title: "Why janitorial schedules break",
+      items: [
+        "Night crews hit dead zones and cannot log completion on the tool that needed live signal.",
+        "Substitute cleaners arrive without site notes that lived only in a group chat.",
+        "Schedules live in spreadsheets and chat groups that never match the field app.",
+        "One supervisor cannot verify every start time across buildings on the same night.",
+        "Last-minute changes never reach the crew before they leave for the first site.",
+      ],
+    },
+    solution: {
+      title: "How TidyFlow schedules janitorial crews",
+      paragraphs: [
+        "Janitorial crew scheduling fails when the plan and the proof live in different places. TidyFlow keeps the rota, the job list, and the field record on one path from publish to payroll.",
+      ],
+      subsections: [
+        {
+          heading: "Recurring routes per site",
+          paragraphs: [
+            "Build recurring routes per site with standing teams or rotating staff. Publish once so weekly and monthly visits regenerate without copy-paste. Each property keeps its own access notes and checklist.",
+          ],
+        },
+        {
+          heading: "Drag-and-drop rota and dispatch",
+          paragraphs: [
+            "Drag cleaners onto shifts in the week view. The rota flags leave conflicts before you publish. Reassign open jobs from the dashboard or mobile when someone calls in sick.",
+          ],
+        },
+        {
+          heading: "AI-suggested assignees",
+          paragraphs: [
+            "[AI scheduling](/whats-new/ai-setup) suggests assignees. The manager makes the final call before the assignment is published.",
+          ],
+        },
+        {
+          heading: "Google Sheets sync",
+          paragraphs: [
+            "Keep a spreadsheet master if your office still needs it. [Google Sheets sync](/whats-new/integrations-hub) is two-way, so the app and the sheet stay aligned.",
+          ],
+        },
+        {
+          heading: "Live alerts for changes",
+          paragraphs: [
+            "Live alerts fire when a job or assignment changes. Assignments appear on cleaner mobile job lists straight away.",
+          ],
+        },
+      ],
+      closingParagraphs: [
+        "This page focuses on crew planning and shift proof. For broader rota tools across residential and commercial books, see [cleaning scheduling software](/cleaning-scheduling-software). For the full janitorial stack beyond scheduling, open [janitorial software](/janitorial-software).",
+      ],
+    },
+    pricing: {
+      title: "Pricing",
+      paragraphs: [
+        "Start a 14-day free trial with no credit card. Plans are named Startup, Standard, and Premium, with Startup from $25/mo. Live rota builder dispatch, Google Sheets sync and wage rules start on the Standard plan ($79/mo). QuickBooks invoice sync is on Premium ($149/mo). Compare limits for properties and cleaners on the [pricing](/pricing) page.",
+      ],
+    },
+    features: [
+      {
+        title: "Verify every shift",
+        description:
+          "GPS geofenced clock-in and completion mark who was on site. Offline timers and checklists keep running when the tower has no signal, then sync later. Before/after photos land in client reports. An SOS button supports lone workers on late routes.",
+        linkHref: "/offline-cleaning-software",
+        linkLabel: "offline cleaning software",
+      },
+      {
+        title: "Photo QC for site proof",
+        description:
+          "Attach before/after photos to the same job the schedule created. Facility clients get evidence with timestamps on the visit record.",
+        linkHref: "/cleaning-inspection-software",
+        linkLabel: "cleaning inspection software",
+      },
+      {
+        title: "From schedule to payroll",
+        description:
+          "Verified hours feed timesheets, per-user wage rates, and payslip exports. Approve the shift once. Payroll uses the same record the cleaner finished on site. GPS checks and offline timers give a record of hours for each shift, including night routes. For more on verified field hours, see [janitorial time tracking software](/blog/janitorial-time-tracking-software).",
+        benefit: "GPS and offline timers create a shared record of hours tied to the job.",
+        linkHref: "/cleaning-payroll-software",
+        linkLabel: "cleaning payroll software",
+      },
+      {
+        title: "Invoices after the visit",
+        description:
+          "When work is complete, create client invoices from the job. Sync customers and line items into QuickBooks Online on supported plans so bookkeeping matches the schedule that ran in the field.",
+        linkHref: "/whats-new/quickbooks",
+        linkLabel: "QuickBooks invoice sync",
+      },
+      {
+        title: "Multi-site contract books",
+        description:
+          "Schedule subcontracted crews and standing contracts across offices, schools, and plants. Link each visit to its contract site.",
+        linkHref: "/contract-cleaning-software",
+        linkLabel: "contract cleaning software",
+      },
+      {
+        title: "Commercial portfolios",
+        description:
+          "When janitorial routes sit inside larger facility contracts, keep crew planning next to commercial ops. Scheduling stays tied to proof and payroll as the book grows.",
+        linkHref: "/commercial-cleaning-software",
+        linkLabel: "commercial cleaning software",
+      },
+    ],
+    howItWorks: {
+      title: "Plan → Assign → Alert → Prove → Pay",
+      steps: [
+        {
+          title: "Plan routes",
+          description:
+            "Set recurring janitorial visits per site with standing or rotating crews and site-level notes.",
+        },
+        {
+          title: "Assign people",
+          description:
+            "Drag cleaners onto shifts. Review leave and conflict warnings before you publish the week.",
+        },
+        {
+          title: "Push changes",
+          description:
+            "Last-minute swaps hit the field app with live alerts instead of a buried chat message.",
+        },
+        {
+          title: "Prove the visit",
+          description:
+            "GPS clock-in, offline checklists, and photos close the job even when the basement has no signal.",
+        },
+        {
+          title: "Pay and invoice",
+          description:
+            "Approved hours feed payroll. Client invoices can sync to QuickBooks when your plan supports it.",
+        },
+      ],
+    },
+    useCases: {
+      title: "Who uses janitorial scheduling software",
+      items: [
+        {
+          title: "Office and corporate janitorial",
+          description:
+            "After-hours routes across towers with shared supervisors, fixed night patterns, and proof for facility contacts by morning.",
+        },
+        {
+          title: "Education and public buildings",
+          description:
+            "Multi-floor sites where crews need offline completion and clear site notes so substitutes are not lost without a radio.",
+        },
+        {
+          title: "Industrial and plant janitorial",
+          description:
+            "Restricted zones, long walks between buildings, and proof plant managers can open without digging through chat threads.",
+        },
+        {
+          title: "Subcontracted janitorial providers",
+          description:
+            "Role-based access so client managers and field crews see only the jobs they should run that night.",
+        },
+        {
+          title: "Multi-site contract cleaners",
+          description:
+            "Growing books that need commercial depth with scheduling that stays tied to payroll, photos, and client reports.",
+        },
+      ],
+    },
+    faqs: [
+      {
+        q: "Can I change a schedule at the last minute?",
+        a: "Yes. Reassign open jobs from the web dashboard or mobile when someone calls in sick. Cleaners see the update on their job list with live alerts.",
+      },
+      {
+        q: "Can I schedule crews across multiple buildings?",
+        a: "Yes. Create properties for each site, then build recurring visits and rotas across the portfolio from one calendar and dispatch view.",
+      },
+      {
+        q: "Does it work without internet?",
+        a: "Yes. The field app runs timers, checklists, and photos offline. Queued data syncs when signal returns so basement sites still close cleanly.",
+      },
+      {
+        q: "Does it handle recurring night shifts?",
+        a: "Yes. Recurring jobs and rota tools support fixed night routes and rotating teams without rebuilding the week by hand.",
+      },
+      {
+        q: "Can I keep using Google Sheets?",
+        a: "Yes. Two-way Google Sheets sync keeps a spreadsheet master aligned with app assignments on Standard and above while crews work from the mobile list.",
+      },
+      {
+        q: "How do I prove the work was done?",
+        a: "GPS-verified clock-in and completion, checklist history, and before/after photos attach to the job. Share branded PDF reports or portal links with clients.",
+      },
     ],
   },
 
@@ -477,6 +678,7 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
       paragraphs: [
         "TidyFlow scheduling is not a standalone calendar — assignments push to cleaner mobile job lists in real time. Recurring jobs generate contract visits automatically. The rota builder respects approved leave.",
         "Google Sheets two-way sync lets teams keep a spreadsheet master while TidyFlow executes dispatch. AI can suggest assignees; managers always make the final call.",
+        "Night and multi-site crews can also evaluate [janitorial scheduling software](/janitorial-scheduling-software) when routes need GPS proof and offline completion on the same plan.",
       ],
     },
     features: [

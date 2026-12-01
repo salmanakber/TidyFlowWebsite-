@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { INTERNAL_LINK_CLASS } from "../lib/internalLinks";
 
 const LINK_RE = /\[([^\]]+)\]\(([^)]+)\)/g;
 
@@ -22,7 +23,7 @@ export function BlogRichText({ text, className }: { text: string; className?: st
         <Link
           key={`${href}-${match.index}`}
           href={href}
-          className="text-brand-amber font-semibold underline underline-offset-2 decoration-brand-amber/40 hover:decoration-brand-amber"
+          className={INTERNAL_LINK_CLASS}
         >
           {label}
         </Link>
@@ -34,7 +35,7 @@ export function BlogRichText({ text, className }: { text: string; className?: st
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-brand-amber font-semibold underline underline-offset-2 decoration-brand-amber/40 hover:decoration-brand-amber"
+          className={INTERNAL_LINK_CLASS}
         >
           {label}
         </a>

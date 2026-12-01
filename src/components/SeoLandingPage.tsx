@@ -19,11 +19,13 @@ import {
   WifiOff,
 } from "lucide-react";
 import { MarketingShell } from "./MarketingSite";
+import { BlogRichText } from "./BlogRichText";
 import { useSite } from "../context/SiteContext";
 import { getSeoLandingCopy } from "../content/seoLandings";
 import { getSeoLandingBySlug } from "../content/seoLandings/registry";
 import { getSeoLandingUi } from "../content/seoLandings/uiLocales";
 import type { SeoLandingSlug } from "../content/seoLandings/types";
+import { SOLUTION_RELATED, type InternalLink } from "../lib/internalLinks";
 
 const ICONS: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
   Building2,
@@ -88,18 +90,16 @@ export function SeoLandingPage({ slug }: { slug: SeoLandingSlug }) {
 
   if (!def) return null;
 
-  const related = def.related
-    .map((relSlug) => {
-      const relDef = getSeoLandingBySlug(relSlug);
-      if (!relDef) return null;
+  const relatedFromConfig: InternalLink[] =
+    SOLUTION_RELATED[slug] ||
+    def.related.map((relSlug) => {
       const relCopy = getSeoLandingCopy(relSlug, language);
-      return { slug: relSlug, def: relDef, copy: relCopy };
-    })
-    .filter(Boolean) as {
-    slug: SeoLandingSlug;
-    def: NonNullable<ReturnType<typeof getSeoLandingBySlug>>;
-    copy: ReturnType<typeof getSeoLandingCopy>;
-  }[];
+      return {
+        href: `/${relSlug}`,
+        anchor: relCopy?.navLabel || relSlug,
+        title: relCopy?.h1 || relSlug,
+      };
+    });
 
   const goTrial = () => router.push("/contact");
 
@@ -167,11 +167,42 @@ export function SeoLandingPage({ slug }: { slug: SeoLandingSlug }) {
           </h2>
           <div className="space-y-4 max-w-3xl">
             {copy.solution.paragraphs.map((p) => (
-              <p key={p.slice(0, 48)} className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                {p}
-              </p>
+              <BlogRichText
+                key={p.slice(0, 48)}
+                text={p}
+                className="text-slate-300 text-sm sm:text-base leading-relaxed"
+              />
             ))}
           </div>
+          {copy.solution.subsections && copy.solution.subsections.length > 0 && (
+            <div className="space-y-8 max-w-3xl mt-8">
+              {copy.solution.subsections.map((sub) => (
+                <div key={sub.heading} className="space-y-3">
+                  <h3 className="font-display font-bold text-lg sm:text-xl text-white tracking-tight">
+                    {sub.heading}
+                  </h3>
+                  {sub.paragraphs.map((p) => (
+                    <BlogRichText
+                      key={p.slice(0, 48)}
+                      text={p}
+                      className="text-slate-300 text-sm sm:text-base leading-relaxed"
+                    />
+                  ))}
+                </div>
+              ))}
+            </div>
+          )}
+          {copy.solution.closingParagraphs && copy.solution.closingParagraphs.length > 0 && (
+            <div className="space-y-4 max-w-3xl mt-8">
+              {copy.solution.closingParagraphs.map((p) => (
+                <BlogRichText
+                  key={p.slice(0, 48)}
+                  text={p}
+                  className="text-slate-300 text-sm sm:text-base leading-relaxed"
+                />
+              ))}
+            </div>
+          )}
         </section>
 
         {/* Features */}
@@ -187,8 +218,13 @@ export function SeoLandingPage({ slug }: { slug: SeoLandingSlug }) {
                 className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 flex flex-col gap-3 hover:border-brand-amber/25 transition-colors"
               >
                 <h3 className="font-display font-bold text-lg text-white">{feat.title}</h3>
-                <p className="text-sm text-slate-400 leading-relaxed flex-1">{feat.description}</p>
-                <p className="text-xs text-brand-amber/90 font-medium">{feat.benefit}</p>
+                <BlogRichText
+                  text={feat.description}
+                  className="text-sm text-slate-400 leading-relaxed flex-1"
+                />
+                {feat.benefit ? (
+                  <p className="text-xs text-brand-amber/90 font-medium">{feat.benefit}</p>
+                ) : null}
                 <Link
                   href={feat.linkHref}
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-amber hover:text-amber-300 mt-1"
@@ -200,6 +236,26 @@ export function SeoLandingPage({ slug }: { slug: SeoLandingSlug }) {
             ))}
           </div>
         </section>
+
+        {copy.pricing && (
+          <section className="mb-16 sm:mb-20 max-w-3xl" aria-labelledby="pricing-heading">
+            <h2
+              id="pricing-heading"
+              className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight mb-5"
+            >
+              {copy.pricing.title}
+            </h2>
+            <div className="space-y-4">
+              {copy.pricing.paragraphs.map((p) => (
+                <BlogRichText
+                  key={p.slice(0, 48)}
+                  text={p}
+                  className="text-slate-300 text-sm sm:text-base leading-relaxed"
+                />
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* How it works */}
         <section className="mb-16 sm:mb-20" aria-labelledby="how-heading">
@@ -282,25 +338,33 @@ export function SeoLandingPage({ slug }: { slug: SeoLandingSlug }) {
           <div className="lg:col-span-7 space-y-6">
             <CtaRow ui={ui} onTrial={goTrial} />
           </div>
-          {related.length > 0 && (
+          {relatedFromConfig.length > 0 && (
             <aside className="lg:col-span-5 space-y-4">
               <h2 className="font-display font-bold text-sm text-slate-200 uppercase tracking-wider">
                 {ui.relatedSolutions}
               </h2>
               <div className="space-y-2">
-                {related.map(({ slug: relSlug, def: relDef, copy: relCopy }) => (
-                  <Link
-                    key={relSlug}
-                    href={`/${relSlug}`}
-                    className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900/40 hover:border-brand-amber/30 px-4 py-3 transition-colors"
-                  >
-                    <LandingIcon name={relDef.icon} className="text-brand-amber shrink-0" />
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-white truncate">{relCopy.navLabel}</p>
-                      <p className="text-[11px] text-slate-500 truncate">{relCopy.h1}</p>
-                    </div>
-                  </Link>
-                ))}
+                {relatedFromConfig.map((link) => {
+                  const relSlug = link.href.replace(/^\//, "").split("/")[0];
+                  const relDef = getSeoLandingBySlug(relSlug);
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      title={link.title}
+                      className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900/40 hover:border-brand-amber/30 px-4 py-3 transition-colors"
+                    >
+                      <LandingIcon
+                        name={relDef?.icon || "Sparkles"}
+                        className="text-brand-amber shrink-0"
+                      />
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-white truncate">{link.anchor}</p>
+                        <p className="text-[11px] text-slate-500 truncate">{link.title}</p>
+                      </div>
+                    </Link>
+                  );
+                })}
               </div>
             </aside>
           )}

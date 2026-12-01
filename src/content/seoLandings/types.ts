@@ -2,6 +2,7 @@ export type SeoLandingSlug =
   | "cleaning-company-software"
   | "cleaning-management-software"
   | "janitorial-software"
+  | "janitorial-scheduling-software"
   | "commercial-cleaning-software"
   | "contract-cleaning-software"
   | "cleaning-scheduling-software"
@@ -14,7 +15,8 @@ export type SeoLandingSlug =
 export type SeoLandingFeature = {
   title: string;
   description: string;
-  benefit: string;
+  /** Optional outcome/support line under the description. */
+  benefit?: string;
   linkHref: string;
   linkLabel: string;
 };
@@ -31,6 +33,11 @@ export type SeoLandingUseCase = {
 
 export type SeoLandingFaq = { q: string; a: string };
 
+export type SeoLandingSolutionSubsection = {
+  heading: string;
+  paragraphs: string[];
+};
+
 export type SeoLandingCopy = {
   seoTitle: string;
   seoDescription: string;
@@ -39,7 +46,16 @@ export type SeoLandingCopy = {
   h1: string;
   heroSubtitle: string;
   problems: { title: string; items: string[] };
-  solution: { title: string; paragraphs: string[] };
+  solution: {
+    title: string;
+    paragraphs: string[];
+    /** Optional H3 blocks under the solution H2 (used by some landings). */
+    subsections?: SeoLandingSolutionSubsection[];
+    /** Optional closing paragraphs after subsections. */
+    closingParagraphs?: string[];
+  };
+  /** Optional dedicated Pricing H2 (rendered after features when present). */
+  pricing?: { title: string; paragraphs: string[] };
   features: SeoLandingFeature[];
   howItWorks: { title: string; steps: SeoLandingStep[] };
   useCases: { title: string; items: SeoLandingUseCase[] };

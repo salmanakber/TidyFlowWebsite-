@@ -7,6 +7,7 @@ import Logo from "./Logo";
 import { Menu, X, BookOpen, ChevronRight, ChevronDown, Check, Sun, Moon, Monitor } from "lucide-react";
 import { getMarketingTranslation } from "../utils/marketingTranslations";
 import { pathForPage } from "../utils/seo";
+import { SOLUTIONS_NAV } from "../lib/internalLinks";
 import AuthLoginLink from "./AuthLoginLink";
 
 export const SUPPORTED_LANGUAGES = [
@@ -48,6 +49,8 @@ export default function Header({
   const [isScrolled, setIsScrolled] = useState(false);
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const [themeDropdownOpen, setThemeDropdownOpen] = useState(false);
+  const [solutionsOpen, setSolutionsOpen] = useState(false);
+  const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 12);
@@ -104,6 +107,10 @@ export default function Header({
     whatsNew: {
       en: "What's New", pt: "Novidades", es: "Novedades", ar: "الجديد", cn: "新功能",
       fr: "Nouveautés", de: "Neuheiten", pl: "Nowości", no: "Nyheter", sv: "Nyheter", it: "Novità",
+    },
+    solutions: {
+      en: "Solutions", pt: "Soluções", es: "Soluciones", ar: "الحلول", cn: "解决方案",
+      fr: "Solutions", de: "Lösungen", pl: "Rozwiązania", no: "Løsninger", sv: "Lösningar", it: "Soluzioni",
     },
     userGuide: {
       en: "Guide", pt: "Guia", es: "Guía", ar: "الدليل", cn: "指南",
@@ -166,12 +173,20 @@ export default function Header({
 
   const openLang = () => {
     setThemeDropdownOpen(false);
+    setSolutionsOpen(false);
     setLangDropdownOpen((v) => !v);
   };
 
   const openTheme = () => {
     setLangDropdownOpen(false);
+    setSolutionsOpen(false);
     setThemeDropdownOpen((v) => !v);
+  };
+
+  const openSolutions = () => {
+    setLangDropdownOpen(false);
+    setThemeDropdownOpen(false);
+    setSolutionsOpen((v) => !v);
   };
 
   const ThemeMenu = ({ align = "right" }: { align?: "left" | "right" }) => (
@@ -263,23 +278,101 @@ export default function Header({
             {navItems.map((item) => {
               const isActive = activeTab === "marketing" && marketingPage === item.id;
               const isIntegrations = item.id === "integrations";
+              const solutionsAfter = item.id === "features";
               return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleNavClick(item.id)}
-                  className={`text-[12px] xl:text-[13px] font-medium tracking-wide transition-all hover:text-brand-amber cursor-pointer whitespace-nowrap ${
-                    isIntegrations
-                      ? isActive
-                        ? "text-emerald-300 bg-emerald-500/15 border border-emerald-400/40 px-1.5 xl:px-2 py-0.5 rounded-full font-semibold"
-                        : "text-emerald-400/90 hover:text-emerald-300 border border-emerald-500/25 px-1.5 xl:px-2 py-0.5 rounded-full bg-emerald-500/5"
-                      : isActive
-                        ? "text-brand-amber font-semibold"
-                        : "text-slate-300"
-                  }`}
-                >
-                  {item.label}
-                </button>
+                <React.Fragment key={item.id}>
+                  <button
+                    type="button"
+                    onClick={() => handleNavClick(item.id)}
+                    className={`text-[12px] xl:text-[13px] font-medium tracking-wide transition-all hover:text-brand-amber cursor-pointer whitespace-nowrap ${
+                      isIntegrations
+                        ? isActive
+                          ? "text-emerald-300 bg-emerald-500/15 border border-emerald-400/40 px-1.5 xl:px-2 py-0.5 rounded-full font-semibold"
+                          : "text-emerald-400/90 hover:text-emerald-300 border border-emerald-500/25 px-1.5 xl:px-2 py-0.5 rounded-full bg-emerald-500/5"
+                        : isActive
+                          ? "text-brand-amber font-semibold"
+                          : "text-slate-300"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                  {solutionsAfter && (
+                    <div className="relative">
+                      <button
+                        type="button"
+                        id="solutions-menu-button"
+                        onClick={openSolutions}
+                        onKeyDown={(e) => {
+                          if (e.key === "Escape") {
+                            setSolutionsOpen(false);
+                            return;
+                          }
+                          if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            setSolutionsOpen(true);
+                            requestAnimationFrame(() => {
+                              document
+                                .querySelector<HTMLElement>("#solutions-menu a[role='menuitem']")
+                                ?.focus();
+                            });
+                          }
+                        }}
+                        className={`text-[12px] xl:text-[13px] font-medium tracking-wide transition-all hover:text-brand-amber cursor-pointer whitespace-nowrap inline-flex items-center gap-0.5 ${
+                          solutionsOpen ? "text-brand-amber font-semibold" : "text-slate-300"
+                        }`}
+                        aria-expanded={solutionsOpen}
+                        aria-haspopup="menu"
+                        aria-controls="solutions-menu"
+                      >
+                        {t("solutions")}
+                        <ChevronDown
+                          size={12}
+                          className={`transition-transform ${solutionsOpen ? "rotate-180" : ""}`}
+                        />
+                      </button>
+                      {solutionsOpen && (
+                        <div
+                          className="fixed inset-0 z-40"
+                          onClick={() => setSolutionsOpen(false)}
+                          aria-hidden
+                        />
+                      )}
+                      {/* Always in DOM so hrefs appear in SSR HTML; visually panel when open */}
+                      <div
+                        id="solutions-menu"
+                        role="menu"
+                        aria-labelledby="solutions-menu-button"
+                        className={
+                          solutionsOpen
+                            ? "absolute left-0 mt-1.5 w-56 bg-slate-950 border border-slate-800 rounded-lg shadow-xl py-1 z-50"
+                            : "sr-only"
+                        }
+                        onKeyDown={(e) => {
+                          if (e.key === "Escape") {
+                            setSolutionsOpen(false);
+                            document.getElementById("solutions-menu-button")?.focus();
+                          }
+                        }}
+                      >
+                        {SOLUTIONS_NAV.map((link) => (
+                          <Link
+                            key={link.href}
+                            href={link.href}
+                            role="menuitem"
+                            title={link.title}
+                            onClick={() => {
+                              setSolutionsOpen(false);
+                              setIsOpen(false);
+                            }}
+                            className="block w-full text-left px-3 py-2 text-[12px] text-slate-300 hover:bg-slate-900 hover:text-brand-amber transition-colors focus:bg-slate-900 focus:text-brand-amber focus:outline-none"
+                          >
+                            {link.anchor}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </React.Fragment>
               );
             })}
           </nav>
@@ -414,23 +507,70 @@ export default function Header({
             {navItems.map((item) => {
               const isActive = activeTab === "marketing" && marketingPage === item.id;
               const isIntegrations = item.id === "integrations";
+              const solutionsAfter = item.id === "features";
               return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleNavClick(item.id)}
-                  className={`w-full text-left py-2 px-2.5 rounded-md text-sm transition-colors cursor-pointer ${
-                    isIntegrations
-                      ? isActive
-                        ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-semibold"
-                        : "text-emerald-400 border border-emerald-500/20 bg-emerald-500/5"
-                      : isActive
-                        ? "bg-slate-800 text-brand-amber font-semibold"
-                        : "text-slate-300 hover:bg-slate-800/50"
-                  }`}
-                >
-                  {item.label}
-                </button>
+                <React.Fragment key={item.id}>
+                  <button
+                    type="button"
+                    onClick={() => handleNavClick(item.id)}
+                    className={`w-full text-left py-2 px-2.5 rounded-md text-sm transition-colors cursor-pointer ${
+                      isIntegrations
+                        ? isActive
+                          ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-semibold"
+                          : "text-emerald-400 border border-emerald-500/20 bg-emerald-500/5"
+                        : isActive
+                          ? "bg-slate-800 text-brand-amber font-semibold"
+                          : "text-slate-300 hover:bg-slate-800/50"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                  {solutionsAfter && (
+                    <div className="rounded-md border border-slate-800/80 overflow-hidden">
+                      <button
+                        type="button"
+                        id="mobile-solutions-menu-button"
+                        onClick={() => setMobileSolutionsOpen((v) => !v)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Escape") setMobileSolutionsOpen(false);
+                        }}
+                        className="w-full text-left py-2 px-2.5 text-sm text-slate-300 hover:bg-slate-800/50 flex items-center justify-between cursor-pointer"
+                        aria-expanded={mobileSolutionsOpen}
+                        aria-controls="mobile-solutions-menu"
+                        aria-haspopup="menu"
+                      >
+                        {t("solutions")}
+                        <ChevronDown
+                          size={14}
+                          className={`transition-transform ${mobileSolutionsOpen ? "rotate-180" : ""}`}
+                        />
+                      </button>
+                      {/* Always in DOM for crawlers; collapse visually when closed */}
+                      <div
+                        id="mobile-solutions-menu"
+                        role="menu"
+                        aria-labelledby="mobile-solutions-menu-button"
+                        className={mobileSolutionsOpen ? "pb-1 bg-slate-950/50" : "sr-only"}
+                      >
+                        {SOLUTIONS_NAV.map((link) => (
+                          <Link
+                            key={link.href}
+                            href={link.href}
+                            role="menuitem"
+                            title={link.title}
+                            onClick={() => {
+                              setIsOpen(false);
+                              setMobileSolutionsOpen(false);
+                            }}
+                            className="block py-2 pl-4 pr-2.5 text-sm text-slate-400 hover:text-brand-amber hover:bg-slate-800/50 focus:text-brand-amber focus:outline-none"
+                          >
+                            {link.anchor}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </React.Fragment>
               );
             })}
             <Link

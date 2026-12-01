@@ -60,7 +60,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Why office accounts break general field-service apps",
         paragraphs: [
-          "An office tower is not a plumber’s single visit. You have stacked floors, restrooms on a rota, keys or access codes, and a facilities contact who wants proof before 8 a.m. — while your crew worked with no cell signal in the basement.",
+          "An office tower is not a plumber’s single visit. You have stacked floors, restrooms on a rota, keys or access codes, and a facilities contact who wants proof before 8 a.m. — while your crew worked with no cell signal in the basement. Teams evaluating [commercial cleaning software](/commercial-cleaning-software) often start with office portfolios.",
           "Generic FSM tools assume live internet and a one-job-one-tech day. Office cleaning needs an offline timer, a floor checklist, before/after photos, and a branded PDF that matches the same job your payroll used.",
         ],
       },
@@ -99,7 +99,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "The residential mess is not ‘too small for software’",
         paragraphs: [
-          "A 12-home maid book still has no-shows, last-minute swaps, disputed hours, and clients who want photo proof that the oven was done. Spreadsheets plus WhatsApp work until the first payroll fight.",
+          "A 12-home maid book still has no-shows, last-minute swaps, disputed hours, and clients who want photo proof that the oven was done. Spreadsheets plus WhatsApp work until the first payroll fight. Pair this with a full [cleaning company software](/cleaning-company-software) stack when you outgrow chats.",
           "Maid service software should remember preferred cleaners, leave and conflicts, travel between jobs, and a checklist that matches the package the client paid for — not a blank timer.",
         ],
       },
@@ -154,7 +154,7 @@ export const BLOG_POSTS: BlogPost[] = [
         heading: "SLAs fail in the gaps between tools",
         paragraphs: [
           "A commercial cleaning contract is a promise: sites cleaned, hours billed, quality evidenced. If dispatch, time, QA, and invoicing live in four systems, you will miss a site and still pay the crew — or invoice a client you cannot prove.",
-          "Contract cleaning software is not a calendar. It is a pipeline: who is assigned, did they arrive, what was done, who approved hours, and what invoice those hours became.",
+          "[Contract cleaning software](/contract-cleaning-software) is not a calendar. It is a pipeline: who is assigned, did they arrive, what was done, who approved hours, and what invoice those hours became.",
         ],
       },
       {
@@ -192,7 +192,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Why cleaning time clocks are different from office HR apps",
         paragraphs: [
-          "A cleaner in a hospital basement cannot walk outside to punch. A general time-clock app that needs live internet — or that never proves they were on the property — creates disputed overtime and unpaid callbacks.",
+          "A cleaner in a hospital basement cannot walk outside to punch. A general time-clock app that needs live internet — or that never proves they were on the property — creates disputed overtime and unpaid callbacks. That payroll handoff is covered in our [cleaning payroll software](/cleaning-payroll-software) overview.",
           "Janitorial time tracking needs three things together: a work timer that runs offline, presence verification at the site, and hours that flow into payroll without a Friday spreadsheet rebuild.",
         ],
       },
@@ -231,7 +231,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Dispatch is where growth breaks first",
         paragraphs: [
-          "When one manager holds the week in their head, adding a third crew means missed sites. WhatsApp ‘who can take Park Street?’ is not dispatch — it is a raffle.",
+          "When one manager holds the week in their head, adding a third crew means missed sites. WhatsApp ‘who can take Park Street?’ is not dispatch — it is a raffle. See also [cleaning scheduling software](/cleaning-scheduling-software) for rota and route design.",
           "Cleaning dispatch software should show unassigned slots, leave locks, double-booking warnings, and property pins so travel time is visible before you publish the rota.",
         ],
       },
@@ -272,7 +272,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Callbacks are a QC systems problem",
         paragraphs: [
-          "If proof lives in camera rolls, you cannot answer ‘what happened on Tuesday?’ without a scavenger hunt. Facilities clients will demand a re-clean you cannot invoice.",
+          "If proof lives in camera rolls, you cannot answer ‘what happened on Tuesday?’ without a scavenger hunt. Facilities clients will demand a re-clean you cannot invoice. Photo QC pairs with [cleaning inspection software](/cleaning-inspection-software) for SLA audits.",
           "Quality control for cleaning means a required checklist, before/after photos on the task, manager QA, and a branded report the client can open without logging into five tools.",
         ],
       },
@@ -311,7 +311,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Why ops and books drift apart",
         paragraphs: [
-          "Commercial cleaning companies usually create work in a field app or spreadsheet, then rebuild the same customers and amounts in QuickBooks for accounting. Every manual hop invents typos, missing line items, and “which invoice is real?” arguments at month-end.",
+          "Commercial cleaning companies usually create work in a field app or spreadsheet, then rebuild the same customers and amounts in QuickBooks for accounting. Every manual hop invents typos, missing line items, and “which invoice is real?” arguments at month-end. Hours that feed invoices start in [cleaning payroll software](/cleaning-payroll-software).",
           "The fix is not another spreadsheet export ritual. It is keeping job completion as the system of record for what was delivered, then pushing a clean accounting copy into QuickBooks Online when finance is ready.",
         ],
       },
@@ -359,7 +359,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "The Friday scramble is a systems problem",
         paragraphs: [
-          "When the only person who “knows who is off” is a manager’s memory or a sticky note, double-bookings and uncovered sites become normal. Cleaners burn out; facilities clients escalate.",
+          "When the only person who “knows who is off” is a manager’s memory or a sticky note, double-bookings and uncovered sites become normal. Cleaners burn out; facilities clients escalate. Build those rotas in [cleaning scheduling software](/cleaning-scheduling-software).",
           "A modern cleaning rota is not a pretty calendar screenshot. It is a weekly timeline where leave locks, unassigned filters, conflict warnings, and travel-aware suggestions are visible before you publish the week.",
         ],
       },
@@ -405,7 +405,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Why cleaning payroll turns into archaeology",
         paragraphs: [
-          "End-of-week chat dumps (“I started at 6 but forgot to clock”) force managers to reconstruct nights from memory. Finance distrusts the hours; honest cleaners feel accused; margins hide inside overtime noise.",
+          "End-of-week chat dumps (“I started at 6 but forgot to clock”) force managers to reconstruct nights from memory. Finance distrusts the hours; honest cleaners feel accused; margins hide inside overtime noise. Read the [cleaning payroll software](/cleaning-payroll-software) page for export and payslip flow.",
           "Verified field timers solve the data problem only when they work underground, respect breaks, and land in a single approval queue — not three different apps.",
         ],
       },
@@ -451,7 +451,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Occupancy without margin is a vanity metric",
         paragraphs: [
-          "Owners often celebrate a full rota while petrol, overtime, callbacks, and chemical burn erase the contract. If you cannot see margin by property and client for a chosen date range, you are managing vibes — not a P&L.",
+          "Owners often celebrate a full rota while petrol, overtime, callbacks, and chemical burn erase the contract. If you cannot see margin by property and client for a chosen date range, you are managing vibes — not a P&L. Owners tracking margins in [cleaning company software](/cleaning-company-software) close the loop faster.",
           "A Revenue dashboard should show net profit, cash collected, expenses, paid vs outstanding invoices, and site-level contribution before you hire the next crew.",
         ],
       },
@@ -497,7 +497,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Start with the job you actually run",
         paragraphs: [
-          "Jobber is a well-known field service platform used by many home-service trades. Cleaning companies evaluating it often like the polished quoting and client CRM story — then discover nightly commercial sites, basement signal drops, and spreadsheet-heavy dispatch need a different stack.",
+          "Jobber is a well-known field service platform used by many home-service trades. Cleaning companies evaluating it often like the polished quoting and client CRM story — then discover nightly commercial sites, basement signal drops, and spreadsheet-heavy dispatch need a different stack. Compare vendors in our [best commercial cleaning software](/best-commercial-cleaning-software) guide.",
           "TidyFlow is cleaning operations software first: schedule and dispatch jobs, verify presence with geofencing, run checklists and photos offline, approve payroll from verified hours, and send branded client proof. If your day is janitorial or facilities cleaning — not HVAC quotes — feature fit matters more than brand familiarity.",
           "This comparison is not “Jobber is bad.” It is “which product matches how cleaning teams actually work from rota to payroll.”",
         ],
@@ -548,7 +548,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Why WhatsApp feels free — until it is not",
         paragraphs: [
-          "Every cleaning owner knows the pattern: a group for each crew, a side chat for keys, photos dumped into a feed nobody can search next month, and a Friday argument about who finished the lobby.",
+          "Every cleaning owner knows the pattern: a group for each crew, a side chat for keys, photos dumped into a feed nobody can search next month, and a Friday argument about who finished the lobby. A dedicated [cleaning company software](/cleaning-company-software) platform replaces the group chat.",
           "WhatsApp is excellent for personal messaging. It is a weak system of record for commercial cleaning — no geofenced attendance, no payroll-grade timestamps, no property-linked checklist history, and no branded client report at the end.",
           "The cost shows up as callbacks, unpaid re-cleans, and managers reconstructing nights from chat screenshots.",
         ],
@@ -598,7 +598,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "The sites that pay your invoices are the sites that kill signal",
         paragraphs: [
-          "Commercial cleaning money lives in towers, hospitals, parking decks, and plant rooms. Those are exactly where mobile data fails. An “always online” field app that cannot start a timer underground is not enterprise-ready for janitorial work — it is a demo-room product.",
+          "Commercial cleaning money lives in towers, hospitals, parking decks, and plant rooms. Those are exactly where mobile data fails. An “always online” field app that cannot start a timer underground is not enterprise-ready for janitorial work — it is a demo-room product. See [offline cleaning software](/offline-cleaning-software) for the full field workflow.",
           "TidyFlow is offline-first: cleaners run timers, tick digital checklists, and capture before/after photos with local caching. When signal returns, the app syncs automatically. Offline GPS queues location pings so managers still get a presence trail for active jobs.",
         ],
       },
@@ -715,7 +715,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Why manual attendance fails in distributed cleaning teams",
         paragraphs: [
-          "When teams report hours by chat or memory at the end of a shift, disputes become normal. Managers cannot verify exactly where shifts started, clients question invoices, and payroll takes longer to approve.",
+          "When teams report hours by chat or memory at the end of a shift, disputes become normal. Managers cannot verify exactly where shifts started, clients question invoices, and payroll takes longer to approve. Pair geofencing with [offline cleaning software](/offline-cleaning-software) for basement sites.",
           "Geofencing fixes this by validating presence at the worksite boundary during clock-in and completion events.",
           "The operational win is shared truth: cleaner, manager, and finance all read the same timestamped presence record instead of reconstructing a night shift from WhatsApp.",
         ],
@@ -765,7 +765,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Keep your existing sheet model, then connect operations",
         paragraphs: [
-          "Most cleaning businesses have years of data in sheets. A successful migration starts by preserving that structure and layering an operational app on top.",
+          "Most cleaning businesses have years of data in sheets. A successful migration starts by preserving that structure and layering an operational app on top. Growing teams move from Sheets into [cleaning scheduling software](/cleaning-scheduling-software).",
           "That avoids retraining everyone at once and reduces deployment risk for active contracts.",
           "TidyFlow’s two-way Google Sheets sync is built for this reality: owners keep familiar tabs while the field app becomes the system of record for attendance and proof.",
         ],
@@ -814,7 +814,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "1) Planned hours vs verified hours",
         paragraphs: [
-          "This is your baseline control metric. The larger the gap, the more margin leakage and payroll correction work you create.",
+          "This is your baseline control metric. The larger the gap, the more margin leakage and payroll correction work you create. Track KPIs inside [cleaning company software](/cleaning-company-software) rather than another spreadsheet.",
           "Use on-site verified timers so finance can trust submitted hours before payroll closes.",
         ],
       },
@@ -881,7 +881,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: "Standardize dispatch rules before adding headcount",
         paragraphs: [
-          "Growth fails when assignment logic remains tribal knowledge in one manager's head. Build explicit rules for travel radius, skill matching, and shift overlap before expanding crews.",
+          "Growth fails when assignment logic remains tribal knowledge in one manager's head. Build explicit rules for travel radius, skill matching, and shift overlap before expanding crews. Scaling multi-site work needs purpose-built [commercial cleaning software](/commercial-cleaning-software).",
           "With clear dispatch standards, new managers can operate consistently without degrading service levels.",
           "AI assign suggestions help only after those rules exist — otherwise you automate chaos.",
         ],

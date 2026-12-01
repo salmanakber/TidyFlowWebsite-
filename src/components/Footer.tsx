@@ -10,6 +10,8 @@ import {
   FACEBOOK_URL,
 } from "../config/appLinks";
 import { getSeoLandingNavLabel } from "../content/seoLandings";
+import { isSeoLandingSlug } from "../content/seoLandings/registry";
+import { LINKS, SOLUTIONS_NAV } from "../lib/internalLinks";
 import AppStoreButtons from "./AppStoreButtons";
 
 interface FooterProps {
@@ -127,29 +129,28 @@ export default function Footer({ language }: FooterProps) {
               {getT("footerSolutions")}
             </h4>
             <div className="flex flex-col gap-3 text-xs sm:text-sm">
-              <Link href="/cleaning-company-software" className="hover:text-brand-amber transition-colors">
-                {getSeoLandingNavLabel("cleaning-company-software", language)}
-              </Link>
-              <Link href="/janitorial-software" className="hover:text-brand-amber transition-colors">
-                {getSeoLandingNavLabel("janitorial-software", language)}
-              </Link>
-              <Link href="/commercial-cleaning-software" className="hover:text-brand-amber transition-colors">
-                {getSeoLandingNavLabel("commercial-cleaning-software", language)}
-              </Link>
-              <Link href="/best-commercial-cleaning-software" className="hover:text-brand-amber transition-colors">
-                Best commercial cleaning software
-              </Link>
-              <Link href="/cleaning-scheduling-software" className="hover:text-brand-amber transition-colors">
-                {getSeoLandingNavLabel("cleaning-scheduling-software", language)}
-              </Link>
-              <Link href="/cleaning-payroll-software" className="hover:text-brand-amber transition-colors">
-                {getSeoLandingNavLabel("cleaning-payroll-software", language)}
-              </Link>
-              <Link href="/cleaning-inspection-software" className="hover:text-brand-amber transition-colors">
-                {getSeoLandingNavLabel("cleaning-inspection-software", language)}
-              </Link>
-              <Link href="/offline-cleaning-software" className="hover:text-brand-amber transition-colors">
-                {getSeoLandingNavLabel("offline-cleaning-software", language)}
+              {SOLUTIONS_NAV.map((link) => {
+                const slug = link.href.slice(1);
+                const label = isSeoLandingSlug(slug)
+                  ? getSeoLandingNavLabel(slug, language)
+                  : link.anchor;
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    title={link.title}
+                    className="hover:text-brand-amber transition-colors"
+                  >
+                    {label}
+                  </Link>
+                );
+              })}
+              <Link
+                href={LINKS.bestCommercialCleaningSoftware.href}
+                title={LINKS.bestCommercialCleaningSoftware.title}
+                className="hover:text-brand-amber transition-colors"
+              >
+                {LINKS.bestCommercialCleaningSoftware.anchor}
               </Link>
             </div>
           </div>
