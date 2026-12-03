@@ -4,7 +4,13 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Page not found | TidyFlow",
   description: "This page does not exist. Browse TidyFlow features, pricing, docs, or contact us for a demo.",
-  robots: { index: false, follow: false },
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: { index: false, follow: false },
+  },
+  // Explicitly clear any inherited canonical — 404s must not point at the homepage.
+  alternates: { canonical: null },
 };
 
 const SECTIONS = [

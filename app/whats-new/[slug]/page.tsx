@@ -24,7 +24,11 @@ export async function generateMetadata({ params, searchParams }: FeaturePageProp
   const { lang } = await searchParams;
   const feature = getFeatureBySlug(slug);
   if (!feature) {
-    return { title: "Feature Not Found | TidyFlow", robots: { index: false, follow: false } };
+    return {
+      title: "Feature Not Found | TidyFlow",
+      robots: { index: false, follow: false },
+      alternates: { canonical: null },
+    };
   }
 
   const language = resolveSeoLanguage(lang);

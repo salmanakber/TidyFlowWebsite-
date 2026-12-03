@@ -1,6 +1,11 @@
 /**
- * Sitemap lists English clean URLs only.
- * ?lang= variants remain usable for UI but are noindexed and must not be discovered here.
+ * Sitemap lists English clean apex URLs only (indexable, 200, self-canonical).
+ * Excluded by design (these inflate GSC "indexed" vs sitemap counts):
+ * - ?lang= UI variants (noindex; not multilingual SEO / not hreflang targets)
+ * - www host duplicates (nginx should 301 → apex)
+ * - trailing-slash variants (Next 308 → non-slash)
+ * - junk/bot paths (numbered slug suffixes, /$ , /& , etc.)
+ * - old blog slug redirects (308/301 → current slugs)
  */
 
 import type { MetadataRoute } from "next";

@@ -72,7 +72,8 @@ export function getExtraPageSeo(
 
 /**
  * User-facing locale URL. English stays clean; other UI langs use ?lang=.
- * These variants are UX-only — they are noindexed and canonicalize to English.
+ * ?lang= is a UI toggle only — not a separate indexable locale. Those URLs
+ * are noindexed and must NOT emit a cross-URL canonical (mixed signal).
  */
 export function localizedUrl(canonicalPath: string, language: string): string {
   const resolved = resolveSeoLanguage(language);
@@ -82,7 +83,7 @@ export function localizedUrl(canonicalPath: string, language: string): string {
   return `${base}?lang=${resolved}`;
 }
 
-/** Indexable canonical — always the clean English URL (never ?lang=). */
+/** Indexable canonical — always the clean English apex URL (never ?lang=). */
 export function canonicalUrl(canonicalPath: string): string {
   return localizedUrl(canonicalPath, "en");
 }
@@ -97,7 +98,7 @@ function metadataShell(options: {
 }) {
   const resolved = resolveSeoLanguage(options.language);
   const isLangVariant = resolved !== "en";
-  // Always consolidate indexing onto the clean English URL.
+  // Indexable pages only: self-referencing absolute English canonical.
   const canonical = canonicalUrl(options.canonicalPath);
   const htmlLang = getHtmlLang(resolved);
   const ogLocale = htmlLang.replace("-", "_");
@@ -129,12 +130,18 @@ function metadataShell(options: {
         "max-video-preview": -1,
       },
     },
-    alternates: {
-      canonical: canonical || SITE_URL,
-      languages: buildAlternateLanguages(options.canonicalPath),
-    },
+    // Single signal for ?lang=: noindex only — no canonical to English.
+    // Indexable English pages: self-referencing canonical + en/x-default hreflang.
+    // Do not advertise ?lang= URLs via hreflang (UI toggle, not multilingual SEO).
+    alternates: isLangVariant
+      ? { canonical: null }
+      : {
+          canonical: canonical || SITE_URL,
+          languages: buildAlternateLanguages(options.canonicalPath),
+        },
     openGraph: {
       type: "website" as const,
+      // Keep social previews on the indexable English URL even for UI lang variants.
       url: canonical || SITE_URL,
       siteName: "TidyFlow",
       title: options.title,
@@ -212,7 +219,7 @@ export function pathForPage(pageId: string): string {
 
 /**
  * hreflang: only English + x-default on the clean URL.
- * Do not advertise ?lang= variants — they are noindexed UX locales.
+ * ?lang= is a UI toggle (not separate language SEO), so it must not appear here.
  */
 export function buildAlternateLanguages(canonicalPath: string): Record<string, string> {
   const clean = canonicalUrl(canonicalPath);
@@ -267,6 +274,10 @@ function setLink(rel: string, href: string, extra?: Record<string, string>) {
   }
 }
 
+function removeCanonicalLinks() {
+  document.querySelectorAll('link[rel="canonical"]').forEach((n) => n.remove());
+}
+
 function injectJsonLd(id: string, data: object) {
   let el = document.getElementById(id) as HTMLScriptElement | null;
   if (!el) {
@@ -281,6 +292,7 @@ function injectJsonLd(id: string, data: object) {
 export function applySeoMeta(meta: SeoMeta, language: string): void {
   const resolved = resolveSeoLanguage(language);
   const queryLang = new URLSearchParams(window.location.search).get("lang");
+  // Match server metadata: only ?lang= (not cookie alone) marks a non-indexable UI variant.
   const isLangVariant = Boolean(queryLang && queryLang !== "en" && byLang[queryLang]);
   const canonical = canonicalUrl(meta.canonicalPath);
   const htmlLang = getHtmlLang(resolved);
@@ -313,16 +325,23 @@ export function applySeoMeta(meta: SeoMeta, language: string): void {
   setMeta("twitter:image", OG_IMAGE);
   setMeta("twitter:site", "@tidyflowapp");
 
-  setLink("canonical", canonical);
+  // Single signal: noindex variants get NO canonical (avoid mixed cross-URL signal).
+  // Indexable pages get a self-referencing absolute English canonical.
+  removeCanonicalLinks();
+  if (!isLangVariant) {
+    setLink("canonical", canonical);
+  }
 
   document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((n) => n.remove());
-  Object.entries(alternates).forEach(([hreflang, href]) => {
-    const link = document.createElement("link");
-    link.rel = "alternate";
-    link.hreflang = hreflang;
-    link.href = href;
-    document.head.appendChild(link);
-  });
+  if (!isLangVariant) {
+    Object.entries(alternates).forEach(([hreflang, href]) => {
+      const link = document.createElement("link");
+      link.rel = "alternate";
+      link.hreflang = hreflang;
+      link.href = href;
+      document.head.appendChild(link);
+    });
+  }
 
   injectJsonLd("seo-org", {
     "@context": "https://schema.org",

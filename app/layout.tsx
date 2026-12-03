@@ -4,7 +4,7 @@ import { Inter, Space_Grotesk, JetBrains_Mono, Noto_Sans_Arabic } from "next/fon
 import SiteChrome from "@/src/components/SiteChrome";
 import { SiteProvider } from "@/src/context/SiteContext";
 import SiteJsonLd from "@/src/components/SiteJsonLd";
-import { buildPageMetadata, getHtmlLang, resolveSeoLanguage } from "@/src/utils/seo";
+import { GOOGLE_SITE_VERIFICATION, SITE_URL, getHtmlLang, resolveSeoLanguage } from "@/src/utils/seo";
 import "./globals.css";
 
 const inter = Inter({
@@ -43,9 +43,23 @@ const notoSansArabic = Noto_Sans_Arabic({
   adjustFontFallback: true,
 });
 
+/**
+ * Root layout metadata must stay neutral.
+ * Do NOT set indexable home robots/canonical here — that leaked onto 404 responses
+ * as mixed "index, follow" + homepage canonical alongside not-found noindex.
+ * Each route (and not-found) owns its own robots/canonical.
+ */
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    ...buildPageMetadata("home", "en", { includeSiteVerification: true }),
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: "TidyFlow — Cleaning Company Software",
+      template: "%s",
+    },
+    applicationName: "TidyFlow",
+    verification: {
+      google: GOOGLE_SITE_VERIFICATION,
+    },
     icons: {
       icon: [
         { url: "/logo.png", type: "image/png" },

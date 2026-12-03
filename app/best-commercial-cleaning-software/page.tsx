@@ -10,19 +10,22 @@ import {
   getToolById,
 } from "@/src/content/best-commercial-cleaning-software";
 import { SOLUTION_RELATED } from "@/src/lib/internalLinks";
-import { OG_IMAGE, SITE_URL } from "@/src/utils/seo";
+import { OG_IMAGE, SITE_URL, buildCustomPageMetadata, resolveSeoLanguage } from "@/src/utils/seo";
 
 const CANONICAL = `${SITE_URL}/${PAGE_META.slug}`;
-
-export const dynamic = "force-static";
 
 type PageProps = {
   searchParams: Promise<{ lang?: string }>;
 };
 
-/** English-only page: ignore ?lang and always self-canonicalize to the clean URL. */
-export async function generateMetadata(_props: PageProps): Promise<Metadata> {
-  return {
+/**
+ * Same ?lang= policy as other routes: English is indexable with a self canonical;
+ * UI language variants are noindex with no cross-URL canonical.
+ */
+export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
+  const { lang } = await searchParams;
+  const language = resolveSeoLanguage(lang);
+  const shell = buildCustomPageMetadata({
     title: PAGE_META.title,
     description: PAGE_META.description,
     keywords: [
@@ -31,26 +34,15 @@ export async function generateMetadata(_props: PageProps): Promise<Metadata> {
       "cleaning company software 2026",
       "janitorial software comparison",
       "TidyFlow",
-    ],
-    alternates: {
-      canonical: CANONICAL,
-      languages: {
-        "x-default": CANONICAL,
-        en: CANONICAL,
-      },
-    },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-        "max-video-preview": -1,
-      },
-    },
+    ].join(", "),
+    canonicalPath: `/${PAGE_META.slug}`,
+    language,
+  });
+
+  return {
+    ...shell,
     openGraph: {
+      ...shell.openGraph,
       type: "article",
       url: CANONICAL,
       siteName: "TidyFlow",

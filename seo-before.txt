@@ -1,0 +1,366 @@
+Base: https://tidyflowapp.com
+
+=== Sitemap (56) ===
+[OK sitemap] https://tidyflowapp.com
+  status=200 hops=0 final=https://tidyflowapp.com
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com
+[OK sitemap] https://tidyflowapp.com/features
+  status=200 hops=0 final=https://tidyflowapp.com/features
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/features
+[OK sitemap] https://tidyflowapp.com/whats-new
+  status=200 hops=0 final=https://tidyflowapp.com/whats-new
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/whats-new
+[OK sitemap] https://tidyflowapp.com/whats-new/task-chat
+  status=200 hops=0 final=https://tidyflowapp.com/whats-new/task-chat
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/whats-new/task-chat
+[OK sitemap] https://tidyflowapp.com/whats-new/quickbooks
+  status=200 hops=0 final=https://tidyflowapp.com/whats-new/quickbooks
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/whats-new/quickbooks
+[OK sitemap] https://tidyflowapp.com/whats-new/integrations-hub
+  status=200 hops=0 final=https://tidyflowapp.com/whats-new/integrations-hub
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/whats-new/integrations-hub
+[OK sitemap] https://tidyflowapp.com/whats-new/self-serve-billing
+  status=200 hops=0 final=https://tidyflowapp.com/whats-new/self-serve-billing
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/whats-new/self-serve-billing
+[OK sitemap] https://tidyflowapp.com/whats-new/plan-limits
+  status=200 hops=0 final=https://tidyflowapp.com/whats-new/plan-limits
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/whats-new/plan-limits
+[OK sitemap] https://tidyflowapp.com/whats-new/revenue-ai
+  status=200 hops=0 final=https://tidyflowapp.com/whats-new/revenue-ai
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/whats-new/revenue-ai
+[OK sitemap] https://tidyflowapp.com/whats-new/smart-addresses
+  status=200 hops=0 final=https://tidyflowapp.com/whats-new/smart-addresses
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/whats-new/smart-addresses
+[OK sitemap] https://tidyflowapp.com/whats-new/offline-gps
+  status=200 hops=0 final=https://tidyflowapp.com/whats-new/offline-gps
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/whats-new/offline-gps
+[OK sitemap] https://tidyflowapp.com/whats-new/ai-setup
+  status=200 hops=0 final=https://tidyflowapp.com/whats-new/ai-setup
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/whats-new/ai-setup
+[OK sitemap] https://tidyflowapp.com/whats-new/announcements
+  status=200 hops=0 final=https://tidyflowapp.com/whats-new/announcements
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/whats-new/announcements
+[OK sitemap] https://tidyflowapp.com/whats-new/supplies
+  status=200 hops=0 final=https://tidyflowapp.com/whats-new/supplies
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/whats-new/supplies
+[OK sitemap] https://tidyflowapp.com/pricing
+  status=200 hops=0 final=https://tidyflowapp.com/pricing
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/pricing
+[OK sitemap] https://tidyflowapp.com/integrations
+  status=200 hops=0 final=https://tidyflowapp.com/integrations
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/integrations
+[OK sitemap] https://tidyflowapp.com/how-it-works
+  status=200 hops=0 final=https://tidyflowapp.com/how-it-works
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/how-it-works
+[OK sitemap] https://tidyflowapp.com/personas
+  status=200 hops=0 final=https://tidyflowapp.com/personas
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/personas
+[OK sitemap] https://tidyflowapp.com/contact
+  status=200 hops=0 final=https://tidyflowapp.com/contact
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/contact
+[OK sitemap] https://tidyflowapp.com/documentation
+  status=200 hops=0 final=https://tidyflowapp.com/documentation
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/documentation
+[OK sitemap] https://tidyflowapp.com/careers
+  status=200 hops=0 final=https://tidyflowapp.com/careers
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/careers
+[OK sitemap] https://tidyflowapp.com/blog
+  status=200 hops=0 final=https://tidyflowapp.com/blog
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog
+[OK sitemap] https://tidyflowapp.com/cleaning-company-software
+  status=200 hops=0 final=https://tidyflowapp.com/cleaning-company-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/cleaning-company-software
+[OK sitemap] https://tidyflowapp.com/cleaning-management-software
+  status=200 hops=0 final=https://tidyflowapp.com/cleaning-management-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/cleaning-management-software
+[OK sitemap] https://tidyflowapp.com/janitorial-software
+  status=200 hops=0 final=https://tidyflowapp.com/janitorial-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/janitorial-software
+[OK sitemap] https://tidyflowapp.com/janitorial-scheduling-software
+  status=200 hops=0 final=https://tidyflowapp.com/janitorial-scheduling-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/janitorial-scheduling-software
+[OK sitemap] https://tidyflowapp.com/commercial-cleaning-software
+  status=200 hops=0 final=https://tidyflowapp.com/commercial-cleaning-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/commercial-cleaning-software
+[OK sitemap] https://tidyflowapp.com/contract-cleaning-software
+  status=200 hops=0 final=https://tidyflowapp.com/contract-cleaning-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/contract-cleaning-software
+[OK sitemap] https://tidyflowapp.com/cleaning-scheduling-software
+  status=200 hops=0 final=https://tidyflowapp.com/cleaning-scheduling-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/cleaning-scheduling-software
+[OK sitemap] https://tidyflowapp.com/cleaning-payroll-software
+  status=200 hops=0 final=https://tidyflowapp.com/cleaning-payroll-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/cleaning-payroll-software
+[OK sitemap] https://tidyflowapp.com/cleaning-inspection-software
+  status=200 hops=0 final=https://tidyflowapp.com/cleaning-inspection-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/cleaning-inspection-software
+[OK sitemap] https://tidyflowapp.com/cleaning-time-tracking-software
+  status=200 hops=0 final=https://tidyflowapp.com/cleaning-time-tracking-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/cleaning-time-tracking-software
+[OK sitemap] https://tidyflowapp.com/offline-cleaning-software
+  status=200 hops=0 final=https://tidyflowapp.com/offline-cleaning-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/offline-cleaning-software
+[OK sitemap] https://tidyflowapp.com/cleaning-business-software
+  status=200 hops=0 final=https://tidyflowapp.com/cleaning-business-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/cleaning-business-software
+[OK sitemap] https://tidyflowapp.com/blog/what-is-cleaning-company-software
+  status=200 hops=0 final=https://tidyflowapp.com/blog/what-is-cleaning-company-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/what-is-cleaning-company-software
+[OK sitemap] https://tidyflowapp.com/blog/cleaning-scheduling-best-practices
+  status=200 hops=0 final=https://tidyflowapp.com/blog/cleaning-scheduling-best-practices
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/cleaning-scheduling-best-practices
+[OK sitemap] https://tidyflowapp.com/blog/offline-cleaning-app-checklist
+  status=200 hops=0 final=https://tidyflowapp.com/blog/offline-cleaning-app-checklist
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/offline-cleaning-app-checklist
+[OK sitemap] https://tidyflowapp.com/blog/office-cleaning-software
+  status=200 hops=0 final=https://tidyflowapp.com/blog/office-cleaning-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/office-cleaning-software
+[OK sitemap] https://tidyflowapp.com/blog/maid-service-software
+  status=200 hops=0 final=https://tidyflowapp.com/blog/maid-service-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/maid-service-software
+[OK sitemap] https://tidyflowapp.com/blog/janitorial-time-tracking-software
+  status=200 hops=0 final=https://tidyflowapp.com/blog/janitorial-time-tracking-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/janitorial-time-tracking-software
+[OK sitemap] https://tidyflowapp.com/blog/cleaning-dispatch-software
+  status=200 hops=0 final=https://tidyflowapp.com/blog/cleaning-dispatch-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/cleaning-dispatch-software
+[OK sitemap] https://tidyflowapp.com/blog/contract-cleaning-software
+  status=200 hops=0 final=https://tidyflowapp.com/blog/contract-cleaning-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/contract-cleaning-software
+[OK sitemap] https://tidyflowapp.com/blog/cleaning-quality-control-software
+  status=200 hops=0 final=https://tidyflowapp.com/blog/cleaning-quality-control-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/cleaning-quality-control-software
+[OK sitemap] https://tidyflowapp.com/blog/quickbooks-cleaning-invoices
+  status=200 hops=0 final=https://tidyflowapp.com/blog/quickbooks-cleaning-invoices
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/quickbooks-cleaning-invoices
+[OK sitemap] https://tidyflowapp.com/blog/cleaning-rota-leave-management
+  status=200 hops=0 final=https://tidyflowapp.com/blog/cleaning-rota-leave-management
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/cleaning-rota-leave-management
+[OK sitemap] https://tidyflowapp.com/blog/payroll-verified-cleaner-hours
+  status=200 hops=0 final=https://tidyflowapp.com/blog/payroll-verified-cleaner-hours
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/payroll-verified-cleaner-hours
+[OK sitemap] https://tidyflowapp.com/blog/revenue-ai-cleaning-margins
+  status=200 hops=0 final=https://tidyflowapp.com/blog/revenue-ai-cleaning-margins
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/revenue-ai-cleaning-margins
+[OK sitemap] https://tidyflowapp.com/blog/tidyflow-vs-jobber-cleaning
+  status=200 hops=0 final=https://tidyflowapp.com/blog/tidyflow-vs-jobber-cleaning
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/tidyflow-vs-jobber-cleaning
+[OK sitemap] https://tidyflowapp.com/blog/replace-whatsapp-cleaning-ops
+  status=200 hops=0 final=https://tidyflowapp.com/blog/replace-whatsapp-cleaning-ops
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/replace-whatsapp-cleaning-ops
+[OK sitemap] https://tidyflowapp.com/blog/why-offline-cleaning-apps-win
+  status=200 hops=0 final=https://tidyflowapp.com/blog/why-offline-cleaning-apps-win
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/why-offline-cleaning-apps-win
+[OK sitemap] https://tidyflowapp.com/blog/cleaning-software-buying-guide
+  status=200 hops=0 final=https://tidyflowapp.com/blog/cleaning-software-buying-guide
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/cleaning-software-buying-guide
+[OK sitemap] https://tidyflowapp.com/blog/geofenced-clock-ins
+  status=200 hops=0 final=https://tidyflowapp.com/blog/geofenced-clock-ins
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/geofenced-clock-ins
+[OK sitemap] https://tidyflowapp.com/blog/sheets-to-operations
+  status=200 hops=0 final=https://tidyflowapp.com/blog/sheets-to-operations
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/sheets-to-operations
+[OK sitemap] https://tidyflowapp.com/blog/cleaning-company-kpis
+  status=200 hops=0 final=https://tidyflowapp.com/blog/cleaning-company-kpis
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/cleaning-company-kpis
+[OK sitemap] https://tidyflowapp.com/blog/scale-commercial-cleaning
+  status=200 hops=0 final=https://tidyflowapp.com/blog/scale-commercial-cleaning
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/scale-commercial-cleaning
+[OK sitemap] https://tidyflowapp.com/best-commercial-cleaning-software
+  status=200 hops=0 final=https://tidyflowapp.com/best-commercial-cleaning-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/best-commercial-cleaning-software
+
+=== ?lang= samples ===
+[OK lang] https://tidyflowapp.com/?lang=es
+  status=200 hops=0 final=https://tidyflowapp.com/?lang=es
+  robots=noindex, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com
+[OK lang] https://tidyflowapp.com/pricing?lang=pt
+  status=200 hops=0 final=https://tidyflowapp.com/pricing?lang=pt
+  robots=noindex, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/pricing
+[OK lang] https://tidyflowapp.com/features?lang=ar
+  status=200 hops=0 final=https://tidyflowapp.com/features?lang=ar
+  robots=noindex, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/features
+[OK lang] https://tidyflowapp.com/careers?lang=fr
+  status=200 hops=0 final=https://tidyflowapp.com/careers?lang=fr
+  robots=noindex, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/careers
+[OK lang] https://tidyflowapp.com/blog?lang=de
+  status=200 hops=0 final=https://tidyflowapp.com/blog?lang=de
+  robots=noindex, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog
+[FAIL lang] https://tidyflowapp.com/blog/cleaning-software-buying-guide?lang=de
+  status=200 hops=0 final=https://tidyflowapp.com/blog/cleaning-software-buying-guide?lang=de
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/cleaning-software-buying-guide
+  issues: missing noindex; has index (conflict)
+[OK lang] https://tidyflowapp.com/whats-new/offline-gps?lang=fr
+  status=200 hops=0 final=https://tidyflowapp.com/whats-new/offline-gps?lang=fr
+  robots=noindex, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/whats-new/offline-gps
+[OK lang] https://tidyflowapp.com/cleaning-company-software?lang=pt
+  status=200 hops=0 final=https://tidyflowapp.com/cleaning-company-software?lang=pt
+  robots=noindex, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/cleaning-company-software
+[FAIL lang] https://tidyflowapp.com/best-commercial-cleaning-software?lang=es
+  status=200 hops=0 final=https://tidyflowapp.com/best-commercial-cleaning-software?lang=es
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/best-commercial-cleaning-software
+  issues: missing noindex; has index (conflict)
+[OK lang] https://tidyflowapp.com/contact?lang=cn
+  status=200 hops=0 final=https://tidyflowapp.com/contact?lang=cn
+  robots=noindex, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/contact
+
+=== www samples (informational if BASE is not production apex) ===
+[INFO www] https://www.tidyflowapp.com/pricing
+  status=200 hops=0 final=https://www.tidyflowapp.com/pricing
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/pricing
+[INFO www] https://www.tidyflowapp.com/blog/cleaning-software-buying-guide
+  status=200 hops=0 final=https://www.tidyflowapp.com/blog/cleaning-software-buying-guide
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/cleaning-software-buying-guide
+[INFO www] https://www.tidyflowapp.com/
+  status=200 hops=0 final=https://www.tidyflowapp.com/
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com
+
+=== Unknown 404 ===
+[FAIL 404] https://tidyflowapp.com/seo-check-missing-page-xyz
+  status=404 hops=0 final=https://tidyflowapp.com/seo-check-missing-page-xyz
+  robots=noindex || index, follow || noindex, nofollow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com
+  issues: has index,follow leak; has canonical https://tidyflowapp.com
+
+Wrote /Users/macbook/Downloads/tidyflow-operations-hub/seo-before.json
+
+check-seo-signals: 3 failure(s)

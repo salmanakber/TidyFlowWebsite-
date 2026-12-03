@@ -1,0 +1,1277 @@
+{
+  "base": "https://tidyflowapp.com",
+  "at": "2026-12-03T10:02:54.632Z",
+  "rows": [
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/features",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/features",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/features",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/features"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/whats-new",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/whats-new",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/whats-new",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/whats-new"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/whats-new/task-chat",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/whats-new/task-chat",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/whats-new/task-chat",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/whats-new/task-chat"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/whats-new/quickbooks",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/whats-new/quickbooks",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/whats-new/quickbooks",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/whats-new/quickbooks"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/whats-new/integrations-hub",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/whats-new/integrations-hub",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/whats-new/integrations-hub",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/whats-new/integrations-hub"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/whats-new/self-serve-billing",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/whats-new/self-serve-billing",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/whats-new/self-serve-billing",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/whats-new/self-serve-billing"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/whats-new/plan-limits",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/whats-new/plan-limits",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/whats-new/plan-limits",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/whats-new/plan-limits"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/whats-new/revenue-ai",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/whats-new/revenue-ai",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/whats-new/revenue-ai",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/whats-new/revenue-ai"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/whats-new/smart-addresses",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/whats-new/smart-addresses",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/whats-new/smart-addresses",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/whats-new/smart-addresses"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/whats-new/offline-gps",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/whats-new/offline-gps",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/whats-new/offline-gps",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/whats-new/offline-gps"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/whats-new/ai-setup",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/whats-new/ai-setup",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/whats-new/ai-setup",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/whats-new/ai-setup"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/whats-new/announcements",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/whats-new/announcements",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/whats-new/announcements",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/whats-new/announcements"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/whats-new/supplies",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/whats-new/supplies",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/whats-new/supplies",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/whats-new/supplies"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/pricing",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/pricing",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/pricing",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/pricing"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/integrations",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/integrations",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/integrations",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/integrations"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/how-it-works",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/how-it-works",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/how-it-works",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/how-it-works"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/personas",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/personas",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/personas",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/personas"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/contact",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/contact",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/contact",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/contact"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/documentation",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/documentation",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/documentation",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/documentation"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/careers",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/careers",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/careers",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/careers"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/blog",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/blog",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/cleaning-company-software",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/cleaning-company-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/cleaning-company-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/cleaning-company-software"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/cleaning-management-software",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/cleaning-management-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/cleaning-management-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/cleaning-management-software"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/janitorial-software",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/janitorial-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/janitorial-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/janitorial-software"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/janitorial-scheduling-software",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/janitorial-scheduling-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/janitorial-scheduling-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/janitorial-scheduling-software"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/commercial-cleaning-software",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/commercial-cleaning-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/commercial-cleaning-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/commercial-cleaning-software"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/contract-cleaning-software",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/contract-cleaning-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/contract-cleaning-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/contract-cleaning-software"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/cleaning-scheduling-software",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/cleaning-scheduling-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/cleaning-scheduling-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/cleaning-scheduling-software"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/cleaning-payroll-software",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/cleaning-payroll-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/cleaning-payroll-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/cleaning-payroll-software"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/cleaning-inspection-software",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/cleaning-inspection-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/cleaning-inspection-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/cleaning-inspection-software"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/cleaning-time-tracking-software",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/cleaning-time-tracking-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/cleaning-time-tracking-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/cleaning-time-tracking-software"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/offline-cleaning-software",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/offline-cleaning-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/offline-cleaning-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/offline-cleaning-software"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/cleaning-business-software",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/cleaning-business-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/cleaning-business-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/cleaning-business-software"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/blog/what-is-cleaning-company-software",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/blog/what-is-cleaning-company-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/what-is-cleaning-company-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/what-is-cleaning-company-software"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/blog/cleaning-scheduling-best-practices",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/blog/cleaning-scheduling-best-practices",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/cleaning-scheduling-best-practices",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/cleaning-scheduling-best-practices"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/blog/offline-cleaning-app-checklist",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/blog/offline-cleaning-app-checklist",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/offline-cleaning-app-checklist",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/offline-cleaning-app-checklist"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/blog/office-cleaning-software",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/blog/office-cleaning-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/office-cleaning-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/office-cleaning-software"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/blog/maid-service-software",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/blog/maid-service-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/maid-service-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/maid-service-software"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/blog/janitorial-time-tracking-software",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/blog/janitorial-time-tracking-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/janitorial-time-tracking-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/janitorial-time-tracking-software"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/blog/cleaning-dispatch-software",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/blog/cleaning-dispatch-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/cleaning-dispatch-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/cleaning-dispatch-software"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/blog/contract-cleaning-software",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/blog/contract-cleaning-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/contract-cleaning-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/contract-cleaning-software"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/blog/cleaning-quality-control-software",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/blog/cleaning-quality-control-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/cleaning-quality-control-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/cleaning-quality-control-software"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/blog/quickbooks-cleaning-invoices",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/blog/quickbooks-cleaning-invoices",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/quickbooks-cleaning-invoices",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/quickbooks-cleaning-invoices"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/blog/cleaning-rota-leave-management",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/blog/cleaning-rota-leave-management",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/cleaning-rota-leave-management",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/cleaning-rota-leave-management"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/blog/payroll-verified-cleaner-hours",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/blog/payroll-verified-cleaner-hours",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/payroll-verified-cleaner-hours",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/payroll-verified-cleaner-hours"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/blog/revenue-ai-cleaning-margins",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/blog/revenue-ai-cleaning-margins",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/revenue-ai-cleaning-margins",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/revenue-ai-cleaning-margins"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/blog/tidyflow-vs-jobber-cleaning",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/blog/tidyflow-vs-jobber-cleaning",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/tidyflow-vs-jobber-cleaning",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/tidyflow-vs-jobber-cleaning"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/blog/replace-whatsapp-cleaning-ops",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/blog/replace-whatsapp-cleaning-ops",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/replace-whatsapp-cleaning-ops",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/replace-whatsapp-cleaning-ops"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/blog/why-offline-cleaning-apps-win",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/blog/why-offline-cleaning-apps-win",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/why-offline-cleaning-apps-win",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/why-offline-cleaning-apps-win"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/blog/cleaning-software-buying-guide",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/blog/cleaning-software-buying-guide",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/cleaning-software-buying-guide",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/cleaning-software-buying-guide"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/blog/geofenced-clock-ins",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/blog/geofenced-clock-ins",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/geofenced-clock-ins",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/geofenced-clock-ins"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/blog/sheets-to-operations",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/blog/sheets-to-operations",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/sheets-to-operations",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/sheets-to-operations"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/blog/cleaning-company-kpis",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/blog/cleaning-company-kpis",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/cleaning-company-kpis",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/cleaning-company-kpis"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/blog/scale-commercial-cleaning",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/blog/scale-commercial-cleaning",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/scale-commercial-cleaning",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/scale-commercial-cleaning"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "sitemap",
+      "url": "https://tidyflowapp.com/best-commercial-cleaning-software",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/best-commercial-cleaning-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/best-commercial-cleaning-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/best-commercial-cleaning-software"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "lang",
+      "url": "https://tidyflowapp.com/?lang=es",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/?lang=es",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "noindex, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com",
+      "robotsList": [
+        "noindex, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "lang",
+      "url": "https://tidyflowapp.com/pricing?lang=pt",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/pricing?lang=pt",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "noindex, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/pricing",
+      "robotsList": [
+        "noindex, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/pricing"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "lang",
+      "url": "https://tidyflowapp.com/features?lang=ar",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/features?lang=ar",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "noindex, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/features",
+      "robotsList": [
+        "noindex, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/features"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "lang",
+      "url": "https://tidyflowapp.com/careers?lang=fr",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/careers?lang=fr",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "noindex, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/careers",
+      "robotsList": [
+        "noindex, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/careers"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "lang",
+      "url": "https://tidyflowapp.com/blog?lang=de",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/blog?lang=de",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "noindex, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog",
+      "robotsList": [
+        "noindex, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "lang",
+      "url": "https://tidyflowapp.com/blog/cleaning-software-buying-guide?lang=de",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/blog/cleaning-software-buying-guide?lang=de",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/cleaning-software-buying-guide",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/cleaning-software-buying-guide"
+      ],
+      "issues": [
+        "missing noindex",
+        "has index (conflict)"
+      ]
+    },
+    {
+      "kind": "lang",
+      "url": "https://tidyflowapp.com/whats-new/offline-gps?lang=fr",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/whats-new/offline-gps?lang=fr",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "noindex, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/whats-new/offline-gps",
+      "robotsList": [
+        "noindex, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/whats-new/offline-gps"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "lang",
+      "url": "https://tidyflowapp.com/cleaning-company-software?lang=pt",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/cleaning-company-software?lang=pt",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "noindex, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/cleaning-company-software",
+      "robotsList": [
+        "noindex, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/cleaning-company-software"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "lang",
+      "url": "https://tidyflowapp.com/best-commercial-cleaning-software?lang=es",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/best-commercial-cleaning-software?lang=es",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/best-commercial-cleaning-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/best-commercial-cleaning-software"
+      ],
+      "issues": [
+        "missing noindex",
+        "has index (conflict)"
+      ]
+    },
+    {
+      "kind": "lang",
+      "url": "https://tidyflowapp.com/contact?lang=cn",
+      "status": 200,
+      "finalUrl": "https://tidyflowapp.com/contact?lang=cn",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "noindex, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/contact",
+      "robotsList": [
+        "noindex, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/contact"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "www",
+      "url": "https://www.tidyflowapp.com/pricing",
+      "status": 200,
+      "finalUrl": "https://www.tidyflowapp.com/pricing",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/pricing",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/pricing"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "www",
+      "url": "https://www.tidyflowapp.com/blog/cleaning-software-buying-guide",
+      "status": 200,
+      "finalUrl": "https://www.tidyflowapp.com/blog/cleaning-software-buying-guide",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/cleaning-software-buying-guide",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/cleaning-software-buying-guide"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "www",
+      "url": "https://www.tidyflowapp.com/",
+      "status": 200,
+      "finalUrl": "https://www.tidyflowapp.com/",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com"
+      ],
+      "issues": []
+    },
+    {
+      "kind": "404",
+      "url": "https://tidyflowapp.com/seo-check-missing-page-xyz",
+      "status": 404,
+      "finalUrl": "https://tidyflowapp.com/seo-check-missing-page-xyz",
+      "redirectHops": 0,
+      "chain": "404",
+      "robots": "noindex || index, follow || noindex, nofollow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com",
+      "robotsList": [
+        "noindex",
+        "index, follow",
+        "noindex, nofollow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com"
+      ],
+      "issues": [
+        "has index,follow leak",
+        "has canonical https://tidyflowapp.com"
+      ]
+    }
+  ]
+}

@@ -12,6 +12,33 @@ import { getFeatureBySlug, getFeatureCopy, getWhatsNewIndexSeo } from "../conten
 import { isSeoLandingSlug } from "../content/seoLandings/registry";
 import { getSeoLandingCopy } from "../content/seoLandings";
 
+const KNOWN_MARKETING_ROOTS = new Set([
+  "home",
+  "features",
+  "pricing",
+  "integrations",
+  "contact",
+  "personas",
+  "how-it-works",
+  "documentation",
+  "blog",
+  "careers",
+  "whats-new",
+  "best-commercial-cleaning-software",
+]);
+
+function applyNotFoundRobotsMeta() {
+  if (typeof document === "undefined") return;
+  let robots = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
+  if (!robots) {
+    robots = document.createElement("meta");
+    robots.setAttribute("name", "robots");
+    document.head.appendChild(robots);
+  }
+  robots.setAttribute("content", "noindex, nofollow");
+  document.querySelectorAll('link[rel="canonical"]').forEach((n) => n.remove());
+}
+
 export default function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || "/";
   const router = useRouter();
@@ -97,6 +124,11 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
         },
         language
       );
+      return;
+    }
+    // Unknown paths (real 404s): never apply home/index metadata or a homepage canonical.
+    if (pathPageId && !KNOWN_MARKETING_ROOTS.has(pathPageId) && !isSeoLandingSlug(pathPageId)) {
+      applyNotFoundRobotsMeta();
       return;
     }
     applySeoMeta(getSeoMeta(activeTab, marketingPage, language), language);

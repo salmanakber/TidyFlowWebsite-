@@ -2,36 +2,44 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { BLOG_SLUG_REDIRECTS, getAllPosts, getPostBySlug } from "@/src/content/blogPosts";
-import { SITE_URL, buildCustomPageMetadata, OG_IMAGE } from "@/src/utils/seo";
+import { SITE_URL, buildCustomPageMetadata, OG_IMAGE, resolveSeoLanguage } from "@/src/utils/seo";
 import { BlogArticleNav } from "@/src/components/BlogArticleNav";
 import { BlogRichText } from "@/src/components/BlogRichText";
 
 type BlogPageProps = {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ lang?: string }>;
 };
 
 export async function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
 }
 
-export async function generateMetadata({ params }: BlogPageProps): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: BlogPageProps): Promise<Metadata> {
   const { slug } = await params;
+  const { lang } = await searchParams;
+  const language = resolveSeoLanguage(lang);
   const post = getPostBySlug(slug);
   if (!post) {
     return {
       title: "Blog Post Not Found | TidyFlow",
-      robots: { index: false, follow: false },
+      robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
+      alternates: { canonical: null },
     };
   }
 
+  const shell = buildCustomPageMetadata({
+    title: post.metaTitle,
+    description: post.excerpt,
+    keywords: post.keywords.join(", "),
+    canonicalPath: `/blog/${post.slug}`,
+    language,
+  });
+
   return {
-    ...buildCustomPageMetadata({
-      title: post.metaTitle,
-      description: post.excerpt,
-      keywords: post.keywords.join(", "),
-      canonicalPath: `/blog/${post.slug}`,
-    }),
+    ...shell,
     openGraph: {
+      ...shell.openGraph,
       type: "article",
       url: `${SITE_URL}/blog/${post.slug}`,
       title: post.metaTitle,

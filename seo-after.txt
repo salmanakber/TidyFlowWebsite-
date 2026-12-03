@@ -1,0 +1,405 @@
+Base: http://127.0.0.1:3051
+
+=== Sitemap (56) ===
+[FAIL sitemap] http://127.0.0.1:3051
+  status=200 hops=0 final=http://127.0.0.1:3051
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com
+  issues: canonical want self (http://127.0.0.1:3051) got https://tidyflowapp.com
+[FAIL sitemap] http://127.0.0.1:3051/features
+  status=200 hops=0 final=http://127.0.0.1:3051/features
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/features
+  issues: canonical want self (http://127.0.0.1:3051/features) got https://tidyflowapp.com/features
+[FAIL sitemap] http://127.0.0.1:3051/whats-new
+  status=200 hops=0 final=http://127.0.0.1:3051/whats-new
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/whats-new
+  issues: canonical want self (http://127.0.0.1:3051/whats-new) got https://tidyflowapp.com/whats-new
+[FAIL sitemap] http://127.0.0.1:3051/whats-new/task-chat
+  status=200 hops=0 final=http://127.0.0.1:3051/whats-new/task-chat
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/whats-new/task-chat
+  issues: canonical want self (http://127.0.0.1:3051/whats-new/task-chat) got https://tidyflowapp.com/whats-new/task-chat
+[FAIL sitemap] http://127.0.0.1:3051/whats-new/quickbooks
+  status=200 hops=0 final=http://127.0.0.1:3051/whats-new/quickbooks
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/whats-new/quickbooks
+  issues: canonical want self (http://127.0.0.1:3051/whats-new/quickbooks) got https://tidyflowapp.com/whats-new/quickbooks
+[FAIL sitemap] http://127.0.0.1:3051/whats-new/integrations-hub
+  status=200 hops=0 final=http://127.0.0.1:3051/whats-new/integrations-hub
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/whats-new/integrations-hub
+  issues: canonical want self (http://127.0.0.1:3051/whats-new/integrations-hub) got https://tidyflowapp.com/whats-new/integrations-hub
+[FAIL sitemap] http://127.0.0.1:3051/whats-new/self-serve-billing
+  status=200 hops=0 final=http://127.0.0.1:3051/whats-new/self-serve-billing
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/whats-new/self-serve-billing
+  issues: canonical want self (http://127.0.0.1:3051/whats-new/self-serve-billing) got https://tidyflowapp.com/whats-new/self-serve-billing
+[FAIL sitemap] http://127.0.0.1:3051/whats-new/plan-limits
+  status=200 hops=0 final=http://127.0.0.1:3051/whats-new/plan-limits
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/whats-new/plan-limits
+  issues: canonical want self (http://127.0.0.1:3051/whats-new/plan-limits) got https://tidyflowapp.com/whats-new/plan-limits
+[FAIL sitemap] http://127.0.0.1:3051/whats-new/revenue-ai
+  status=200 hops=0 final=http://127.0.0.1:3051/whats-new/revenue-ai
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/whats-new/revenue-ai
+  issues: canonical want self (http://127.0.0.1:3051/whats-new/revenue-ai) got https://tidyflowapp.com/whats-new/revenue-ai
+[FAIL sitemap] http://127.0.0.1:3051/whats-new/smart-addresses
+  status=200 hops=0 final=http://127.0.0.1:3051/whats-new/smart-addresses
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/whats-new/smart-addresses
+  issues: canonical want self (http://127.0.0.1:3051/whats-new/smart-addresses) got https://tidyflowapp.com/whats-new/smart-addresses
+[FAIL sitemap] http://127.0.0.1:3051/whats-new/offline-gps
+  status=200 hops=0 final=http://127.0.0.1:3051/whats-new/offline-gps
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/whats-new/offline-gps
+  issues: canonical want self (http://127.0.0.1:3051/whats-new/offline-gps) got https://tidyflowapp.com/whats-new/offline-gps
+[FAIL sitemap] http://127.0.0.1:3051/whats-new/ai-setup
+  status=200 hops=0 final=http://127.0.0.1:3051/whats-new/ai-setup
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/whats-new/ai-setup
+  issues: canonical want self (http://127.0.0.1:3051/whats-new/ai-setup) got https://tidyflowapp.com/whats-new/ai-setup
+[FAIL sitemap] http://127.0.0.1:3051/whats-new/announcements
+  status=200 hops=0 final=http://127.0.0.1:3051/whats-new/announcements
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/whats-new/announcements
+  issues: canonical want self (http://127.0.0.1:3051/whats-new/announcements) got https://tidyflowapp.com/whats-new/announcements
+[FAIL sitemap] http://127.0.0.1:3051/whats-new/supplies
+  status=200 hops=0 final=http://127.0.0.1:3051/whats-new/supplies
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/whats-new/supplies
+  issues: canonical want self (http://127.0.0.1:3051/whats-new/supplies) got https://tidyflowapp.com/whats-new/supplies
+[FAIL sitemap] http://127.0.0.1:3051/pricing
+  status=200 hops=0 final=http://127.0.0.1:3051/pricing
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/pricing
+  issues: canonical want self (http://127.0.0.1:3051/pricing) got https://tidyflowapp.com/pricing
+[FAIL sitemap] http://127.0.0.1:3051/integrations
+  status=200 hops=0 final=http://127.0.0.1:3051/integrations
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/integrations
+  issues: canonical want self (http://127.0.0.1:3051/integrations) got https://tidyflowapp.com/integrations
+[FAIL sitemap] http://127.0.0.1:3051/how-it-works
+  status=200 hops=0 final=http://127.0.0.1:3051/how-it-works
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/how-it-works
+  issues: canonical want self (http://127.0.0.1:3051/how-it-works) got https://tidyflowapp.com/how-it-works
+[FAIL sitemap] http://127.0.0.1:3051/personas
+  status=200 hops=0 final=http://127.0.0.1:3051/personas
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/personas
+  issues: canonical want self (http://127.0.0.1:3051/personas) got https://tidyflowapp.com/personas
+[FAIL sitemap] http://127.0.0.1:3051/contact
+  status=200 hops=0 final=http://127.0.0.1:3051/contact
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/contact
+  issues: canonical want self (http://127.0.0.1:3051/contact) got https://tidyflowapp.com/contact
+[FAIL sitemap] http://127.0.0.1:3051/documentation
+  status=200 hops=0 final=http://127.0.0.1:3051/documentation
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/documentation
+  issues: canonical want self (http://127.0.0.1:3051/documentation) got https://tidyflowapp.com/documentation
+[FAIL sitemap] http://127.0.0.1:3051/careers
+  status=200 hops=0 final=http://127.0.0.1:3051/careers
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/careers
+  issues: canonical want self (http://127.0.0.1:3051/careers) got https://tidyflowapp.com/careers
+[FAIL sitemap] http://127.0.0.1:3051/blog
+  status=200 hops=0 final=http://127.0.0.1:3051/blog
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog
+  issues: canonical want self (http://127.0.0.1:3051/blog) got https://tidyflowapp.com/blog
+[FAIL sitemap] http://127.0.0.1:3051/cleaning-company-software
+  status=200 hops=0 final=http://127.0.0.1:3051/cleaning-company-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/cleaning-company-software
+  issues: canonical want self (http://127.0.0.1:3051/cleaning-company-software) got https://tidyflowapp.com/cleaning-company-software
+[FAIL sitemap] http://127.0.0.1:3051/cleaning-management-software
+  status=200 hops=0 final=http://127.0.0.1:3051/cleaning-management-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/cleaning-management-software
+  issues: canonical want self (http://127.0.0.1:3051/cleaning-management-software) got https://tidyflowapp.com/cleaning-management-software
+[FAIL sitemap] http://127.0.0.1:3051/janitorial-software
+  status=200 hops=0 final=http://127.0.0.1:3051/janitorial-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/janitorial-software
+  issues: canonical want self (http://127.0.0.1:3051/janitorial-software) got https://tidyflowapp.com/janitorial-software
+[FAIL sitemap] http://127.0.0.1:3051/janitorial-scheduling-software
+  status=200 hops=0 final=http://127.0.0.1:3051/janitorial-scheduling-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/janitorial-scheduling-software
+  issues: canonical want self (http://127.0.0.1:3051/janitorial-scheduling-software) got https://tidyflowapp.com/janitorial-scheduling-software
+[FAIL sitemap] http://127.0.0.1:3051/commercial-cleaning-software
+  status=200 hops=0 final=http://127.0.0.1:3051/commercial-cleaning-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/commercial-cleaning-software
+  issues: canonical want self (http://127.0.0.1:3051/commercial-cleaning-software) got https://tidyflowapp.com/commercial-cleaning-software
+[FAIL sitemap] http://127.0.0.1:3051/contract-cleaning-software
+  status=200 hops=0 final=http://127.0.0.1:3051/contract-cleaning-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/contract-cleaning-software
+  issues: canonical want self (http://127.0.0.1:3051/contract-cleaning-software) got https://tidyflowapp.com/contract-cleaning-software
+[FAIL sitemap] http://127.0.0.1:3051/cleaning-scheduling-software
+  status=200 hops=0 final=http://127.0.0.1:3051/cleaning-scheduling-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/cleaning-scheduling-software
+  issues: canonical want self (http://127.0.0.1:3051/cleaning-scheduling-software) got https://tidyflowapp.com/cleaning-scheduling-software
+[FAIL sitemap] http://127.0.0.1:3051/cleaning-payroll-software
+  status=200 hops=0 final=http://127.0.0.1:3051/cleaning-payroll-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/cleaning-payroll-software
+  issues: canonical want self (http://127.0.0.1:3051/cleaning-payroll-software) got https://tidyflowapp.com/cleaning-payroll-software
+[FAIL sitemap] http://127.0.0.1:3051/cleaning-inspection-software
+  status=200 hops=0 final=http://127.0.0.1:3051/cleaning-inspection-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/cleaning-inspection-software
+  issues: canonical want self (http://127.0.0.1:3051/cleaning-inspection-software) got https://tidyflowapp.com/cleaning-inspection-software
+[FAIL sitemap] http://127.0.0.1:3051/cleaning-time-tracking-software
+  status=200 hops=0 final=http://127.0.0.1:3051/cleaning-time-tracking-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/cleaning-time-tracking-software
+  issues: canonical want self (http://127.0.0.1:3051/cleaning-time-tracking-software) got https://tidyflowapp.com/cleaning-time-tracking-software
+[FAIL sitemap] http://127.0.0.1:3051/offline-cleaning-software
+  status=200 hops=0 final=http://127.0.0.1:3051/offline-cleaning-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/offline-cleaning-software
+  issues: canonical want self (http://127.0.0.1:3051/offline-cleaning-software) got https://tidyflowapp.com/offline-cleaning-software
+[FAIL sitemap] http://127.0.0.1:3051/cleaning-business-software
+  status=200 hops=0 final=http://127.0.0.1:3051/cleaning-business-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/cleaning-business-software
+  issues: canonical want self (http://127.0.0.1:3051/cleaning-business-software) got https://tidyflowapp.com/cleaning-business-software
+[FAIL sitemap] http://127.0.0.1:3051/blog/what-is-cleaning-company-software
+  status=200 hops=0 final=http://127.0.0.1:3051/blog/what-is-cleaning-company-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/what-is-cleaning-company-software
+  issues: canonical want self (http://127.0.0.1:3051/blog/what-is-cleaning-company-software) got https://tidyflowapp.com/blog/what-is-cleaning-company-software
+[FAIL sitemap] http://127.0.0.1:3051/blog/cleaning-scheduling-best-practices
+  status=200 hops=0 final=http://127.0.0.1:3051/blog/cleaning-scheduling-best-practices
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/cleaning-scheduling-best-practices
+  issues: canonical want self (http://127.0.0.1:3051/blog/cleaning-scheduling-best-practices) got https://tidyflowapp.com/blog/cleaning-scheduling-best-practices
+[FAIL sitemap] http://127.0.0.1:3051/blog/offline-cleaning-app-checklist
+  status=200 hops=0 final=http://127.0.0.1:3051/blog/offline-cleaning-app-checklist
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/offline-cleaning-app-checklist
+  issues: canonical want self (http://127.0.0.1:3051/blog/offline-cleaning-app-checklist) got https://tidyflowapp.com/blog/offline-cleaning-app-checklist
+[FAIL sitemap] http://127.0.0.1:3051/blog/office-cleaning-software
+  status=200 hops=0 final=http://127.0.0.1:3051/blog/office-cleaning-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/office-cleaning-software
+  issues: canonical want self (http://127.0.0.1:3051/blog/office-cleaning-software) got https://tidyflowapp.com/blog/office-cleaning-software
+[FAIL sitemap] http://127.0.0.1:3051/blog/maid-service-software
+  status=200 hops=0 final=http://127.0.0.1:3051/blog/maid-service-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/maid-service-software
+  issues: canonical want self (http://127.0.0.1:3051/blog/maid-service-software) got https://tidyflowapp.com/blog/maid-service-software
+[FAIL sitemap] http://127.0.0.1:3051/blog/janitorial-time-tracking-software
+  status=200 hops=0 final=http://127.0.0.1:3051/blog/janitorial-time-tracking-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/janitorial-time-tracking-software
+  issues: canonical want self (http://127.0.0.1:3051/blog/janitorial-time-tracking-software) got https://tidyflowapp.com/blog/janitorial-time-tracking-software
+[FAIL sitemap] http://127.0.0.1:3051/blog/cleaning-dispatch-software
+  status=200 hops=0 final=http://127.0.0.1:3051/blog/cleaning-dispatch-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/cleaning-dispatch-software
+  issues: canonical want self (http://127.0.0.1:3051/blog/cleaning-dispatch-software) got https://tidyflowapp.com/blog/cleaning-dispatch-software
+[FAIL sitemap] http://127.0.0.1:3051/blog/contract-cleaning-software
+  status=200 hops=0 final=http://127.0.0.1:3051/blog/contract-cleaning-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/contract-cleaning-software
+  issues: canonical want self (http://127.0.0.1:3051/blog/contract-cleaning-software) got https://tidyflowapp.com/blog/contract-cleaning-software
+[FAIL sitemap] http://127.0.0.1:3051/blog/cleaning-quality-control-software
+  status=200 hops=0 final=http://127.0.0.1:3051/blog/cleaning-quality-control-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/cleaning-quality-control-software
+  issues: canonical want self (http://127.0.0.1:3051/blog/cleaning-quality-control-software) got https://tidyflowapp.com/blog/cleaning-quality-control-software
+[FAIL sitemap] http://127.0.0.1:3051/blog/quickbooks-cleaning-invoices
+  status=200 hops=0 final=http://127.0.0.1:3051/blog/quickbooks-cleaning-invoices
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/quickbooks-cleaning-invoices
+  issues: canonical want self (http://127.0.0.1:3051/blog/quickbooks-cleaning-invoices) got https://tidyflowapp.com/blog/quickbooks-cleaning-invoices
+[FAIL sitemap] http://127.0.0.1:3051/blog/cleaning-rota-leave-management
+  status=200 hops=0 final=http://127.0.0.1:3051/blog/cleaning-rota-leave-management
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/cleaning-rota-leave-management
+  issues: canonical want self (http://127.0.0.1:3051/blog/cleaning-rota-leave-management) got https://tidyflowapp.com/blog/cleaning-rota-leave-management
+[FAIL sitemap] http://127.0.0.1:3051/blog/payroll-verified-cleaner-hours
+  status=200 hops=0 final=http://127.0.0.1:3051/blog/payroll-verified-cleaner-hours
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/payroll-verified-cleaner-hours
+  issues: canonical want self (http://127.0.0.1:3051/blog/payroll-verified-cleaner-hours) got https://tidyflowapp.com/blog/payroll-verified-cleaner-hours
+[FAIL sitemap] http://127.0.0.1:3051/blog/revenue-ai-cleaning-margins
+  status=200 hops=0 final=http://127.0.0.1:3051/blog/revenue-ai-cleaning-margins
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/revenue-ai-cleaning-margins
+  issues: canonical want self (http://127.0.0.1:3051/blog/revenue-ai-cleaning-margins) got https://tidyflowapp.com/blog/revenue-ai-cleaning-margins
+[FAIL sitemap] http://127.0.0.1:3051/blog/tidyflow-vs-jobber-cleaning
+  status=200 hops=0 final=http://127.0.0.1:3051/blog/tidyflow-vs-jobber-cleaning
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/tidyflow-vs-jobber-cleaning
+  issues: canonical want self (http://127.0.0.1:3051/blog/tidyflow-vs-jobber-cleaning) got https://tidyflowapp.com/blog/tidyflow-vs-jobber-cleaning
+[FAIL sitemap] http://127.0.0.1:3051/blog/replace-whatsapp-cleaning-ops
+  status=200 hops=0 final=http://127.0.0.1:3051/blog/replace-whatsapp-cleaning-ops
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/replace-whatsapp-cleaning-ops
+  issues: canonical want self (http://127.0.0.1:3051/blog/replace-whatsapp-cleaning-ops) got https://tidyflowapp.com/blog/replace-whatsapp-cleaning-ops
+[FAIL sitemap] http://127.0.0.1:3051/blog/why-offline-cleaning-apps-win
+  status=200 hops=0 final=http://127.0.0.1:3051/blog/why-offline-cleaning-apps-win
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/why-offline-cleaning-apps-win
+  issues: canonical want self (http://127.0.0.1:3051/blog/why-offline-cleaning-apps-win) got https://tidyflowapp.com/blog/why-offline-cleaning-apps-win
+[FAIL sitemap] http://127.0.0.1:3051/blog/cleaning-software-buying-guide
+  status=200 hops=0 final=http://127.0.0.1:3051/blog/cleaning-software-buying-guide
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/cleaning-software-buying-guide
+  issues: canonical want self (http://127.0.0.1:3051/blog/cleaning-software-buying-guide) got https://tidyflowapp.com/blog/cleaning-software-buying-guide
+[FAIL sitemap] http://127.0.0.1:3051/blog/geofenced-clock-ins
+  status=200 hops=0 final=http://127.0.0.1:3051/blog/geofenced-clock-ins
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/geofenced-clock-ins
+  issues: canonical want self (http://127.0.0.1:3051/blog/geofenced-clock-ins) got https://tidyflowapp.com/blog/geofenced-clock-ins
+[FAIL sitemap] http://127.0.0.1:3051/blog/sheets-to-operations
+  status=200 hops=0 final=http://127.0.0.1:3051/blog/sheets-to-operations
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/sheets-to-operations
+  issues: canonical want self (http://127.0.0.1:3051/blog/sheets-to-operations) got https://tidyflowapp.com/blog/sheets-to-operations
+[FAIL sitemap] http://127.0.0.1:3051/blog/cleaning-company-kpis
+  status=200 hops=0 final=http://127.0.0.1:3051/blog/cleaning-company-kpis
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/cleaning-company-kpis
+  issues: canonical want self (http://127.0.0.1:3051/blog/cleaning-company-kpis) got https://tidyflowapp.com/blog/cleaning-company-kpis
+[FAIL sitemap] http://127.0.0.1:3051/blog/scale-commercial-cleaning
+  status=200 hops=0 final=http://127.0.0.1:3051/blog/scale-commercial-cleaning
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/blog/scale-commercial-cleaning
+  issues: canonical want self (http://127.0.0.1:3051/blog/scale-commercial-cleaning) got https://tidyflowapp.com/blog/scale-commercial-cleaning
+[FAIL sitemap] http://127.0.0.1:3051/best-commercial-cleaning-software
+  status=200 hops=0 final=http://127.0.0.1:3051/best-commercial-cleaning-software
+  robots=index, follow
+  x-robots=(none)
+  canonical=https://tidyflowapp.com/best-commercial-cleaning-software
+  issues: canonical want self (http://127.0.0.1:3051/best-commercial-cleaning-software) got https://tidyflowapp.com/best-commercial-cleaning-software
+
+=== ?lang= samples ===
+[OK lang] http://127.0.0.1:3051/?lang=es
+  status=200 hops=0 final=http://127.0.0.1:3051/?lang=es
+  robots=noindex, follow
+  x-robots=(none)
+  canonical=(none)
+[OK lang] http://127.0.0.1:3051/pricing?lang=pt
+  status=200 hops=0 final=http://127.0.0.1:3051/pricing?lang=pt
+  robots=noindex, follow
+  x-robots=(none)
+  canonical=(none)
+[OK lang] http://127.0.0.1:3051/features?lang=ar
+  status=200 hops=0 final=http://127.0.0.1:3051/features?lang=ar
+  robots=noindex, follow
+  x-robots=(none)
+  canonical=(none)
+[OK lang] http://127.0.0.1:3051/careers?lang=fr
+  status=200 hops=0 final=http://127.0.0.1:3051/careers?lang=fr
+  robots=noindex, follow
+  x-robots=(none)
+  canonical=(none)
+[OK lang] http://127.0.0.1:3051/blog?lang=de
+  status=200 hops=0 final=http://127.0.0.1:3051/blog?lang=de
+  robots=noindex, follow
+  x-robots=(none)
+  canonical=(none)
+[OK lang] http://127.0.0.1:3051/blog/cleaning-software-buying-guide?lang=de
+  status=200 hops=0 final=http://127.0.0.1:3051/blog/cleaning-software-buying-guide?lang=de
+  robots=noindex, follow
+  x-robots=(none)
+  canonical=(none)
+[OK lang] http://127.0.0.1:3051/whats-new/offline-gps?lang=fr
+  status=200 hops=0 final=http://127.0.0.1:3051/whats-new/offline-gps?lang=fr
+  robots=noindex, follow
+  x-robots=(none)
+  canonical=(none)
+[OK lang] http://127.0.0.1:3051/cleaning-company-software?lang=pt
+  status=200 hops=0 final=http://127.0.0.1:3051/cleaning-company-software?lang=pt
+  robots=noindex, follow
+  x-robots=(none)
+  canonical=(none)
+[OK lang] http://127.0.0.1:3051/best-commercial-cleaning-software?lang=es
+  status=200 hops=0 final=http://127.0.0.1:3051/best-commercial-cleaning-software?lang=es
+  robots=noindex, follow
+  x-robots=(none)
+  canonical=(none)
+[OK lang] http://127.0.0.1:3051/contact?lang=cn
+  status=200 hops=0 final=http://127.0.0.1:3051/contact?lang=cn
+  robots=noindex, follow
+  x-robots=(none)
+  canonical=(none)
+
+=== www samples (informational if BASE is not production apex) ===
+(skip www rewrite for BASE=http://127.0.0.1:3051)
+
+=== Unknown 404 ===
+[OK 404] http://127.0.0.1:3051/seo-check-missing-page-xyz
+  status=404 hops=0 final=http://127.0.0.1:3051/seo-check-missing-page-xyz
+  robots=noindex || noindex, nofollow
+  x-robots=(none)
+  canonical=(none)
+
+Wrote /Users/macbook/Downloads/tidyflow-operations-hub/seo-after.json
+
+check-seo-signals: 56 failure(s)

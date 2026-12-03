@@ -1,0 +1,1303 @@
+{
+  "base": "http://127.0.0.1:3051",
+  "at": "2026-12-03T10:05:53.186Z",
+  "rows": [
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051) got https://tidyflowapp.com"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/features",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/features",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/features",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/features"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/features) got https://tidyflowapp.com/features"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/whats-new",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/whats-new",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/whats-new",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/whats-new"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/whats-new) got https://tidyflowapp.com/whats-new"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/whats-new/task-chat",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/whats-new/task-chat",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/whats-new/task-chat",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/whats-new/task-chat"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/whats-new/task-chat) got https://tidyflowapp.com/whats-new/task-chat"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/whats-new/quickbooks",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/whats-new/quickbooks",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/whats-new/quickbooks",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/whats-new/quickbooks"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/whats-new/quickbooks) got https://tidyflowapp.com/whats-new/quickbooks"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/whats-new/integrations-hub",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/whats-new/integrations-hub",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/whats-new/integrations-hub",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/whats-new/integrations-hub"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/whats-new/integrations-hub) got https://tidyflowapp.com/whats-new/integrations-hub"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/whats-new/self-serve-billing",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/whats-new/self-serve-billing",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/whats-new/self-serve-billing",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/whats-new/self-serve-billing"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/whats-new/self-serve-billing) got https://tidyflowapp.com/whats-new/self-serve-billing"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/whats-new/plan-limits",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/whats-new/plan-limits",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/whats-new/plan-limits",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/whats-new/plan-limits"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/whats-new/plan-limits) got https://tidyflowapp.com/whats-new/plan-limits"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/whats-new/revenue-ai",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/whats-new/revenue-ai",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/whats-new/revenue-ai",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/whats-new/revenue-ai"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/whats-new/revenue-ai) got https://tidyflowapp.com/whats-new/revenue-ai"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/whats-new/smart-addresses",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/whats-new/smart-addresses",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/whats-new/smart-addresses",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/whats-new/smart-addresses"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/whats-new/smart-addresses) got https://tidyflowapp.com/whats-new/smart-addresses"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/whats-new/offline-gps",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/whats-new/offline-gps",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/whats-new/offline-gps",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/whats-new/offline-gps"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/whats-new/offline-gps) got https://tidyflowapp.com/whats-new/offline-gps"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/whats-new/ai-setup",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/whats-new/ai-setup",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/whats-new/ai-setup",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/whats-new/ai-setup"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/whats-new/ai-setup) got https://tidyflowapp.com/whats-new/ai-setup"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/whats-new/announcements",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/whats-new/announcements",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/whats-new/announcements",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/whats-new/announcements"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/whats-new/announcements) got https://tidyflowapp.com/whats-new/announcements"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/whats-new/supplies",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/whats-new/supplies",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/whats-new/supplies",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/whats-new/supplies"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/whats-new/supplies) got https://tidyflowapp.com/whats-new/supplies"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/pricing",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/pricing",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/pricing",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/pricing"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/pricing) got https://tidyflowapp.com/pricing"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/integrations",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/integrations",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/integrations",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/integrations"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/integrations) got https://tidyflowapp.com/integrations"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/how-it-works",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/how-it-works",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/how-it-works",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/how-it-works"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/how-it-works) got https://tidyflowapp.com/how-it-works"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/personas",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/personas",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/personas",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/personas"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/personas) got https://tidyflowapp.com/personas"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/contact",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/contact",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/contact",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/contact"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/contact) got https://tidyflowapp.com/contact"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/documentation",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/documentation",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/documentation",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/documentation"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/documentation) got https://tidyflowapp.com/documentation"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/careers",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/careers",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/careers",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/careers"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/careers) got https://tidyflowapp.com/careers"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/blog",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/blog",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/blog) got https://tidyflowapp.com/blog"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/cleaning-company-software",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/cleaning-company-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/cleaning-company-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/cleaning-company-software"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/cleaning-company-software) got https://tidyflowapp.com/cleaning-company-software"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/cleaning-management-software",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/cleaning-management-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/cleaning-management-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/cleaning-management-software"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/cleaning-management-software) got https://tidyflowapp.com/cleaning-management-software"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/janitorial-software",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/janitorial-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/janitorial-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/janitorial-software"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/janitorial-software) got https://tidyflowapp.com/janitorial-software"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/janitorial-scheduling-software",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/janitorial-scheduling-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/janitorial-scheduling-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/janitorial-scheduling-software"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/janitorial-scheduling-software) got https://tidyflowapp.com/janitorial-scheduling-software"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/commercial-cleaning-software",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/commercial-cleaning-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/commercial-cleaning-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/commercial-cleaning-software"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/commercial-cleaning-software) got https://tidyflowapp.com/commercial-cleaning-software"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/contract-cleaning-software",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/contract-cleaning-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/contract-cleaning-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/contract-cleaning-software"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/contract-cleaning-software) got https://tidyflowapp.com/contract-cleaning-software"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/cleaning-scheduling-software",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/cleaning-scheduling-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/cleaning-scheduling-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/cleaning-scheduling-software"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/cleaning-scheduling-software) got https://tidyflowapp.com/cleaning-scheduling-software"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/cleaning-payroll-software",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/cleaning-payroll-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/cleaning-payroll-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/cleaning-payroll-software"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/cleaning-payroll-software) got https://tidyflowapp.com/cleaning-payroll-software"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/cleaning-inspection-software",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/cleaning-inspection-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/cleaning-inspection-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/cleaning-inspection-software"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/cleaning-inspection-software) got https://tidyflowapp.com/cleaning-inspection-software"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/cleaning-time-tracking-software",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/cleaning-time-tracking-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/cleaning-time-tracking-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/cleaning-time-tracking-software"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/cleaning-time-tracking-software) got https://tidyflowapp.com/cleaning-time-tracking-software"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/offline-cleaning-software",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/offline-cleaning-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/offline-cleaning-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/offline-cleaning-software"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/offline-cleaning-software) got https://tidyflowapp.com/offline-cleaning-software"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/cleaning-business-software",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/cleaning-business-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/cleaning-business-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/cleaning-business-software"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/cleaning-business-software) got https://tidyflowapp.com/cleaning-business-software"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/blog/what-is-cleaning-company-software",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/blog/what-is-cleaning-company-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/what-is-cleaning-company-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/what-is-cleaning-company-software"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/blog/what-is-cleaning-company-software) got https://tidyflowapp.com/blog/what-is-cleaning-company-software"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/blog/cleaning-scheduling-best-practices",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/blog/cleaning-scheduling-best-practices",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/cleaning-scheduling-best-practices",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/cleaning-scheduling-best-practices"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/blog/cleaning-scheduling-best-practices) got https://tidyflowapp.com/blog/cleaning-scheduling-best-practices"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/blog/offline-cleaning-app-checklist",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/blog/offline-cleaning-app-checklist",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/offline-cleaning-app-checklist",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/offline-cleaning-app-checklist"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/blog/offline-cleaning-app-checklist) got https://tidyflowapp.com/blog/offline-cleaning-app-checklist"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/blog/office-cleaning-software",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/blog/office-cleaning-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/office-cleaning-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/office-cleaning-software"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/blog/office-cleaning-software) got https://tidyflowapp.com/blog/office-cleaning-software"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/blog/maid-service-software",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/blog/maid-service-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/maid-service-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/maid-service-software"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/blog/maid-service-software) got https://tidyflowapp.com/blog/maid-service-software"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/blog/janitorial-time-tracking-software",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/blog/janitorial-time-tracking-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/janitorial-time-tracking-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/janitorial-time-tracking-software"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/blog/janitorial-time-tracking-software) got https://tidyflowapp.com/blog/janitorial-time-tracking-software"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/blog/cleaning-dispatch-software",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/blog/cleaning-dispatch-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/cleaning-dispatch-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/cleaning-dispatch-software"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/blog/cleaning-dispatch-software) got https://tidyflowapp.com/blog/cleaning-dispatch-software"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/blog/contract-cleaning-software",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/blog/contract-cleaning-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/contract-cleaning-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/contract-cleaning-software"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/blog/contract-cleaning-software) got https://tidyflowapp.com/blog/contract-cleaning-software"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/blog/cleaning-quality-control-software",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/blog/cleaning-quality-control-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/cleaning-quality-control-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/cleaning-quality-control-software"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/blog/cleaning-quality-control-software) got https://tidyflowapp.com/blog/cleaning-quality-control-software"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/blog/quickbooks-cleaning-invoices",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/blog/quickbooks-cleaning-invoices",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/quickbooks-cleaning-invoices",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/quickbooks-cleaning-invoices"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/blog/quickbooks-cleaning-invoices) got https://tidyflowapp.com/blog/quickbooks-cleaning-invoices"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/blog/cleaning-rota-leave-management",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/blog/cleaning-rota-leave-management",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/cleaning-rota-leave-management",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/cleaning-rota-leave-management"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/blog/cleaning-rota-leave-management) got https://tidyflowapp.com/blog/cleaning-rota-leave-management"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/blog/payroll-verified-cleaner-hours",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/blog/payroll-verified-cleaner-hours",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/payroll-verified-cleaner-hours",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/payroll-verified-cleaner-hours"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/blog/payroll-verified-cleaner-hours) got https://tidyflowapp.com/blog/payroll-verified-cleaner-hours"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/blog/revenue-ai-cleaning-margins",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/blog/revenue-ai-cleaning-margins",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/revenue-ai-cleaning-margins",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/revenue-ai-cleaning-margins"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/blog/revenue-ai-cleaning-margins) got https://tidyflowapp.com/blog/revenue-ai-cleaning-margins"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/blog/tidyflow-vs-jobber-cleaning",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/blog/tidyflow-vs-jobber-cleaning",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/tidyflow-vs-jobber-cleaning",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/tidyflow-vs-jobber-cleaning"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/blog/tidyflow-vs-jobber-cleaning) got https://tidyflowapp.com/blog/tidyflow-vs-jobber-cleaning"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/blog/replace-whatsapp-cleaning-ops",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/blog/replace-whatsapp-cleaning-ops",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/replace-whatsapp-cleaning-ops",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/replace-whatsapp-cleaning-ops"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/blog/replace-whatsapp-cleaning-ops) got https://tidyflowapp.com/blog/replace-whatsapp-cleaning-ops"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/blog/why-offline-cleaning-apps-win",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/blog/why-offline-cleaning-apps-win",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/why-offline-cleaning-apps-win",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/why-offline-cleaning-apps-win"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/blog/why-offline-cleaning-apps-win) got https://tidyflowapp.com/blog/why-offline-cleaning-apps-win"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/blog/cleaning-software-buying-guide",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/blog/cleaning-software-buying-guide",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/cleaning-software-buying-guide",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/cleaning-software-buying-guide"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/blog/cleaning-software-buying-guide) got https://tidyflowapp.com/blog/cleaning-software-buying-guide"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/blog/geofenced-clock-ins",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/blog/geofenced-clock-ins",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/geofenced-clock-ins",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/geofenced-clock-ins"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/blog/geofenced-clock-ins) got https://tidyflowapp.com/blog/geofenced-clock-ins"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/blog/sheets-to-operations",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/blog/sheets-to-operations",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/sheets-to-operations",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/sheets-to-operations"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/blog/sheets-to-operations) got https://tidyflowapp.com/blog/sheets-to-operations"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/blog/cleaning-company-kpis",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/blog/cleaning-company-kpis",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/cleaning-company-kpis",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/cleaning-company-kpis"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/blog/cleaning-company-kpis) got https://tidyflowapp.com/blog/cleaning-company-kpis"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/blog/scale-commercial-cleaning",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/blog/scale-commercial-cleaning",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/blog/scale-commercial-cleaning",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/blog/scale-commercial-cleaning"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/blog/scale-commercial-cleaning) got https://tidyflowapp.com/blog/scale-commercial-cleaning"
+      ]
+    },
+    {
+      "kind": "sitemap",
+      "url": "http://127.0.0.1:3051/best-commercial-cleaning-software",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/best-commercial-cleaning-software",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "index, follow",
+      "xRobots": "(none)",
+      "canonical": "https://tidyflowapp.com/best-commercial-cleaning-software",
+      "robotsList": [
+        "index, follow"
+      ],
+      "canonicalsList": [
+        "https://tidyflowapp.com/best-commercial-cleaning-software"
+      ],
+      "issues": [
+        "canonical want self (http://127.0.0.1:3051/best-commercial-cleaning-software) got https://tidyflowapp.com/best-commercial-cleaning-software"
+      ]
+    },
+    {
+      "kind": "lang",
+      "url": "http://127.0.0.1:3051/?lang=es",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/?lang=es",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "noindex, follow",
+      "xRobots": "(none)",
+      "canonical": "(none)",
+      "robotsList": [
+        "noindex, follow"
+      ],
+      "canonicalsList": [],
+      "issues": []
+    },
+    {
+      "kind": "lang",
+      "url": "http://127.0.0.1:3051/pricing?lang=pt",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/pricing?lang=pt",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "noindex, follow",
+      "xRobots": "(none)",
+      "canonical": "(none)",
+      "robotsList": [
+        "noindex, follow"
+      ],
+      "canonicalsList": [],
+      "issues": []
+    },
+    {
+      "kind": "lang",
+      "url": "http://127.0.0.1:3051/features?lang=ar",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/features?lang=ar",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "noindex, follow",
+      "xRobots": "(none)",
+      "canonical": "(none)",
+      "robotsList": [
+        "noindex, follow"
+      ],
+      "canonicalsList": [],
+      "issues": []
+    },
+    {
+      "kind": "lang",
+      "url": "http://127.0.0.1:3051/careers?lang=fr",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/careers?lang=fr",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "noindex, follow",
+      "xRobots": "(none)",
+      "canonical": "(none)",
+      "robotsList": [
+        "noindex, follow"
+      ],
+      "canonicalsList": [],
+      "issues": []
+    },
+    {
+      "kind": "lang",
+      "url": "http://127.0.0.1:3051/blog?lang=de",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/blog?lang=de",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "noindex, follow",
+      "xRobots": "(none)",
+      "canonical": "(none)",
+      "robotsList": [
+        "noindex, follow"
+      ],
+      "canonicalsList": [],
+      "issues": []
+    },
+    {
+      "kind": "lang",
+      "url": "http://127.0.0.1:3051/blog/cleaning-software-buying-guide?lang=de",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/blog/cleaning-software-buying-guide?lang=de",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "noindex, follow",
+      "xRobots": "(none)",
+      "canonical": "(none)",
+      "robotsList": [
+        "noindex, follow"
+      ],
+      "canonicalsList": [],
+      "issues": []
+    },
+    {
+      "kind": "lang",
+      "url": "http://127.0.0.1:3051/whats-new/offline-gps?lang=fr",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/whats-new/offline-gps?lang=fr",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "noindex, follow",
+      "xRobots": "(none)",
+      "canonical": "(none)",
+      "robotsList": [
+        "noindex, follow"
+      ],
+      "canonicalsList": [],
+      "issues": []
+    },
+    {
+      "kind": "lang",
+      "url": "http://127.0.0.1:3051/cleaning-company-software?lang=pt",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/cleaning-company-software?lang=pt",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "noindex, follow",
+      "xRobots": "(none)",
+      "canonical": "(none)",
+      "robotsList": [
+        "noindex, follow"
+      ],
+      "canonicalsList": [],
+      "issues": []
+    },
+    {
+      "kind": "lang",
+      "url": "http://127.0.0.1:3051/best-commercial-cleaning-software?lang=es",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/best-commercial-cleaning-software?lang=es",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "noindex, follow",
+      "xRobots": "(none)",
+      "canonical": "(none)",
+      "robotsList": [
+        "noindex, follow"
+      ],
+      "canonicalsList": [],
+      "issues": []
+    },
+    {
+      "kind": "lang",
+      "url": "http://127.0.0.1:3051/contact?lang=cn",
+      "status": 200,
+      "finalUrl": "http://127.0.0.1:3051/contact?lang=cn",
+      "redirectHops": 0,
+      "chain": "200",
+      "robots": "noindex, follow",
+      "xRobots": "(none)",
+      "canonical": "(none)",
+      "robotsList": [
+        "noindex, follow"
+      ],
+      "canonicalsList": [],
+      "issues": []
+    },
+    {
+      "kind": "404",
+      "url": "http://127.0.0.1:3051/seo-check-missing-page-xyz",
+      "status": 404,
+      "finalUrl": "http://127.0.0.1:3051/seo-check-missing-page-xyz",
+      "redirectHops": 0,
+      "chain": "404",
+      "robots": "noindex || noindex, nofollow",
+      "xRobots": "(none)",
+      "canonical": "(none)",
+      "robotsList": [
+        "noindex",
+        "noindex, nofollow"
+      ],
+      "canonicalsList": [],
+      "issues": []
+    }
+  ]
+}

@@ -8,7 +8,8 @@
     "start": "next start -p 3050 -H 0.0.0.0",
     "lint": "tsc --noEmit",
     "check:content": "node scripts/check-no-todo-verify.mjs",
-    "check:crawl": "node scripts/check-crawl-urls.mjs"
+    "check:crawl": "node scripts/check-crawl-urls.mjs",
+    "check:seo": "node scripts/check-seo-signals.mjs"
   },
   "browserslist": [
     "chrome >= 92",

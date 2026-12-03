@@ -23,7 +23,11 @@ export async function generateMetadata({ params, searchParams }: LandingRoutePro
   const { slug } = await params;
   const { lang } = await searchParams;
   if (!isSeoLandingSlug(slug)) {
-    return { title: "Not Found | TidyFlow", robots: { index: false, follow: false } };
+    return {
+      title: "Not Found | TidyFlow",
+      robots: { index: false, follow: false },
+      alternates: { canonical: null },
+    };
   }
 
   const language = resolveSeoLanguage(lang);
