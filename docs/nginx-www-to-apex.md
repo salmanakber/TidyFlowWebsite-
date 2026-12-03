@@ -1,64 +1,75 @@
 # nginx: www → apex + HTTP → HTTPS
 
-Host redirects live on the server (not in this Next.js app). Apply these
-server blocks so Google only crawls `https://tidyflowapp.com/...`.
+Host redirects live on the server at `/etc/nginx/sites-enabled/tidyflow.conf`
+(not in the Next.js app). Production target host: `https://tidyflowapp.com`.
 
-Preserve path and query string on every redirect.
+## Current production website blocks
 
 ```nginx
-# HTTP www → HTTPS apex
+# HTTP → HTTPS apex (www and apex)
 server {
     listen 80;
     listen [::]:80;
+    server_name tidyflowapp.com www.tidyflowapp.com;
+    return 301 https://tidyflowapp.com$request_uri;
+}
+
+# HTTPS www → HTTPS apex (no proxy)
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
     server_name www.tidyflowapp.com;
 
+    ssl_certificate /etc/letsencrypt/live/tidyflowapp.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/tidyflowapp.com/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
     return 301 https://tidyflowapp.com$request_uri;
 }
 
-# HTTP apex → HTTPS apex
+# HTTPS apex → Next.js (pm2: tidyflow-website on :3050)
 server {
-    listen 80;
-    listen [::]:80;
+    listen 443 ssl;
+    listen [::]:443 ssl;
     server_name tidyflowapp.com;
 
-    return 301 https://tidyflowapp.com$request_uri;
-}
+    location / {
+        proxy_pass http://127.0.0.1:3050;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 86400;
+        proxy_send_timeout 86400;
+        proxy_buffering off;
+        proxy_cache_bypass $http_upgrade;
+    }
 
-# HTTPS www → HTTPS apex
-server {
-    listen 443 ssl http2;
-    listen [::]:443 ssl http2;
-    server_name www.tidyflowapp.com;
-
-    # Reuse the same cert as apex (or a SAN cert covering www + apex).
-    ssl_certificate     /path/to/fullchain.pem;
-    ssl_certificate_key /path/to/privkey.pem;
-
-    return 301 https://tidyflowapp.com$request_uri;
-}
-
-# HTTPS apex — existing Next.js upstream (unchanged aside from server_name)
-server {
-    listen 443 ssl http2;
-    listen [::]:443 ssl http2;
-    server_name tidyflowapp.com;
-
-    ssl_certificate     /path/to/fullchain.pem;
-    ssl_certificate_key /path/to/privkey.pem;
-
-    # ... existing proxy_pass / Next upstream config ...
+    ssl_certificate /etc/letsencrypt/live/tidyflowapp.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/tidyflowapp.com/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
 }
 ```
 
-After reload (`nginx -t && systemctl reload nginx`), verify:
+Do **not** put `.bak` files in `/etc/nginx/sites-enabled/` — nginx loads every file there.
+
+## Verify
 
 ```bash
-curl -sI http://www.tidyflowapp.com/pricing?x=1
-# → 301 Location: https://tidyflowapp.com/pricing?x=1
+sudo nginx -t && sudo systemctl reload nginx
 
-curl -sI https://www.tidyflowapp.com/pricing?x=1
-# → 301 Location: https://tidyflowapp.com/pricing?x=1
+curl -sI http://www.tidyflowapp.com/pricing | grep -i location
+# Location: https://tidyflowapp.com/pricing
 
-curl -sI http://tidyflowapp.com/pricing
-# → 301 Location: https://tidyflowapp.com/pricing
+curl -sI https://www.tidyflowapp.com/pricing | grep -iE 'HTTP/|location'
+# HTTP/1.1 301
+# Location: https://tidyflowapp.com/pricing
+
+curl -sI http://tidyflowapp.com/pricing | grep -i location
+# Location: https://tidyflowapp.com/pricing
 ```

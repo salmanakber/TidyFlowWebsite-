@@ -17,6 +17,8 @@
 import { writeFileSync } from "node:fs";
 
 const BASE = (process.env.BASE_URL || "https://tidyflowapp.com").replace(/\/$/, "");
+/** Canonicals always use the public apex, even when probing a local BASE_URL. */
+const CANONICAL_ORIGIN = (process.env.CANONICAL_ORIGIN || "https://tidyflowapp.com").replace(/\/$/, "");
 const OUT = process.env.OUT || "";
 const UA = "TidyFlowSeoCheck/1.0";
 
@@ -151,6 +153,12 @@ function printRow(label, row) {
   console.log(`  canonical=${row.canonical}`);
 }
 
+function toCanonicalUrl(requestUrl) {
+  const u = new URL(requestUrl);
+  const path = u.pathname.replace(/\/$/, "") || "";
+  return `${CANONICAL_ORIGIN}${path}` || CANONICAL_ORIGIN;
+}
+
 function expectSitemap(row) {
   const issues = [];
   if (row.status !== 200) issues.push(`status ${row.status}`);
@@ -159,12 +167,11 @@ function expectSitemap(row) {
   const hasIndex = row.robotsList.some((r) => /\bindex\b/i.test(r) && !/noindex/i.test(r));
   if (hasNoindex) issues.push("has noindex");
   if (!hasIndex && row.robotsList.length) issues.push("missing index");
-  const expectedCanon = row.url.replace(/\/$/, "") || row.url;
-  // homepage sitemap may be without trailing slash
+  const expectedCanon = toCanonicalUrl(row.url);
   const okCanon = row.canonicalsList.some(
     (c) => c.replace(/\/$/, "") === expectedCanon.replace(/\/$/, "")
   );
-  if (!okCanon) issues.push(`canonical want self (${expectedCanon}) got ${row.canonical}`);
+  if (!okCanon) issues.push(`canonical want ${expectedCanon} got ${row.canonical}`);
   return issues;
 }
 
