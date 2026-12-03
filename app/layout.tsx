@@ -1,14 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { cookies, headers } from "next/headers";
-import Script from "next/script";
 import { Inter, Space_Grotesk, JetBrains_Mono, Noto_Sans_Arabic } from "next/font/google";
 import SiteChrome from "@/src/components/SiteChrome";
 import { SiteProvider } from "@/src/context/SiteContext";
 import SiteJsonLd from "@/src/components/SiteJsonLd";
 import { buildPageMetadata, getHtmlLang, resolveSeoLanguage } from "@/src/utils/seo";
 import "./globals.css";
-
-const GA_MEASUREMENT_ID = "G-EZE0WTS5ZR";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -92,18 +89,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <head>
       </head>
       <body className="min-h-screen antialiased font-sans">
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-          strategy="lazyOnload"
-        />
-        <Script id="google-analytics" strategy="lazyOnload">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${GA_MEASUREMENT_ID}');
-          `}
-        </Script>
         <SiteJsonLd />
         <SiteProvider initialLanguage={language}>
           <SiteChrome>{children}</SiteChrome>

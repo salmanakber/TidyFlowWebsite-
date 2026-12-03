@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import Header from "./Header";
 import Footer from "./Footer";
 import TidyBotWidget from "./TidyBotWidget";
+import CookieConsentBanner from "./CookieConsentBanner";
 import { useSite } from "../context/SiteContext";
 import { applySeoMeta, getExtraPageSeo, getSeoMeta, pageFromPath } from "../utils/seo";
 import { getFeatureBySlug, getFeatureCopy, getWhatsNewIndexSeo } from "../content/newFeatures";
@@ -127,6 +128,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
       />
 
       <Footer language={language} />
+      <CookieConsentBanner />
     </div>
   );
 }
