@@ -2839,6 +2839,7 @@ function ContactPage({ language }: { language: string }) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    phone: "",
     company: "",
     size: "1-10",
     sheetUse: "yes",
@@ -3005,16 +3006,35 @@ function ContactPage({ language }: { language: string }) {
                 </div>
               </div>
 
-              <div className="space-y-1.5">
-                <label className="block text-slate-400 font-semibold">{getTranslation("formCompany", language)}</label>
-                <input
-                  type="text"
-                  required
-                  value={formData.company}
-                  onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                  className="w-full p-4 bg-slate-900 border border-slate-800 rounded-xl focus:border-brand-amber focus:ring-1 focus:ring-brand-amber text-slate-200 text-xs sm:text-sm placeholder-slate-600 focus:outline-none"
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <label htmlFor="contact-phone" className="block text-slate-400 font-semibold">
+                    {getTranslation("formPhone", language)}
+                  </label>
+                  <input
+                    id="contact-phone"
+                    type="tel"
+                    name="phone"
+                    required
+                    autoComplete="tel"
+                    inputMode="tel"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    className="w-full p-4 bg-slate-900 border border-slate-800 rounded-xl focus:border-brand-amber focus:ring-1 focus:ring-brand-amber text-slate-200 text-xs sm:text-sm placeholder-slate-600 focus:outline-none"
+                    placeholder={mt("phPhone")}
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <label className="block text-slate-400 font-semibold">{getTranslation("formCompany", language)}</label>
+                  <input
+                    type="text"
+                    required
+                    value={formData.company}
+                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                    className="w-full p-4 bg-slate-900 border border-slate-800 rounded-xl focus:border-brand-amber focus:ring-1 focus:ring-brand-amber text-slate-200 text-xs sm:text-sm placeholder-slate-600 focus:outline-none"
                     placeholder={mt("phCompany")}
-                />
+                  />
+                </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

@@ -69,10 +69,10 @@ async function startServer() {
   // Contact form: Brevo first, Resend fallback
   app.post("/api/contact", async (req, res) => {
     try {
-      const { name, email, company, size, sheetUse, message } = req.body || {};
+      const { name, email, phone, company, size, sheetUse, message } = req.body || {};
 
-      if (!name || !email || !company) {
-        res.status(400).json({ error: "Name, email, and company are required." });
+      if (!name || !email || !phone || !company) {
+        res.status(400).json({ error: "Name, email, phone, and company are required." });
         return;
       }
 
@@ -88,6 +88,7 @@ async function startServer() {
         <h2>TidyFlow New Demo Lead</h2>
         <p><strong>Name:</strong> ${escapeHtml(name)}</p>
         <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+        <p><strong>Phone:</strong> ${escapeHtml(phone)}</p>
         <p><strong>Company:</strong> ${escapeHtml(company)}</p>
         <p><strong>Team size:</strong> ${escapeHtml(size || "—")}</p>
         <p><strong>Uses spreadsheets:</strong> ${escapeHtml(sheetUse || "—")}</p>
@@ -95,7 +96,7 @@ async function startServer() {
         <p>${escapeHtml(message || "").replace(/\n/g, "<br>") || "—"}</p>
       `;
 
-      const textContent = `Name: ${name}\nEmail: ${email}\nCompany: ${company}\nTeam: ${size || "—"}\nSheets: ${sheetUse || "—"}\n\n${message || ""}`;
+      const textContent = `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nCompany: ${company}\nTeam: ${size || "—"}\nSheets: ${sheetUse || "—"}\n\n${message || ""}`;
 
       const result = await sendTransactionalEmail({
         subject: `TidyFlow New Demo Lead: ${company}`,

@@ -5,7 +5,7 @@ import { getClientIp, isTurnstileEnabled, verifyTurnstileToken } from "@/src/lib
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { name, email, company, size, sheetUse, message, website, turnstileToken } = body || {};
+    const { name, email, phone, company, size, sheetUse, message, website, turnstileToken } = body || {};
 
     // Honeypot — bots that fill hidden fields get a fake success response
     if (website) {
@@ -28,9 +28,9 @@ export async function POST(req: Request) {
       }
     }
 
-    if (!name || !email || !company) {
+    if (!name || !email || !phone || !company) {
       return NextResponse.json(
-        { error: "Name, email, and company are required." },
+        { error: "Name, email, phone, and company are required." },
         { status: 400 }
       );
     }
@@ -49,6 +49,7 @@ export async function POST(req: Request) {
       <h2>TidyFlow New Demo Lead</h2>
       <p><strong>Name:</strong> ${escapeHtml(name)}</p>
       <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+      <p><strong>Phone:</strong> ${escapeHtml(phone)}</p>
       <p><strong>Company:</strong> ${escapeHtml(company)}</p>
       <p><strong>Team size:</strong> ${escapeHtml(size || "—")}</p>
       <p><strong>Uses spreadsheets:</strong> ${escapeHtml(sheetUse || "—")}</p>
@@ -56,7 +57,7 @@ export async function POST(req: Request) {
       <p>${escapeHtml(message || "").replace(/\n/g, "<br>") || "—"}</p>
     `;
 
-    const text = `Name: ${name}\nEmail: ${email}\nCompany: ${company}\nTeam: ${size || "—"}\nSheets: ${sheetUse || "—"}\n\n${message || ""}`;
+    const text = `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nCompany: ${company}\nTeam: ${size || "—"}\nSheets: ${sheetUse || "—"}\n\n${message || ""}`;
 
     const result = await sendTransactionalEmail({
       subject: `TidyFlow New Demo Lead: ${company}`,

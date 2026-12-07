@@ -24,6 +24,7 @@ export interface LanguageTranslation {
   contactSubtitle: string;
   formName: string;
   formEmail: string;
+  formPhone: string;
   formCompany: string;
   formTeam: string;
   formSheets: string;
@@ -58,6 +59,7 @@ export const translations: Record<string, LanguageTranslation> = {
     contactSubtitle: "Ready to transition from spreadsheet chaos? Complete our simple registration form to book a personal onboarding demo and activate your 14-day free trial.",
     formName: "Your Name",
     formEmail: "Business Email",
+    formPhone: "Phone Number",
     formCompany: "Company Name",
     formTeam: "Team Size",
     formSheets: "Use Google Sheets today?",
@@ -90,6 +92,7 @@ export const translations: Record<string, LanguageTranslation> = {
     contactSubtitle: "Pronto para eliminar o caos das planilhas? Preencha o formulário para agendar uma demonstração de integração e ativar o teste gratuito de 14 dias.",
     formName: "Seu Nome",
     formEmail: "E-mail Corporativo",
+    formPhone: "Telefone",
     formCompany: "Nome da Empresa",
     formTeam: "Tamanho da Equipe",
     formSheets: "Usa Google Sheets hoje?",
@@ -122,6 +125,7 @@ export const translations: Record<string, LanguageTranslation> = {
     contactSubtitle: "¿Listo para salir del caos de planillas? Complete el formulario para reservar su demo y activar el acceso de prueba de 14 días.",
     formName: "Su Nombre",
     formEmail: "Correo de la Empresa",
+    formPhone: "Teléfono",
     formCompany: "Nombre de la Empresa",
     formTeam: "Personal de Limpieza",
     formSheets: "¿Usa Google Sheets actualmente?",
@@ -154,6 +158,7 @@ export const translations: Record<string, LanguageTranslation> = {
     contactSubtitle: "هل أنت جاهز للتخلص من فوضى الجداول اليدوية؟ أكمل نموذج التسجيل لتحديد موعد الدعم وتفعيل حسابك التجريبي لمدة ١٤ يوماً فوراً.",
     formName: "الاسم الكريم",
     formEmail: "البريد الإلكتروني للعمل",
+    formPhone: "رقم الهاتف",
     formCompany: "اسم الشركة",
     formTeam: "عدد فريق العمل",
     formSheets: "هل تستخدم Google Sheets حالياً؟",
@@ -186,6 +191,7 @@ export const translations: Record<string, LanguageTranslation> = {
     contactSubtitle: "厌倦了混乱的 Excel 表格和沟通？填写下表即可预约1对1专家产品演示并为您即刻开通14天免费试用账号。",
     formName: "您的姓名",
     formEmail: "企业邮箱",
+    formPhone: "电话号码",
     formCompany: "公司名称",
     formTeam: "团队规模 (清洁工人数)",
     formSheets: "目前是否使用谷歌表格？",
@@ -218,6 +224,7 @@ export const translations: Record<string, LanguageTranslation> = {
     contactSubtitle: "Prêt à abandonner le chaos des tableurs ? Remplissez ce formulaire pour réserver une démonstration personnalisée et activer votre essai gratuit de 14 jours.",
     formName: "Votre Nom",
     formEmail: "E-mail Professionnel",
+    formPhone: "Numéro de téléphone",
     formCompany: "Nom de l'Entreprise",
     formTeam: "Nombre d'Agents",
     formSheets: "Utilisez-vous Google Sheets ?",
@@ -250,6 +257,7 @@ export const translations: Record<string, LanguageTranslation> = {
     contactSubtitle: "Schluss mit dem Zettelchaos! Tragen Sie Ihre Daten ein, um eine geführte Onboarding-Präsentation zu erhalten und die 14-tägige Testphase zu starten.",
     formName: "Ihr Name",
     formEmail: "Geschäftliche E-Mail",
+    formPhone: "Telefonnummer",
     formCompany: "Firmenname",
     formTeam: "Teamgröße (Reinigungskräfte)",
     formSheets: "Nutzen Sie derzeit Google Sheets?",
@@ -282,6 +290,7 @@ export const translations: Record<string, LanguageTranslation> = {
     contactSubtitle: "Gotowy na wyjście z chaosu arkuszy kalkulacyjnych? Wypełnij formularz, aby zarezerwować prezentację i natychmiast aktywować 14-dniowy test.",
     formName: "Twoje Imię",
     formEmail: "E-mail Służbowy",
+    formPhone: "Numer telefonu",
     formCompany: "Nazwa Firmy",
     formTeam: "Liczba Sprzątaczy",
     formSheets: "Czy używasz Google Sheets?",
@@ -314,6 +323,7 @@ export const translations: Record<string, LanguageTranslation> = {
     contactSubtitle: "Klar for å forlate Excel-kaoset? Fyll ut skjemaet for å booke en personlig onboarding og aktivere din 14-dagers prøveperiode.",
     formName: "Ditt Navn",
     formEmail: "E-postadresse Jobb",
+    formPhone: "Telefonnummer",
     formCompany: "Firmanavn",
     formTeam: "Antall Renholdere",
     formSheets: "Bruker dere Google Sheets i dag?",
@@ -346,6 +356,7 @@ export const translations: Record<string, LanguageTranslation> = {
     contactSubtitle: "Redo att lämna röriga kalkylblad bakom dig? Fyll i formuläret för att boka en onboarding-demo och aktivera 14 dagars gratis provperiod.",
     formName: "Ditt Namn",
     formEmail: "E-post Jobb",
+    formPhone: "Telefonnummer",
     formCompany: "Företagsnamn",
     formTeam: "Antall Städare",
     formSheets: "Använder ni Google Sheets idag?",
@@ -378,6 +389,7 @@ export const translations: Record<string, LanguageTranslation> = {
     contactSubtitle: "Pronto ad abbandonare il caos dei fogli Excel? Compila il modulo per concordare una sessione di orientamento e attivare 14 giorni di prova gratuita.",
     formName: "Tuo Nome",
     formEmail: "E-mail Aziendale",
+    formPhone: "Numero di telefono",
     formCompany: "Nome Azienda",
     formTeam: "Addetti alle Pulizie",
     formSheets: "Usi già Google Sheets?",
