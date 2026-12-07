@@ -23,7 +23,7 @@ import {
   type NormalizedPlan,
   type PlanCode
 } from "../utils/plansApi";
-import { subscribeUrlForPlan } from "../config/appLinks";
+import { SUBSCRIBE_BASE_URL, subscribeUrlForPlan } from "../config/appLinks";
 import { useSite } from "../context/SiteContext";
 import {
   Calendar,
@@ -1254,26 +1254,26 @@ function HomePage({
             </p>
 
             <div className="flex flex-wrap gap-4 pt-2">
-              <button
-                onClick={() => router.push("/contact")}
+              <a
+                href={SUBSCRIBE_BASE_URL}
                 className="px-8 py-4.5 bg-brand-amber hover:bg-brand-amber/90 active:scale-[0.98] text-slate-950 font-bold rounded-xl text-sm transition-all shadow-lg shadow-brand-amber/15 hover:shadow-brand-amber/25 cursor-pointer flex items-center gap-2 group"
               >
-                {getTranslation("startTrial", language)} 
+                {getTranslation("startTrial", language)}
                 <ArrowRight size={16} className="transform group-hover:translate-x-0.5 transition-transform" />
-              </button>
+              </a>
 
-              <button
-                onClick={() => router.push("/documentation")}
+              <Link
+                href="/documentation"
                 className="px-8 py-4.5 bg-slate-900 border border-slate-800 hover:border-slate-700 hover:bg-slate-850 active:scale-[0.98] text-slate-200 font-semibold rounded-xl text-sm transition-all cursor-pointer flex items-center gap-2"
               >
                 {getTranslation("userDocs", language)}
-              </button>
+              </Link>
             </div>
 
             <p className="text-xs text-slate-500 font-medium">
               <LinkedPhrase
                 text={getTranslation("heroTrialNote", language)}
-                phrase="plans from $25/mo"
+                phrase="plans from $29/mo"
                 href={HOME_LINKS.pricing.href}
                 title={HOME_LINKS.pricing.title}
               />
@@ -1971,18 +1971,18 @@ function HomePage({
           <p className="text-slate-900 font-medium text-xs sm:text-base max-w-xl mx-auto leading-relaxed">{mt("ctaSub")}</p>
 
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4 pt-6">
-            <button
-              onClick={() => router.push("/contact")}
+            <a
+              href={SUBSCRIBE_BASE_URL}
               className="w-full sm:w-auto px-8 py-4.5 bg-slate-950 text-brand-amber hover:text-white hover:bg-slate-900 text-sm font-bold rounded-xl transition-all shadow-lg active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2"
             >
               {mt("ctaTrialBtn")}
-            </button>
-            <button
-              onClick={() => router.push("/documentation")}
+            </a>
+            <Link
+              href="/documentation"
               className="w-full sm:w-auto px-8 py-4.5 bg-transparent border border-slate-950 text-slate-950 hover:bg-slate-950 hover:text-white text-sm font-bold rounded-xl transition-all active:scale-[0.98] cursor-pointer"
             >
               {mt("ctaGuideBtn")}
-            </button>
+            </Link>
           </div>
         </div>
       </section>

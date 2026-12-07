@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   ArrowRight,
   Building,
@@ -21,6 +20,7 @@ import {
 import { MarketingShell } from "./MarketingSite";
 import { BlogRichText } from "./BlogRichText";
 import { useSite } from "../context/SiteContext";
+import { SUBSCRIBE_BASE_URL } from "../config/appLinks";
 import { getSeoLandingCopy } from "../content/seoLandings";
 import { getSeoLandingBySlug } from "../content/seoLandings/registry";
 import { getSeoLandingUi } from "../content/seoLandings/uiLocales";
@@ -48,23 +48,20 @@ function LandingIcon({ name, className }: { name: string; className?: string }) 
 
 function CtaRow({
   ui,
-  onTrial,
   compact,
 }: {
   ui: ReturnType<typeof getSeoLandingUi>;
-  onTrial: () => void;
   compact?: boolean;
 }) {
   return (
     <div className={`flex flex-wrap gap-3 ${compact ? "" : "pt-2"}`}>
-      <button
-        type="button"
-        onClick={onTrial}
+      <a
+        href={SUBSCRIBE_BASE_URL}
         className="px-6 py-3.5 bg-brand-amber hover:bg-brand-amber/90 text-slate-950 font-bold rounded-xl text-sm transition-all inline-flex items-center gap-2"
       >
         {ui.ctaTrial}
         <ArrowRight size={15} />
-      </button>
+      </a>
       <Link
         href="/pricing"
         className="px-6 py-3.5 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-200 font-semibold rounded-xl text-sm transition-all"
@@ -83,7 +80,6 @@ function CtaRow({
 
 export function SeoLandingPage({ slug }: { slug: SeoLandingSlug }) {
   const { language } = useSite();
-  const router = useRouter();
   const def = getSeoLandingBySlug(slug);
   const copy = getSeoLandingCopy(slug, language);
   const ui = getSeoLandingUi(language);
@@ -100,8 +96,6 @@ export function SeoLandingPage({ slug }: { slug: SeoLandingSlug }) {
         title: relCopy?.h1 || relSlug,
       };
     });
-
-  const goTrial = () => router.push("/contact");
 
   return (
     <MarketingShell>
@@ -134,7 +128,7 @@ export function SeoLandingPage({ slug }: { slug: SeoLandingSlug }) {
             {copy.h1}
           </h1>
           <p className="text-slate-300 text-base sm:text-lg leading-relaxed">{copy.heroSubtitle}</p>
-          <CtaRow ui={ui} onTrial={goTrial} />
+          <CtaRow ui={ui} />
         </header>
 
         {/* Problems */}
@@ -155,7 +149,7 @@ export function SeoLandingPage({ slug }: { slug: SeoLandingSlug }) {
             ))}
           </ul>
           <div className="mt-8">
-            <CtaRow ui={ui} onTrial={goTrial} compact />
+            <CtaRow ui={ui} compact />
           </div>
         </section>
 
@@ -336,7 +330,7 @@ export function SeoLandingPage({ slug }: { slug: SeoLandingSlug }) {
         {/* Bottom CTA + related */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-4 border-t border-slate-800">
           <div className="lg:col-span-7 space-y-6">
-            <CtaRow ui={ui} onTrial={goTrial} />
+            <CtaRow ui={ui} />
           </div>
           {relatedFromConfig.length > 0 && (
             <aside className="lg:col-span-5 space-y-4">

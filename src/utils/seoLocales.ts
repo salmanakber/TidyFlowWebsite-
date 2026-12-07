@@ -7,9 +7,9 @@ const homeKw = {
 export const seoLocales: Record<string, Record<SeoPage, SeoMeta>> = {
   en: {
     home: {
-      title: "TidyFlow — Best Cleaning Company Software | Free Trial $25/mo",
+      title: "TidyFlow — Cleaning Operations Software | Web + Offline Field App",
       description:
-        "TidyFlow cleaning company software: web dashboard + offline app, GPS clock-in, checklists, photo proof, and payroll. Start your free 14-day trial.",
+        "Run cleaning ops in one place: web dashboard for scheduling and payroll, offline mobile app for GPS clock-in, checklists, and photo proof. 14-day free trial from $29/mo.",
       keywords: homeKw.en,
       canonicalPath: "/",
     },
@@ -30,11 +30,11 @@ export const seoLocales: Record<string, Record<SeoPage, SeoMeta>> = {
       canonicalPath: "/features",
     },
     pricing: {
-      title: "Cleaning Software Pricing — From $25/mo | Free Trial | TidyFlow",
+      title: "Cleaning Software Pricing — From $29/mo | Free Trial | TidyFlow",
       description:
-        "Transparent cleaning software pricing: Startup $25, Standard $79, Premium $149. Self-serve billing and a 14-day free trial — no long sales cycle.",
+        "Transparent cleaning software pricing: Startup $29, Standard $79, Premium $149. Clear property/cleaner/invoice limits, self-serve billing, and a 14-day free trial.",
       keywords:
-        "cleaning software pricing, janitorial software cost, cleaning business software plans, commercial cleaning software price, maid service software pricing, TidyFlow pricing, cleaning software $25",
+        "cleaning software pricing, janitorial software cost, cleaning business software plans, commercial cleaning software price, maid service software pricing, TidyFlow pricing, cleaning software $29",
       canonicalPath: "/pricing",
     },
     integrations: {

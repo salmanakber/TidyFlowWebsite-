@@ -7,6 +7,7 @@ import Logo from "./Logo";
 import { Menu, X, BookOpen, ChevronRight, ChevronDown, Check, Sun, Moon, Monitor } from "lucide-react";
 import { getMarketingTranslation } from "../utils/marketingTranslations";
 import { pathForPage } from "../utils/seo";
+import { SUBSCRIBE_BASE_URL } from "../config/appLinks";
 import { SOLUTIONS_NAV } from "../lib/internalLinks";
 import AuthLoginLink from "./AuthLoginLink";
 
@@ -476,13 +477,12 @@ export default function Header({
               className="h-8 text-[11px] font-semibold px-2.5 sm:px-3 rounded-md inline-flex items-center justify-center border border-slate-700/80 bg-slate-800/40 text-slate-200 hover:bg-slate-800 hover:border-slate-600 hover:text-white transition-all whitespace-nowrap"
             />
 
-            <button
-              type="button"
-              onClick={() => handleNavClick("contact")}
+            <a
+              href={SUBSCRIBE_BASE_URL}
               className="hidden lg:inline-flex h-8 text-[11px] font-semibold bg-gradient-to-r from-brand-amber to-amber-500 hover:from-amber-400 hover:to-brand-amber text-slate-950 px-3 rounded-md shadow-sm transition-all cursor-pointer whitespace-nowrap items-center"
             >
               {t("getStarted")}
-            </button>
+            </a>
 
             <button
               type="button"
@@ -611,13 +611,13 @@ export default function Header({
               {getMarketingTranslation("openDocPortal", language)}
             </button>
 
-            <button
-              type="button"
-              onClick={() => handleNavClick("contact")}
+            <a
+              href={SUBSCRIBE_BASE_URL}
+              onClick={() => setIsOpen(false)}
               className="w-full py-2 px-3 bg-gradient-to-r from-brand-amber to-amber-500 text-slate-950 text-xs font-bold rounded-md flex items-center justify-center gap-1 cursor-pointer"
             >
               {getMarketingTranslation("startFreeTrial", language)} <ChevronRight size={12} />
-            </button>
+            </a>
           </div>
         </div>
       )}

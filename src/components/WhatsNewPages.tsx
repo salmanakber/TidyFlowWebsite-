@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   ArrowRight,
   BookOpen,
@@ -20,6 +19,7 @@ import {
 } from "lucide-react";
 import { MarketingShell } from "./MarketingSite";
 import { useSite } from "../context/SiteContext";
+import { SUBSCRIBE_BASE_URL } from "../config/appLinks";
 import {
   NEW_FEATURES,
   getFeatureBySlug,
@@ -53,7 +53,6 @@ function FeatureIcon({ name, className }: { name: string; className?: string }) 
 export function WhatsNewIndexPage() {
   const { language } = useSite();
   const ui = getWhatsNewUi(language);
-  const router = useRouter();
 
   return (
     <MarketingShell>
@@ -68,13 +67,12 @@ export function WhatsNewIndexPage() {
           </h1>
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed">{ui.indexSubtitle}</p>
           <div className="flex flex-wrap gap-3 pt-2">
-            <button
-              type="button"
-              onClick={() => router.push("/contact")}
+            <a
+              href={SUBSCRIBE_BASE_URL}
               className="px-6 py-3 bg-brand-amber hover:bg-brand-amber/90 text-slate-950 font-bold rounded-xl text-sm transition-all"
             >
               {ui.ctaTrial}
-            </button>
+            </a>
             <Link
               href="/features"
               className="px-6 py-3 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-200 font-semibold rounded-xl text-sm transition-all"
@@ -154,7 +152,6 @@ export function WhatsNewFeaturePage({ slug }: { slug: NewFeatureSlug }) {
   const feature = getFeatureBySlug(slug);
   const copy = getFeatureCopy(slug, language);
   const extra = getFeaturePageExtra(slug);
-  const router = useRouter();
 
   if (!feature) return null;
 
@@ -251,14 +248,13 @@ export function WhatsNewFeaturePage({ slug }: { slug: NewFeatureSlug }) {
             </section>
 
             <div className="flex flex-wrap gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => router.push("/contact")}
+              <a
+                href={SUBSCRIBE_BASE_URL}
                 className="px-6 py-3.5 bg-brand-amber hover:bg-brand-amber/90 text-slate-950 font-bold rounded-xl text-sm transition-all inline-flex items-center gap-2"
               >
                 {ui.ctaTrial}
                 <ArrowRight size={15} />
-              </button>
+              </a>
               <Link
                 href="/documentation"
                 className="px-6 py-3.5 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-200 font-semibold rounded-xl text-sm transition-all"

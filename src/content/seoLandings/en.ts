@@ -2,15 +2,15 @@ import type { SeoLandingCopy, SeoLandingSlug } from "./types";
 
 export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
   "cleaning-company-software": {
-    seoTitle: "Best Cleaning Company Software — Free Trial $25/mo | TidyFlow",
+    seoTitle: "Cleaning Company Software — Schedule, GPS Proof & Payroll | TidyFlow",
     seoDescription:
-      "Best cleaning company software for scheduling, GPS clock-in, checklists, photo proof, and payroll. Web + offline app. Start a free 14-day trial.",
+      "Cleaning company software for owners who need scheduling, GPS clock-in, checklists, photo proof, and payroll in one system — web dashboard plus offline field app. Free 14-day trial from $29/mo.",
     keywords:
       "cleaning company software, best cleaning company software, software for cleaning companies, cleaning company management software, best software for cleaning business, cleaning business platform, janitorial operations software, field cleaning app, cleaning dispatch software, TidyFlow",
     eyebrow: "Cleaning company software",
-    h1: "Best cleaning company software for web ops and field teams",
+    h1: "Cleaning company software that connects the office to the field",
     heroSubtitle:
-      "Schedule jobs, verify GPS hours, capture checklist photo proof, and run payroll from one platform — online or offline. Built for cleaning companies, not generic field service.",
+      "Built for the search intent behind cleaning company software: replace spreadsheets and WhatsApp with one ops stack — schedule jobs, verify GPS hours, capture checklist photo proof, and run payroll. Different from the TidyFlow homepage overview: this page is the keyword pillar for buyers comparing cleaning company platforms.",
     navLabel: "Cleaning company software",
     problems: {
       title: "What breaks when you run a cleaning company on spreadsheets and group chats",
@@ -80,8 +80,8 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
     },
     faqs: [
       { q: "What is cleaning company software?", a: "Cleaning company software helps you schedule jobs, manage cleaners, track GPS-verified field hours, complete checklists with photo proof, and run payroll or client billing from one system instead of spreadsheets and WhatsApp." },
-      { q: "What is the best software for a cleaning business?", a: "The best fit depends on offline reliability, GPS proof, checklists, payroll from verified hours, and client reports. TidyFlow is built for cleaning ops with a web dashboard and offline mobile app — plans start at $25/month with a 14-day free trial." },
-      { q: "Is TidyFlow only for large companies?", a: "No. Plans start at $25/month for smaller teams. You can run scheduling, field tracking, and proof on a growing roster without enterprise setup." },
+      { q: "What is the best software for a cleaning business?", a: "The best fit depends on offline reliability, GPS proof, checklists, payroll from verified hours, and client reports. TidyFlow is built for cleaning ops with a web dashboard and offline mobile app — plans start at $29/month with a 14-day free trial." },
+      { q: "Is TidyFlow only for large companies?", a: "No. Plans start at $29/month for smaller teams. You can run scheduling, field tracking, and proof on a growing roster without enterprise setup." },
       { q: "Does TidyFlow work offline?", a: "Yes. Cleaners can complete checklists, run the job timer, and capture photos offline. Data syncs when connectivity returns." },
       { q: "Can I keep using Google Sheets?", a: "Yes. TidyFlow offers two-way Google Sheets sync so you can keep a spreadsheet master list while the app handles field execution." },
       { q: "How do I get started?", a: "Start a 14-day free trial from the pricing page. Owners set up properties, invite cleaners, and assign the first jobs from web or mobile." },
@@ -323,7 +323,7 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
     pricing: {
       title: "Pricing",
       paragraphs: [
-        "Start a 14-day free trial with no credit card. Plans are named Startup, Standard, and Premium, with Startup from $25/mo. Live rota builder dispatch, Google Sheets sync and wage rules start on the Standard plan ($79/mo). QuickBooks invoice sync is on Premium ($149/mo). Compare limits for properties and cleaners on the [pricing](/pricing) page.",
+        "Start a 14-day free trial with no credit card. Plans are named Startup, Standard, and Premium, with Startup from $29/mo. Live rota builder dispatch, Google Sheets sync and wage rules start on the Standard plan ($79/mo). QuickBooks invoice sync is on Premium ($149/mo). Compare limits for properties, cleaners, and invoices on the [pricing](/pricing) page.",
       ],
     },
     features: [
@@ -460,18 +460,18 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
   },
 
   "commercial-cleaning-software": {
-    seoTitle: "Best Commercial Cleaning Software — Free Trial | TidyFlow",
+    seoTitle: "Commercial Cleaning Software for Offices & Facilities | TidyFlow",
     seoDescription:
-      "Best commercial cleaning software for multi-site contracts: schedules, GPS proof, checklists, photo QC, and payroll. Start a free 14-day trial.",
+      "Commercial cleaning software for office, retail, and facility portfolios: account-level QC, client PDF proof, and multi-site schedules. Free 14-day trial from $29/mo.",
     keywords:
       "best commercial cleaning software, commercial cleaning software, commercial cleaning management software, commercial cleaning business software, office cleaning software, facility cleaning software, multi-site cleaning software, commercial cleaning scheduling software, TidyFlow",
     eyebrow: "Commercial cleaning software",
-    h1: "Best commercial cleaning software for multi-site contracts",
+    h1: "Commercial cleaning software for office and facility portfolios",
     heroSubtitle:
-      "Manage commercial portfolios with recurring schedules, inspection checklists, photo proof for clients, and payroll from verified field hours.",
+      "Aimed at B2B commercial buyers (offices, retail, facilities) who need account-level QC and client-facing proof — not generic contract SLA paperwork. For SLA visit proof and multi-site contract books, use contract cleaning software.",
     navLabel: "Commercial cleaning",
     problems: {
-      title: "Commercial contracts need more than a calendar app",
+      title: "Commercial account work needs more than a calendar app",
       items: [
         "Each client site has different scope, keys, and inspection standards.",
         "Account managers promise quality but ops has no central QC record.",
@@ -481,10 +481,10 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
       ],
     },
     solution: {
-      title: "Commercial workflows from bid to proof",
+      title: "Commercial workflows from bid to client proof",
       paragraphs: [
-        "TidyFlow ties commercial scheduling to quality verification and client-facing reports. Managers run QA scoring on completed jobs, log issues per property, and share branded PDF proof.",
-        "Invoicing and QuickBooks sync on supported plans keep finance aligned with completed contract work. Comparing vendors? Read our best commercial cleaning software guide for 2026 — nine tools on scheduling, GPS, inspections, and payroll.",
+        "TidyFlow ties commercial scheduling to quality verification and client-facing reports. Managers run QA scoring on completed jobs, log issues per property, and share branded PDF proof that facility contacts can open in the morning.",
+        "Unique on this page: a link to the 2026 nine-tool commercial cleaning software comparison (scheduling, GPS, inspections, payroll) so buyers can shortlist before a demo. Contract cleaning operators who care more about SLA visit chains should open the contract cleaning software page instead.",
       ],
     },
     features: [
@@ -556,15 +556,15 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
   },
 
   "contract-cleaning-software": {
-    seoTitle: "Contract Cleaning Software — GPS, Checklists & Payroll | TidyFlow",
+    seoTitle: "Contract Cleaning Software — SLA Visits, GPS & Invoices | TidyFlow",
     seoDescription:
-      "Contract cleaning software for multi-site SLAs: schedule visits, GPS-verify hours, capture photo proof, and invoice from one ops record. Free 14-day trial from $25/mo.",
+      "Contract cleaning software for multi-site SLAs: schedule visits, GPS-verify hours, capture photo proof, approve payroll, and invoice from one ops record. Free 14-day trial from $29/mo.",
     keywords:
       "contract cleaning software, contract cleaning management software, multi-site cleaning software, building services operations software, commercial contract cleaning software, TidyFlow",
     eyebrow: "Contract cleaning software",
     h1: "Contract cleaning software for multi-site SLAs",
     heroSubtitle:
-      "Run contract books with recurring site visits, GPS-verified attendance, checklist photo proof, payroll from logged hours, and client-ready PDF reports — without WhatsApp chaos.",
+      "For operators selling contracted SLAs across many sites: prove every visit (who arrived, what was done, which hours were approved) before the invoice goes out. Distinct from commercial cleaning software, which focuses on office/facility account QC and client PDF proof packs.",
     navLabel: "Contract cleaning",
     problems: {
       title: "Contract SLAs fail between tools",
@@ -580,7 +580,7 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
       title: "One pipeline from schedule to invoice",
       paragraphs: [
         "Contract cleaning software should be a pipeline, not a calendar: who is assigned, did they arrive, what was done, who approved hours, and what invoice those hours became.",
-        "TidyFlow connects recurring contract visits, GPS-verified timers, checklists and photos (including offline), payroll approval, and client PDF reports so SLAs are proven — not argued.",
+        "TidyFlow connects recurring contract visits, GPS-verified timers, checklists and photos (including offline), payroll approval, and client PDF reports so SLAs are proven — not argued. Unique emphasis here: SLA visit → payroll → invoice integrity for contracted books.",
       ],
     },
     features: [
@@ -647,7 +647,7 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
       },
       {
         q: "Can we start with a free trial?",
-        a: "Yes. TidyFlow offers a 14-day free trial with plans from $25/month. Import sites from Google Sheets and run one live contract first.",
+        a: "Yes. TidyFlow offers a 14-day free trial with plans from $29/month. Import sites from Google Sheets and run one live contract first.",
       },
     ],
   },
@@ -655,13 +655,13 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
   "cleaning-scheduling-software": {
     seoTitle: "Cleaning Scheduling Software — Rotas & Recurring Jobs | TidyFlow",
     seoDescription:
-      "Cleaning schedule software for staff rotas, recurring jobs, leave-aware assignment, AI dispatch suggestions, and Google Sheets sync. Free 14-day trial.",
+      "Cleaning schedule software for staff rotas, recurring jobs, leave-aware assignment, AI dispatch suggestions, and Google Sheets sync across residential and commercial books. Free 14-day trial.",
     keywords:
       "cleaning scheduling software, cleaning schedule software, cleaning company scheduling software, janitorial service scheduling software, cleaning staff scheduling software, scheduling software for cleaning company, cleaning dispatch software, maid service scheduling, TidyFlow",
     eyebrow: "Cleaning scheduling software",
     h1: "Cleaning scheduling software for real staff rotas",
     heroSubtitle:
-      "Build weekly rotas, automate recurring property visits, assign cleaners with leave awareness, and push updates to the field app instantly.",
+      "Office-side rota planning for mixed books (residential + commercial): weekly rotas, recurring property visits, leave-aware assignment, and instant field-app updates. For night janitorial routes that need GPS + offline proof on the same shift plan, use janitorial scheduling software.",
     navLabel: "Scheduling",
     problems: {
       title: "Scheduling breaks when the tool ignores cleaning reality",
@@ -678,7 +678,7 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
       paragraphs: [
         "TidyFlow scheduling is not a standalone calendar — assignments push to cleaner mobile job lists in real time. Recurring jobs generate contract visits automatically. The rota builder respects approved leave.",
         "Google Sheets two-way sync lets teams keep a spreadsheet master while TidyFlow executes dispatch. AI can suggest assignees; managers always make the final call.",
-        "Night and multi-site crews can also evaluate [janitorial scheduling software](/janitorial-scheduling-software) when routes need GPS proof and offline completion on the same plan.",
+        "Unique on this page: rota + Sheets master sync for mixed portfolios. Night and multi-site crews that need GPS/offline shift proof should evaluate [janitorial scheduling software](/janitorial-scheduling-software).",
       ],
     },
     features: [
@@ -1081,9 +1081,9 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
   },
 
   "cleaning-business-software": {
-    seoTitle: "Best Cleaning Business Software — From $25/mo | TidyFlow",
+    seoTitle: "Best Cleaning Business Software — From $29/mo | TidyFlow",
     seoDescription:
-      "Best cleaning business software for owners scaling teams: scheduling, GPS proof, payroll, client reports. Free 14-day trial from $25/mo.",
+      "Best cleaning business software for owners scaling teams: scheduling, GPS proof, payroll, client reports. Free 14-day trial from $29/mo.",
     keywords:
       "cleaning business software, best cleaning business software, best software for cleaning business, best apps for cleaning business, software for cleaning business, small cleaning business software, cleaning business management software, grow cleaning company software, TidyFlow",
     eyebrow: "Cleaning business software",
@@ -1110,7 +1110,7 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
     },
     features: [
       {
-        title: "Plans from $25/month",
+        title: "Plans from $29/month",
         description: "Startup plan for smaller teams; upgrade as properties and cleaners grow.",
         benefit: "Start without enterprise contracts.",
         linkHref: "/pricing",
@@ -1159,7 +1159,7 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
     },
     faqs: [
       { q: "What is cleaning business software?", a: "Software that helps owners run scheduling, teams, field work, client billing, and payroll for a cleaning company — typically replacing spreadsheets as you grow." },
-      { q: "How much does TidyFlow cost?", a: "Plans start at $25/month for Startup. Standard and Premium add more properties, cleaners, and features like Google Sheets and QuickBooks sync." },
+      { q: "How much does TidyFlow cost?", a: "Plans start at $29/month for Startup. Standard and Premium add more properties, cleaners, and features like Google Sheets and QuickBooks sync." },
       { q: "Is there a free trial?", a: "Yes. All plans include a 14-day free trial with self-serve signup." },
       { q: "Can I upgrade as my business grows?", a: "Yes. Change plans in-app as property and team limits increase." },
     ],

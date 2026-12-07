@@ -9,6 +9,7 @@ import {
   formatFeature,
   getToolById,
 } from "@/src/content/best-commercial-cleaning-software";
+import { SUBSCRIBE_BASE_URL } from "@/src/config/appLinks";
 import { SOLUTION_RELATED } from "@/src/lib/internalLinks";
 import { OG_IMAGE, SITE_URL, buildCustomPageMetadata, resolveSeoLanguage } from "@/src/utils/seo";
 
@@ -439,12 +440,12 @@ export default async function BestCommercialCleaningSoftwarePage(_props: PagePro
             then decide with real field data.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
-            <Link
-              href="/contact"
+            <a
+              href={SUBSCRIBE_BASE_URL}
               className="inline-block px-4 py-2.5 rounded-lg bg-brand-amber text-slate-950 font-semibold text-sm hover:bg-brand-amber/90 transition-colors"
             >
               Start free trial
-            </Link>
+            </a>
             <Link
               href="/pricing"
               className="inline-block px-4 py-2.5 rounded-lg border border-slate-700 text-slate-200 font-semibold text-sm hover:border-brand-amber/50 transition-colors"

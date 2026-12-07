@@ -433,4 +433,5 @@ export const HERO_SUB_LINKS: InternalLink[] = [
   HOME_LINKS.heroRotas,
   HOME_LINKS.heroOffline,
   HOME_LINKS.heroPayroll,
+  LINKS.cleaningCompanySoftware,
 ];

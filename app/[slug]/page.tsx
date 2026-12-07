@@ -115,7 +115,7 @@ export default async function SeoLandingRoute({ params, searchParams }: LandingR
       "@type": "Offer",
       price: "0",
       priceCurrency: "USD",
-      description: "14-day free trial · Plans from $25/month",
+      description: "14-day free trial · Plans from $29/month",
     },
     isPartOf: { "@type": "SoftwareApplication", name: "TidyFlow", url: SITE_URL },
   };

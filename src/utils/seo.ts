@@ -349,7 +349,7 @@ export function applySeoMeta(meta: SeoMeta, language: string): void {
     name: "TidyFlow",
     url: SITE_URL,
     logo: `${SITE_URL}/favicon.png`,
-    email: "tidyflaw@gmail.com",
+    email: "hello@tidyflowapp.com",
     description: meta.description,
     sameAs: [...SOCIAL_SAME_AS],
   });
@@ -367,7 +367,7 @@ export function applySeoMeta(meta: SeoMeta, language: string): void {
       highPrice: "149",
       priceCurrency: "USD",
       offerCount: 3,
-      description: "14-day free trial · Startup from $25/month · Standard $79 · Premium $149",
+      description: "14-day free trial · Startup from $29/month · Standard $79 · Premium $149",
       url: canonicalUrl("/pricing"),
     },
     featureList: [

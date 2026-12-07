@@ -59,8 +59,8 @@ export default function Footer({ language }: FooterProps) {
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail size={13} className="text-brand-amber" />
-                <a href="mailto:tidyflaw@gmail.com" className="hover:text-white transition-colors">
-                  tidyflaw@gmail.com
+                <a href="mailto:hello@tidyflowapp.com" className="hover:text-white transition-colors">
+                  hello@tidyflowapp.com
                 </a>
               </div>
             </div>

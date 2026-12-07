@@ -24,7 +24,7 @@ export function getSiteJsonLdGraph() {
         url: SITE_URL,
         logo: `${SITE_URL}/logo.png`,
         image: OG_IMAGE,
-        email: "tidyflaw@gmail.com",
+        email: "hello@tidyflowapp.com",
         description:
           "All-in-one cleaning company software: offline field app, GPS geofencing, Google Sheets sync, QuickBooks invoices, task chat, payroll, and client proof for janitorial teams.",
         foundingDate: "2024",
@@ -36,7 +36,7 @@ export function getSiteJsonLdGraph() {
         contactPoint: {
           "@type": "ContactPoint",
           contactType: "sales",
-          email: "tidyflaw@gmail.com",
+          email: "hello@tidyflowapp.com",
           url: `${SITE_URL}/contact`,
           availableLanguage: [
             "English",
@@ -77,11 +77,11 @@ export function getSiteJsonLdGraph() {
         url: SITE_URL,
         offers: {
           "@type": "AggregateOffer",
-          lowPrice: "25",
+          lowPrice: "29",
           highPrice: "149",
           priceCurrency: "USD",
           offerCount: 3,
-          description: "14-day free trial · Startup from $25/month · Standard $79 · Premium $149",
+          description: "14-day free trial · Startup from $29/month · Standard $79 · Premium $149",
           url: `${SITE_URL}/pricing`,
         },
         featureList: [

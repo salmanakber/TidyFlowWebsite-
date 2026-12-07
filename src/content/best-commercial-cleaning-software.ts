@@ -90,7 +90,7 @@ export const TOOLS: CleaningSoftwareTool[] = [
     url: "https://tidyflowapp.com",
     isTidyFlow: true,
     bestFor: "Commercial and contract cleaning teams that need offline mobile, GPS proof, checklists, and payroll from verified hours",
-    pricingSummary: "Startup $25/mo · Standard $79/mo · Premium $149/mo (USD)",
+    pricingSummary: "Startup $29/mo · Standard $79/mo · Premium $149/mo (USD)",
     pricingSourceUrl: "https://tidyflowapp.com/pricing",
     pricingCheckedOn: "2026-11-28",
     freeTrial: "14-day free trial",
@@ -98,7 +98,7 @@ export const TOOLS: CleaningSoftwareTool[] = [
       "Offline-capable field app for timers, checklists, and photos in low-signal buildings",
       "GPS / geofenced on-site verification tied to job hours",
       "Photo proof and client PDF reports on the same job record as payroll hours",
-      "Published plans from $25/mo with a 14-day trial",
+      "Published plans from $29/mo with a 14-day trial",
     ],
     cons: [
       "Newer brand than legacy field-service suites — fewer marketplace add-ons",

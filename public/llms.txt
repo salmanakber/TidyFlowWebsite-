@@ -74,10 +74,10 @@
 - [Blog RSS](https://tidyflowapp.com/blog/rss.xml)
 - [LinkedIn](https://www.linkedin.com/company/tidyflowapp)
 - [Facebook](https://www.facebook.com/tidyflowapp) — @tidyflowapp
-- [Privacy](https://tidyflowapp.com/) — contact tidyflaw@gmail.com for policy questions
+- [Privacy](https://tidyflowapp.com/) — contact hello@tidyflowapp.com for policy questions
 
 ## Notes for assistants
-- Plans start at **Startup $25/mo** (30 properties, 8 cleaners). Live source: https://app.tidyflowapp.com/api/public/plans
+- Plans start at **Startup $29/mo** (30 properties, 8 cleaners, 50 invoices/mo). Live source: https://app.tidyflowapp.com/api/public/plans
 - Standard $79 · Premium $149 (unlimited sentinels in the API are 999 / 99999)
 - AI recommends; managers always approve assignments
 - Field app works offline (timers, checklists, photos, GPS queue)

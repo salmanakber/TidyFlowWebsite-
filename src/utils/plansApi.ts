@@ -77,13 +77,14 @@ export const FALLBACK_PLANS: NormalizedPlan[] = [
     id: "startup",
     name: "Startup",
     currency: "USD",
-    monthlyPrice: 25,
-    annualMonthlyPrice: 20,
+    monthlyPrice: 29,
+    annualMonthlyPrice: 23,
     maxProperties: 30,
     maxCleaners: 8,
     maxManagers: 2,
     maxAiOperations: 100,
-    maxInvoicesPerMonth: 100,
+    // Startup must sit below Standard on invoice caps (API once inverted these).
+    maxInvoicesPerMonth: 50,
     maxPhotoVerificationsPerMonth: 30,
     maxPdfGenerationsPerMonth: 50,
     isPopular: false,
@@ -101,7 +102,7 @@ export const FALLBACK_PLANS: NormalizedPlan[] = [
     maxCleaners: 25,
     maxManagers: 10,
     maxAiOperations: 500,
-    maxInvoicesPerMonth: 50,
+    maxInvoicesPerMonth: 200,
     maxPhotoVerificationsPerMonth: 200,
     maxPdfGenerationsPerMonth: 100,
     isPopular: true,
@@ -279,7 +280,38 @@ export function normalizePlansList(payload: unknown): NormalizedPlan[] {
     if (plan) byCode.set(plan.code, plan);
   }
 
-  return PLAN_ORDER.map((code) => byCode.get(code) || FALLBACK_PLANS.find((p) => p.code === code)!);
+  const plans = PLAN_ORDER.map((code) => byCode.get(code) || FALLBACK_PLANS.find((p) => p.code === code)!);
+  return repairInvertedInvoiceCaps(plans);
+}
+
+/**
+ * Guard against upstream catalog typos where Startup lists a higher monthly
+ * invoice cap than Standard (which confuses buyers on /pricing).
+ */
+function repairInvertedInvoiceCaps(plans: NormalizedPlan[]): NormalizedPlan[] {
+  const startup = plans.find((p) => p.code === "STARTUP");
+  const standard = plans.find((p) => p.code === "STANDARD");
+  if (
+    !startup ||
+    !standard ||
+    startup.maxInvoicesPerMonth == null ||
+    standard.maxInvoicesPerMonth == null ||
+    startup.maxInvoicesPerMonth <= standard.maxInvoicesPerMonth
+  ) {
+    return plans;
+  }
+
+  const startupFallback = FALLBACK_PLANS.find((p) => p.code === "STARTUP")!;
+  const standardFallback = FALLBACK_PLANS.find((p) => p.code === "STANDARD")!;
+  return plans.map((p) => {
+    if (p.code === "STARTUP") {
+      return { ...p, maxInvoicesPerMonth: startupFallback.maxInvoicesPerMonth };
+    }
+    if (p.code === "STANDARD") {
+      return { ...p, maxInvoicesPerMonth: standardFallback.maxInvoicesPerMonth };
+    }
+    return p;
+  });
 }
 
 export function mergePlan(base: NormalizedPlan, detail: NormalizedPlan | null): NormalizedPlan {
