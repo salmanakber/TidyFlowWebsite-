@@ -1954,12 +1954,10 @@ function HomePage({
         </div>
       </section>
 
-      {/* SECTION 8: FAQ */}
+      {/* SECTION 8: FAQ — always mounted so questions exist in HTML for users and crawlers */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
         <h2 className="font-display font-bold text-3xl text-white text-center mb-12 tracking-tight">{mt("faqTitle")}</h2>
-        <DeferredMount minHeight={280}>
-          <FaqAccordion language={language} />
-        </DeferredMount>
+        <FaqAccordion language={language} />
       </section>
 
       {/* SECTION 9: CALL TO ACTION */}
@@ -2234,9 +2232,14 @@ function PricingPage({ language }: { language: string }) {
   const [estimatedCleaners, setEstimatedCleaners] = useState(8);
   const [plans, setPlans] = useState<NormalizedPlan[]>(() => [...FALLBACK_PLANS]);
   const [plansLoading, setPlansLoading] = useState(true);
+  const [plansMounted, setPlansMounted] = useState(false);
   const [plansSource, setPlansSource] = useState<"live" | "fallback">("live");
   const mt = (key: string, vars?: Record<string, string | number>) =>
     formatMarketingTranslation(key, language, vars);
+
+  useEffect(() => {
+    setPlansMounted(true);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -2397,8 +2400,9 @@ function PricingPage({ language }: { language: string }) {
         </div>
       </div>
 
-      {plansLoading && (
-        <p className="text-center text-xs text-slate-500 font-mono animate-pulse">
+      {/* Only after client mount — never leave loading copy in first HTML/crawler output */}
+      {plansMounted && plansLoading && (
+        <p className="text-center text-xs text-slate-500 font-mono animate-pulse" aria-live="polite">
           {mt("pricingLoading")}
         </p>
       )}

@@ -3,8 +3,8 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { ArrowRight, CheckCircle, MonitorSmartphone } from "lucide-react";
+import { SUBSCRIBE_BASE_URL } from "../config/appLinks";
 import { getPlatformIntro } from "../content/platformIntroI18n";
 
 /** Soft cinematic presentation for transparent product screenshots */
@@ -50,7 +50,6 @@ function PromoVisual({
 }
 
 export function PlatformIntroBand({ language }: { language: string }) {
-  const router = useRouter();
   const copy = getPlatformIntro(language);
 
   return (
@@ -74,14 +73,13 @@ export function PlatformIntroBand({ language }: { language: string }) {
             ))}
           </ul>
           <div className="flex flex-wrap gap-3 pt-2">
-            <button
-              type="button"
-              onClick={() => router.push("/contact")}
+            <a
+              href={SUBSCRIBE_BASE_URL}
               className="px-6 py-3 bg-brand-amber hover:bg-brand-amber/90 text-slate-950 font-bold rounded-xl text-sm transition-all inline-flex items-center gap-2"
             >
               {copy.platformCtaPrimary}
               <ArrowRight size={15} />
-            </button>
+            </a>
             <Link
               href="/features"
               className="px-6 py-3 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-200 font-semibold rounded-xl text-sm transition-all"

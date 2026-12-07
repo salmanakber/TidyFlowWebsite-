@@ -10,7 +10,7 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
     eyebrow: "Cleaning company software",
     h1: "Cleaning company software that connects the office to the field",
     heroSubtitle:
-      "Built for the search intent behind cleaning company software: replace spreadsheets and WhatsApp with one ops stack — schedule jobs, verify GPS hours, capture checklist photo proof, and run payroll. Different from the TidyFlow homepage overview: this page is the keyword pillar for buyers comparing cleaning company platforms.",
+      "Replace spreadsheets and WhatsApp with one ops stack — schedule jobs, verify GPS hours, capture checklist photo proof, and run payroll. Built for cleaning companies that need a web dashboard plus an offline field app, not a generic field-service toolkit.",
     navLabel: "Cleaning company software",
     problems: {
       title: "What breaks when you run a cleaning company on spreadsheets and group chats",
@@ -484,7 +484,7 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
       title: "Commercial workflows from bid to client proof",
       paragraphs: [
         "TidyFlow ties commercial scheduling to quality verification and client-facing reports. Managers run QA scoring on completed jobs, log issues per property, and share branded PDF proof that facility contacts can open in the morning.",
-        "Unique on this page: a link to the 2026 nine-tool commercial cleaning software comparison (scheduling, GPS, inspections, payroll) so buyers can shortlist before a demo. Contract cleaning operators who care more about SLA visit chains should open the contract cleaning software page instead.",
+        "Shortlisting vendors? Use our 2026 commercial cleaning software comparison of nine tools on scheduling, GPS, inspections, and payroll. If you sell multi-site SLAs and need visit-to-invoice proof, see contract cleaning software instead.",
       ],
     },
     features: [
@@ -564,7 +564,7 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
     eyebrow: "Contract cleaning software",
     h1: "Contract cleaning software for multi-site SLAs",
     heroSubtitle:
-      "For operators selling contracted SLAs across many sites: prove every visit (who arrived, what was done, which hours were approved) before the invoice goes out. Distinct from commercial cleaning software, which focuses on office/facility account QC and client PDF proof packs.",
+      "For operators selling contracted SLAs across many sites: prove every visit — who arrived, what was done, which hours were approved — before the invoice goes out. Running office or facility accounts that need QC and client PDF packs? See commercial cleaning software.",
     navLabel: "Contract cleaning",
     problems: {
       title: "Contract SLAs fail between tools",
@@ -580,7 +580,7 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
       title: "One pipeline from schedule to invoice",
       paragraphs: [
         "Contract cleaning software should be a pipeline, not a calendar: who is assigned, did they arrive, what was done, who approved hours, and what invoice those hours became.",
-        "TidyFlow connects recurring contract visits, GPS-verified timers, checklists and photos (including offline), payroll approval, and client PDF reports so SLAs are proven — not argued. Unique emphasis here: SLA visit → payroll → invoice integrity for contracted books.",
+        "TidyFlow connects recurring contract visits, GPS-verified timers, checklists and photos (including offline), payroll approval, and client PDF reports — so every SLA visit can support payroll and billing without rebuilding evidence by hand.",
       ],
     },
     features: [
@@ -661,7 +661,7 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
     eyebrow: "Cleaning scheduling software",
     h1: "Cleaning scheduling software for real staff rotas",
     heroSubtitle:
-      "Office-side rota planning for mixed books (residential + commercial): weekly rotas, recurring property visits, leave-aware assignment, and instant field-app updates. For night janitorial routes that need GPS + offline proof on the same shift plan, use janitorial scheduling software.",
+      "Office-side rota planning for mixed books (residential + commercial): weekly rotas, recurring property visits, leave-aware assignment, and instant field-app updates. Planning night janitorial routes that also need GPS and offline proof? See janitorial scheduling software.",
     navLabel: "Scheduling",
     problems: {
       title: "Scheduling breaks when the tool ignores cleaning reality",
@@ -678,7 +678,7 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
       paragraphs: [
         "TidyFlow scheduling is not a standalone calendar — assignments push to cleaner mobile job lists in real time. Recurring jobs generate contract visits automatically. The rota builder respects approved leave.",
         "Google Sheets two-way sync lets teams keep a spreadsheet master while TidyFlow executes dispatch. AI can suggest assignees; managers always make the final call.",
-        "Unique on this page: rota + Sheets master sync for mixed portfolios. Night and multi-site crews that need GPS/offline shift proof should evaluate [janitorial scheduling software](/janitorial-scheduling-software).",
+        "Keep your spreadsheet roster if the office still needs it — the rota and the field app stay aligned. Night and multi-site crews that need GPS/offline shift proof should also see [janitorial scheduling software](/janitorial-scheduling-software).",
       ],
     },
     features: [

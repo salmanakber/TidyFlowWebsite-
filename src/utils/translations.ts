@@ -37,7 +37,7 @@ export const translations: Record<string, LanguageTranslation> = {
   en: {
     heroBadge: "Cleaning Company Software · Offline Field App · GPS Geofencing · 11 Languages",
     heroTitle: "Cleaning operations software — web dashboard plus offline field app",
-    heroSub: "TidyFlow is the product home for janitorial and facilities teams: plan jobs and rotas in the web app, verify GPS clock-ins and photo proof on mobile (online or offline), sync Google Sheets, run payroll, and send branded client reports. Looking specifically for cleaning company software comparisons? See our cleaning company software pillar.",
+    heroSub: "TidyFlow is the product home for janitorial and facilities teams: plan jobs and rotas in the web app, verify GPS clock-ins and photo proof on mobile (online or offline), sync Google Sheets, run payroll, and send branded client reports. Comparing vendors? Read our cleaning company software guide.",
     heroTrialNote: "14-day free trial · no credit card · plans from $29/mo · web + iOS/Android",
     startTrial: "Start Free Trial",
     userDocs: "See User Documentation",
@@ -54,7 +54,7 @@ export const translations: Record<string, LanguageTranslation> = {
     featuresHeading: "Powerful Operations Management",
     featuresSubtitle: "All the advanced modules you need to elevate, track, and automate your cleaning service business.",
     pricingHeading: "Simple, Predictable Pricing",
-    pricingSubtitle: "Start completely free. Pay only when you assign cleaners to active property calendars.",
+    pricingSubtitle: "14-day free trial on every plan. Startup from $29/mo — then pay for the tier that matches your properties and cleaners.",
     contactHeading: "Schedule an Onboarding Demo & Start Trial",
     contactSubtitle: "Ready to transition from spreadsheet chaos? Complete our simple registration form to book a personal onboarding demo and activate your 14-day free trial.",
     formName: "Your Name",

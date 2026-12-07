@@ -18,6 +18,7 @@ Allow: /integrations
 # UI language uses ?lang= (and a cookie). Those query variants are noindexed
 # and must not use a cross-URL canonical (mixed signal). The sitemap lists
 # clean English apex URLs only — not multilingual SEO / not hreflang targets.
+# Do NOT Disallow ?lang= — Google must be able to crawl and see the noindex tag.
 
 # RSS is a feed, not a sitemap — list only the XML sitemap here
 Sitemap: https://tidyflowapp.com/sitemap.xml
