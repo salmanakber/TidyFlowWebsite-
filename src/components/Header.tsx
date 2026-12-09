@@ -471,10 +471,21 @@ export default function Header({
               </button>
             </div>
 
+            {/* Desktop: Login (→ Dashboard when session API says logged in) */}
             <AuthLoginLink
+              id="tf-login"
               loginLabel={t("login")}
               dashboardLabel={t("goToDashboard")}
-              className="h-8 text-[11px] font-semibold px-2.5 sm:px-3 rounded-md inline-flex items-center justify-center border border-slate-700/80 bg-slate-800/40 text-slate-200 hover:bg-slate-800 hover:border-slate-600 hover:text-white transition-all whitespace-nowrap"
+              className="hidden lg:inline-flex h-8 text-[11px] font-semibold px-2.5 sm:px-3 rounded-md items-center justify-center border border-slate-700/80 bg-slate-800/40 text-slate-200 hover:bg-slate-800 hover:border-slate-600 hover:text-white transition-all whitespace-nowrap"
+            />
+
+            {/* Phone: Get Started in the Login slot; Dashboard/billing when API detects session */}
+            <AuthLoginLink
+              id="tf-login-mobile"
+              loginLabel={t("getStarted")}
+              dashboardLabel={t("goToDashboard")}
+              loggedOutHref={SUBSCRIBE_BASE_URL}
+              className="lg:hidden h-8 text-[11px] font-semibold px-2.5 rounded-md inline-flex items-center justify-center bg-gradient-to-r from-brand-amber to-amber-500 text-slate-950 shadow-sm whitespace-nowrap"
             />
 
             <a
