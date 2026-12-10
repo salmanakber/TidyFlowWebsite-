@@ -14,6 +14,14 @@ Allow: /careers
 Allow: /features
 Allow: /pricing
 Allow: /integrations
+Allow: /how-it-works
+Allow: /personas
+Allow: /contact
+Allow: /online-cleaning-booking
+Allow: /cleaning-team-chat
+Allow: /cleaning-company-software
+Allow: /offline-cleaning-software
+Allow: /cleaning-business-software
 
 # UI language uses ?lang= (and a cookie). Those query variants are noindexed
 # and must not use a cross-URL canonical (mixed signal). The sitemap lists

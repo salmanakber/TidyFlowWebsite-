@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { Check, X } from "lucide-react";
 import {
   FAQS,
   FEATURE_COLUMNS,
@@ -11,7 +13,11 @@ import {
 } from "@/src/content/best-commercial-cleaning-software";
 import { SUBSCRIBE_BASE_URL } from "@/src/config/appLinks";
 import { SOLUTION_RELATED } from "@/src/lib/internalLinks";
-import { OG_IMAGE, SITE_URL, buildCustomPageMetadata, resolveSeoLanguage } from "@/src/utils/seo";
+import { SITE_URL, buildCustomPageMetadata, resolveSeoLanguage } from "@/src/utils/seo";
+
+const HERO_IMG = "/images/commercial-cleaning-supervisor-tablet.webp";
+const HERO_ALT =
+  "Commercial cleaning supervisor holding a tablet with a real-time cleaning management dashboard while a janitorial crew runs a floor scrubber and glass cleaning in a modern office lobby";
 
 const CANONICAL = `${SITE_URL}/${PAGE_META.slug}`;
 
@@ -54,10 +60,10 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
       modifiedTime: PAGE_META.dateModified,
       images: [
         {
-          url: OG_IMAGE,
-          width: 1200,
-          height: 630,
-          alt: "Best commercial cleaning software comparison — TidyFlow",
+          url: `${SITE_URL}${HERO_IMG}`,
+          width: 1600,
+          height: 900,
+          alt: HERO_ALT,
         },
       ],
     },
@@ -67,7 +73,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
       creator: "@tidyflowapp",
       title: PAGE_META.title,
       description: PAGE_META.description,
-      images: [OG_IMAGE],
+      images: [`${SITE_URL}${HERO_IMG}`],
     },
   };
 }
@@ -115,7 +121,7 @@ export default async function BestCommercialCleaningSoftwarePage(_props: PagePro
         url: `${SITE_URL}/logo.png`,
       },
     },
-    image: OG_IMAGE,
+    image: `${SITE_URL}${HERO_IMG}`,
   };
 
   const breadcrumbSchema = {
@@ -164,6 +170,23 @@ export default async function BestCommercialCleaningSoftwarePage(_props: PagePro
           <p className="rounded-xl border border-brand-amber/25 bg-brand-amber/10 px-4 py-3 text-sm text-amber-100/95 leading-relaxed">
             {PAGE_META.disclosure}
           </p>
+          <figure className="pt-2">
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/40 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.65)]">
+              <Image
+                src={HERO_IMG}
+                alt={HERO_ALT}
+                width={1600}
+                height={900}
+                priority
+                quality={85}
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 896px"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <figcaption className="mt-2.5 text-xs text-slate-500 leading-relaxed">
+              Facility supervisors using commercial cleaning management software on a tablet while the field team delivers janitorial work on-site.
+            </figcaption>
+          </figure>
         </header>
 
         {/* Quick picks */}
@@ -333,20 +356,44 @@ export default async function BestCommercialCleaningSoftwarePage(_props: PagePro
               <p className="text-sm text-slate-400">
                 <span className="text-slate-500 font-medium">Trial:</span> {tool.freeTrial}
               </p>
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <p className="text-xs font-mono uppercase tracking-wider text-emerald-400/90 mb-2">Pros</p>
-                  <ul className="space-y-1.5 text-sm text-slate-300 list-disc pl-4">
+              <div className="grid sm:grid-cols-2 gap-3 sm:gap-4">
+                <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.07] p-4 space-y-3">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
+                      <Check size={14} strokeWidth={2.5} aria-hidden />
+                    </span>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-300">
+                      Pros
+                    </p>
+                  </div>
+                  <ul className="space-y-2.5">
                     {tool.pros.map((p) => (
-                      <li key={p.slice(0, 48)}>{p}</li>
+                      <li key={p.slice(0, 48)} className="flex gap-2.5 text-sm text-slate-200 leading-relaxed">
+                        <Check
+                          size={15}
+                          className="mt-0.5 shrink-0 text-emerald-400"
+                          aria-hidden
+                        />
+                        <span>{p}</span>
+                      </li>
                     ))}
                   </ul>
                 </div>
-                <div>
-                  <p className="text-xs font-mono uppercase tracking-wider text-rose-300/90 mb-2">Cons</p>
-                  <ul className="space-y-1.5 text-sm text-slate-300 list-disc pl-4">
+                <div className="rounded-xl border border-rose-500/25 bg-rose-500/[0.07] p-4 space-y-3">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-rose-500/20 text-rose-300">
+                      <X size={14} strokeWidth={2.5} aria-hidden />
+                    </span>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-rose-300">
+                      Cons
+                    </p>
+                  </div>
+                  <ul className="space-y-2.5">
                     {tool.cons.map((c) => (
-                      <li key={c.slice(0, 48)}>{c}</li>
+                      <li key={c.slice(0, 48)} className="flex gap-2.5 text-sm text-slate-200 leading-relaxed">
+                        <X size={15} className="mt-0.5 shrink-0 text-rose-400" aria-hidden />
+                        <span>{c}</span>
+                      </li>
                     ))}
                   </ul>
                 </div>

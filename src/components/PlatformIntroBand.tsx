@@ -104,24 +104,55 @@ export function PlatformIntroBand({ language }: { language: string }) {
   );
 }
 
+/** Showcase assets we re-exported as equal 4:3 WebP for sharper delivery. */
+const SHOWCASE_WEBP = new Set([
+  "offline-cleaning-app-sync",
+  "geofenced-onsite-proof",
+  "ai-scheduling-roster",
+  "lone-worker-sos-safety",
+  "customer-booking-embed-widget",
+  "task-group-chat-team",
+]);
+
+function promoSrc(src: string): string {
+  const match = src.match(/\/images\/([^/?#]+)\.(png|jpe?g|webp)$/i);
+  if (!match) return src;
+  const base = match[1];
+  return SHOWCASE_WEBP.has(base) ? `/images/${base}.webp` : src;
+}
+
+/** Homepage / landing feature shots — equal 4:3 frame, high quality, lazy by default. */
 export function FeaturePromoImage({
   src,
   alt,
   className = "",
+  priority = false,
 }: {
   src: string;
   alt: string;
   className?: string;
+  priority?: boolean;
 }) {
+  const optimizedSrc = promoSrc(src);
+
   return (
-    <PromoVisual
-      src={src}
-      alt={alt}
-      width={1600}
-      height={1000}
-      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 560px"
-      quality={70}
-      className={className}
-    />
+    <div className={`relative w-full max-w-[560px] mx-auto ${className}`}>
+      <div className="promo-visual relative aspect-[4/3] w-full">
+        <div className="promo-visual__glow pointer-events-none absolute inset-[-8%] sm:inset-[-12%]" aria-hidden />
+        <div className="relative z-10 h-full w-full flex items-center justify-center">
+          <Image
+            src={optimizedSrc}
+            alt={alt}
+            width={1400}
+            height={1050}
+            className="promo-visual__img h-full w-full object-contain"
+            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 70vw, 560px"
+            quality={90}
+            priority={priority}
+            loading={priority ? undefined : "lazy"}
+          />
+        </div>
+      </div>
+    </div>
   );
 }

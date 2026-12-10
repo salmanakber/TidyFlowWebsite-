@@ -1,5 +1,7 @@
 import { SITE_URL, OG_IMAGE } from "./seo";
 import { NEW_FEATURE_SLUGS, getFeatureCopy } from "../content/newFeatures";
+import { SEO_LANDING_SLUGS, getSeoLandingBySlug } from "../content/seoLandings/registry";
+import { getSeoLandingCopy } from "../content/seoLandings";
 import { SOCIAL_SAME_AS } from "../config/appLinks";
 
 export function getSiteJsonLdGraph() {
@@ -10,6 +12,18 @@ export function getSiteJsonLdGraph() {
       position: index + 1,
       name: copy.pillShort,
       url: `${SITE_URL}/whats-new/${slug}`,
+      description: copy.seoDescription,
+    };
+  });
+
+  const solutionsList = SEO_LANDING_SLUGS.map((slug, index) => {
+    const copy = getSeoLandingCopy(slug, "en");
+    const def = getSeoLandingBySlug(slug);
+    return {
+      "@type": "ListItem",
+      position: index + 1,
+      name: copy.navLabel || def?.targetKeyword || slug,
+      url: `${SITE_URL}/${slug}`,
       description: copy.seoDescription,
     };
   });
@@ -26,7 +40,7 @@ export function getSiteJsonLdGraph() {
         image: OG_IMAGE,
         email: "hello@tidyflowapp.com",
         description:
-          "All-in-one cleaning company software: offline field app, GPS geofencing, Google Sheets sync, QuickBooks invoices, task chat, payroll, and client proof for janitorial teams.",
+          "All-in-one cleaning company software: offline field app, GPS geofencing, Google Sheets sync, QuickBooks and Xero invoices, Google Calendar, branded booking embed, task chat, payroll, and client proof for janitorial teams.",
         foundingDate: "2024",
         founder: {
           "@type": "Person",
@@ -90,7 +104,10 @@ export function getSiteJsonLdGraph() {
           "Offline GPS location queue",
           "Two-way Google Sheets sync",
           "QuickBooks Online invoice sync",
-          "Integrations hub (Sheets, QuickBooks, Maps)",
+          "Xero invoice sync",
+          "Google Calendar job sync",
+          "Integrations hub (Sheets, QuickBooks, Xero, Calendar, Maps)",
+          "Branded customer booking website embed",
           "Per-task team chat with voice notes",
           "Company announcements",
           "AI cleaner dispatch recommendations",
@@ -116,6 +133,14 @@ export function getSiteJsonLdGraph() {
         itemListElement: whatsNewList,
       },
       {
+        "@type": "ItemList",
+        "@id": `${SITE_URL}/#solutions`,
+        name: "TidyFlow solution pages",
+        url: `${SITE_URL}/cleaning-company-software`,
+        numberOfItems: solutionsList.length,
+        itemListElement: solutionsList,
+      },
+      {
         "@type": "BreadcrumbList",
         "@id": `${SITE_URL}/#breadcrumb`,
         itemListElement: [
@@ -123,7 +148,10 @@ export function getSiteJsonLdGraph() {
           { "@type": "ListItem", position: 2, name: "Features", item: `${SITE_URL}/features` },
           { "@type": "ListItem", position: 3, name: "What's New", item: `${SITE_URL}/whats-new` },
           { "@type": "ListItem", position: 4, name: "Pricing", item: `${SITE_URL}/pricing` },
-          { "@type": "ListItem", position: 5, name: "Documentation", item: `${SITE_URL}/documentation` },
+          { "@type": "ListItem", position: 5, name: "Integrations", item: `${SITE_URL}/integrations` },
+          { "@type": "ListItem", position: 6, name: "Online booking", item: `${SITE_URL}/online-cleaning-booking` },
+          { "@type": "ListItem", position: 7, name: "Team chat", item: `${SITE_URL}/cleaning-team-chat` },
+          { "@type": "ListItem", position: 8, name: "Documentation", item: `${SITE_URL}/documentation` },
         ],
       },
     ],

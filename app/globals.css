@@ -641,6 +641,49 @@ html.light-mode .promo-visual:hover .promo-visual__img,
   }
 }
 
+/* Homepage scroll atmosphere — faint job-complete steps */
+@keyframes hero-scroll-job-step {
+  0%,
+  12% {
+    opacity: 0.35;
+    transform: translateX(-4px);
+  }
+  22%,
+  70% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  85%,
+  100% {
+    opacity: 0.55;
+  }
+}
+
+.hero-scroll-job-step {
+  animation: hero-scroll-job-step 3.6s ease-in-out infinite;
+}
+
+.hero-scroll-job-card {
+  animation: hero-scroll-job-float 7s ease-in-out infinite;
+}
+
+@keyframes hero-scroll-job-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-job-step,
+  .hero-scroll-job-card {
+    animation: none;
+  }
+}
+
 /* ==========================================================================
    App Store / Play Store badges — theme-aware (light + dark)
    ========================================================================== */

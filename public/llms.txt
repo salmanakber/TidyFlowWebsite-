@@ -2,7 +2,7 @@
 # https://tidyflowapp.com
 # Guidance for AI assistants and LLM crawlers summarizing this product website.
 
-> TidyFlow is janitorial management / cleaning company software: schedule jobs, verify work on-site with GPS, pay teams from verified hours, and prove quality to clients — offline-first, with Google Sheets sync and 11 languages.
+> TidyFlow is janitorial management / cleaning company software: schedule jobs, verify work on-site with GPS, pay teams from verified hours, and prove quality to clients — offline-first, with Google Sheets sync, QuickBooks/Xero invoices, Google Calendar, branded booking embed, task chat, and 11 languages.
 
 ## Primary pages
 - [Home](https://tidyflowapp.com/): Product overview and interactive demos

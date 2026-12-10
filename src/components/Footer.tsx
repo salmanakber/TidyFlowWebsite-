@@ -101,6 +101,9 @@ export default function Footer({ language }: FooterProps) {
               <Link href="/features" className="hover:text-brand-amber transition-colors">{getT("footerFeatures")}</Link>
               <Link href="/whats-new" className="hover:text-brand-amber transition-colors">{getT("footerWhatsNew")}</Link>
               <Link href="/pricing" className="hover:text-brand-amber transition-colors">{getT("footerPricing")}</Link>
+              <Link href="/integrations" className="hover:text-brand-amber transition-colors">Integrations</Link>
+              <Link href="/online-cleaning-booking" className="hover:text-brand-amber transition-colors">Online booking</Link>
+              <Link href="/cleaning-team-chat" className="hover:text-brand-amber transition-colors">Team chat</Link>
               <Link href="/how-it-works" className="hover:text-brand-amber transition-colors">{getT("footerHowItWorks")}</Link>
               <Link href="/contact" className="hover:text-brand-amber transition-colors">{getT("footerContactDemo")}</Link>
               <Link href="/careers" className="hover:text-brand-amber transition-colors">{getT("footerCareers")}</Link>

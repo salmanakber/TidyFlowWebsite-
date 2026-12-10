@@ -77,7 +77,8 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
   }, [themeClass, theme]);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    // Instant jump — smooth scroll made route changes feel stuck/laggy
+    window.scrollTo(0, 0);
   }, [pathname]);
 
   useEffect(() => {

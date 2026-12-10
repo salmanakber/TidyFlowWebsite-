@@ -52,13 +52,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/blog", priority: 0.8, freq: "weekly" },
     ...SEO_LANDING_SLUGS.map((slug) => ({
       path: `/${slug}`,
-      priority: slug === "cleaning-company-software" ? 0.85 : 0.75,
+      priority:
+        slug === "cleaning-company-software"
+          ? 0.85
+          : slug === "online-cleaning-booking" || slug === "cleaning-team-chat"
+            ? 0.8
+            : 0.75,
       freq: "monthly" as const,
     })),
   ];
 
   const core: MetadataRoute.Sitemap = corePaths.map(({ path, priority, freq }) =>
-    entry(path, priority, freq)
+    entry(
+      path,
+      priority,
+      freq,
+      path === "/online-cleaning-booking" || path === "/cleaning-team-chat"
+        ? new Date("2026-12-10")
+        : undefined
+    )
   );
 
   const posts: MetadataRoute.Sitemap = getAllPosts().map((post) =>

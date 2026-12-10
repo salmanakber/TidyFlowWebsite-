@@ -63,6 +63,7 @@ import { motion, AnimatePresence } from "motion/react";
 import AppStoreButtons from "./AppStoreButtons";
 import { FeaturePromoImage, PlatformIntroBand } from "./PlatformIntroBand";
 import IntegrationPartners from "./IntegrationPartners";
+import HeroScrollBackdrop from "./HeroScrollBackdrop";
 import { getPlatformIntro } from "../content/platformIntroI18n";
 
 const InteractiveMockup = dynamic(() => import("./InteractiveMockup"), {
@@ -109,7 +110,7 @@ function DeferredMount({
 
 export function MarketingShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="pt-24 min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-brand-amber/30 selection:text-white relative overflow-hidden">
+    <div className="pt-24 min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-brand-amber/30 selection:text-white relative overflow-x-hidden">
       <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-brand-amber/[0.04] rounded-full blur-[160px] pointer-events-none -z-10" />
       <div className="absolute top-[800px] left-[-300px] w-[900px] h-[900px] bg-blue-500/[0.03] rounded-full blur-[200px] pointer-events-none -z-10" />
       <div className="absolute bottom-0 right-[-200px] w-[800px] h-[800px] bg-emerald-500/[0.03] rounded-full blur-[160px] pointer-events-none -z-10" />
@@ -1228,10 +1229,11 @@ function HomePage({
   const platform = getPlatformIntro(language);
 
   return (
-    <div className="space-y-40 pb-32 relative">
-      
+    <div className="space-y-40 pb-32 relative z-[1]">
+      <HeroScrollBackdrop />
+
       {/* SECTION 1: HERO + FULL-BLEED VIDEO */}
-      <div className="space-y-0">
+      <div className="space-y-0 relative z-[1]">
       {/* SECTION 1: HERO */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 lg:pt-12 pb-16 lg:pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 items-start">

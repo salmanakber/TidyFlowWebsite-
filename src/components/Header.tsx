@@ -2,12 +2,11 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import Logo from "./Logo";
-import { Menu, X, BookOpen, ChevronRight, ChevronDown, Check, Sun, Moon, Monitor, LayoutDashboard } from "lucide-react";
+import { Menu, X, BookOpen, ChevronRight, ChevronDown, Check, Sun, Moon, Monitor } from "lucide-react";
 import { getMarketingTranslation } from "../utils/marketingTranslations";
 import { pathForPage } from "../utils/seo";
-import { LOGIN_URL, SUBSCRIBE_BASE_URL } from "../config/appLinks";
+import { SUBSCRIBE_BASE_URL } from "../config/appLinks";
 import { SOLUTIONS_NAV } from "../lib/internalLinks";
 import AuthLoginLink from "./AuthLoginLink";
 
@@ -45,7 +44,6 @@ export default function Header({
   theme,
   setTheme,
 }: HeaderProps) {
-  const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
@@ -58,6 +56,14 @@ export default function Header({
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const closeMenus = () => {
+    setIsOpen(false);
+    setSolutionsOpen(false);
+    setMobileSolutionsOpen(false);
+    setLangDropdownOpen(false);
+    setThemeDropdownOpen(false);
+  };
 
   useEffect(() => {
     if (!isOpen) return;
@@ -162,16 +168,6 @@ export default function Header({
   const themeIconClass =
     theme === "light" ? "text-amber-400" : theme === "dark" ? "text-sky-400" : "text-slate-400";
 
-  const handleNavClick = (pageId: string) => {
-    setIsOpen(false);
-    router.push(pathForPage(pageId));
-  };
-
-  const handleDocClick = () => {
-    setIsOpen(false);
-    router.push("/documentation");
-  };
-
   const openLang = () => {
     setThemeDropdownOpen(false);
     setSolutionsOpen(false);
@@ -265,44 +261,28 @@ export default function Header({
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center gap-2 min-h-10">
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0 min-w-0">
-            <Link
-              href="/"
-              className="cursor-pointer shrink-0"
-              onClick={() => setIsOpen(false)}
-              aria-label="TidyFlow home"
-            >
-              <Logo size={28} className="sm:hidden" />
-              <Logo size={32} className="hidden sm:flex" />
-            </Link>
-            {/* Scroll reveal: dashboard chip docks into the header after leaving the hero */}
-            <a
-              href={LOGIN_URL}
-              aria-label={t("goToDashboard")}
-              title={t("goToDashboard")}
-              className={`inline-flex items-center gap-1.5 h-8 rounded-md border transition-all duration-300 ease-out overflow-hidden ${
-                isScrolled
-                  ? "max-w-[160px] opacity-100 translate-x-0 px-2 border-brand-amber/35 bg-brand-amber/10 text-brand-amber shadow-[0_0_20px_-6px_rgba(245,158,11,0.55)]"
-                  : "max-w-0 opacity-0 -translate-x-2 px-0 border-transparent pointer-events-none"
-              }`}
-            >
-              <LayoutDashboard size={14} className="shrink-0" />
-              <span className="text-[10px] font-bold whitespace-nowrap hidden sm:inline">
-                {t("goToDashboard")}
-              </span>
-            </a>
-          </div>
+          <Link
+            href="/"
+            className="cursor-pointer shrink-0"
+            onClick={() => setIsOpen(false)}
+            aria-label="TidyFlow home"
+          >
+            <Logo size={28} className="sm:hidden" />
+            <Logo size={32} className="hidden sm:flex" />
+          </Link>
 
           <nav className="hidden lg:flex items-center gap-2.5 xl:gap-3.5" aria-label="Primary">
             {navItems.map((item) => {
               const isActive = activeTab === "marketing" && marketingPage === item.id;
               const isIntegrations = item.id === "integrations";
               const solutionsAfter = item.id === "features";
+              const href = pathForPage(item.id);
               return (
                 <React.Fragment key={item.id}>
-                  <button
-                    type="button"
-                    onClick={() => handleNavClick(item.id)}
+                  <Link
+                    href={href}
+                    prefetch
+                    onClick={closeMenus}
                     className={`text-[12px] xl:text-[13px] font-medium tracking-wide transition-all hover:text-brand-amber cursor-pointer whitespace-nowrap ${
                       isIntegrations
                         ? isActive
@@ -314,7 +294,7 @@ export default function Header({
                     }`}
                   >
                     {item.label}
-                  </button>
+                  </Link>
                   {solutionsAfter && (
                     <div className="relative">
                       <button
@@ -433,10 +413,11 @@ export default function Header({
                 {themeDropdownOpen && <ThemeMenu />}
               </div>
 
-              <button
-                type="button"
-                onClick={handleDocClick}
-                className={`h-8 text-[11px] font-semibold px-2.5 rounded-md flex items-center gap-1 border transition-all cursor-pointer ${
+              <Link
+                href="/documentation"
+                prefetch
+                onClick={closeMenus}
+                className={`h-8 text-[11px] font-semibold px-2.5 rounded-md inline-flex items-center gap-1 border transition-all cursor-pointer ${
                   activeTab === "documentation"
                     ? "bg-brand-amber border-brand-amber text-slate-950"
                     : "bg-slate-800/50 border-slate-700/80 text-slate-200 hover:bg-slate-800"
@@ -444,7 +425,7 @@ export default function Header({
               >
                 <BookOpen size={12} />
                 <span className="hidden xl:inline">{t("userGuide")}</span>
-              </button>
+              </Link>
             </div>
 
             {/* Mobile lang / theme / docs */}
@@ -475,9 +456,10 @@ export default function Header({
                 {themeDropdownOpen && <ThemeMenu />}
               </div>
 
-              <button
-                type="button"
-                onClick={handleDocClick}
+              <Link
+                href="/documentation"
+                prefetch
+                onClick={closeMenus}
                 className={`h-8 w-8 inline-flex items-center justify-center rounded-md border transition-colors ${
                   activeTab === "documentation"
                     ? "bg-brand-amber border-brand-amber text-slate-950"
@@ -486,7 +468,7 @@ export default function Header({
                 aria-label="Open documentation"
               >
                 <BookOpen size={14} />
-              </button>
+              </Link>
             </div>
 
             {/* Desktop: Login (→ Dashboard when session API says logged in) */}
@@ -537,12 +519,14 @@ export default function Header({
               const isActive = activeTab === "marketing" && marketingPage === item.id;
               const isIntegrations = item.id === "integrations";
               const solutionsAfter = item.id === "features";
+              const href = pathForPage(item.id);
               return (
                 <React.Fragment key={item.id}>
-                  <button
-                    type="button"
-                    onClick={() => handleNavClick(item.id)}
-                    className={`w-full text-left py-2 px-2.5 rounded-md text-sm transition-colors cursor-pointer ${
+                  <Link
+                    href={href}
+                    prefetch
+                    onClick={closeMenus}
+                    className={`w-full text-left py-2 px-2.5 rounded-md text-sm transition-colors cursor-pointer block ${
                       isIntegrations
                         ? isActive
                           ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 font-semibold"
@@ -553,7 +537,7 @@ export default function Header({
                     }`}
                   >
                     {item.label}
-                  </button>
+                  </Link>
                   {solutionsAfter && (
                     <div className="rounded-md border border-slate-800/80 overflow-hidden">
                       <button
@@ -627,10 +611,11 @@ export default function Header({
           </div>
 
           <div className="border-t border-slate-800 pt-3 flex flex-col gap-2">
-            <button
-              type="button"
-              onClick={handleDocClick}
-              className={`w-full py-2 px-3 text-xs font-bold rounded-md flex items-center justify-center gap-1.5 border cursor-pointer ${
+            <Link
+              href="/documentation"
+              prefetch
+              onClick={closeMenus}
+              className={`w-full py-2 px-3 text-xs font-bold rounded-md inline-flex items-center justify-center gap-1.5 border cursor-pointer ${
                 activeTab === "documentation"
                   ? "bg-brand-amber border-brand-amber text-slate-950"
                   : "bg-slate-800 text-slate-200 border-slate-700"
@@ -638,7 +623,7 @@ export default function Header({
             >
               <BookOpen size={13} />
               {getMarketingTranslation("openDocPortal", language)}
-            </button>
+            </Link>
 
             <a
               href={SUBSCRIBE_BASE_URL}
