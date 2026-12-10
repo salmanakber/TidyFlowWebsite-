@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import { MarketingShell } from "./MarketingSite";
 import { BlogRichText } from "./BlogRichText";
-import { FeaturePromoImage } from "./PlatformIntroBand";
+import SeoLandingHeroBanner from "./SeoLandingHeroBanner";
 import { useSite } from "../context/SiteContext";
 import { SUBSCRIBE_BASE_URL } from "../config/appLinks";
 import { getSeoLandingCopy } from "../content/seoLandings";
@@ -100,51 +100,58 @@ export function SeoLandingPage({ slug }: { slug: SeoLandingSlug }) {
       };
     });
 
-  return (
-    <MarketingShell>
-      <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-28">
-        <nav className="flex flex-wrap items-center gap-3 text-xs mb-8 pt-2">
-          <Link href="/" className="text-brand-amber hover:text-amber-300 font-semibold">
-            TidyFlow
+  const crumbs = (
+    <nav className="flex flex-wrap items-center gap-3 text-xs mb-6 sm:mb-8">
+      <Link href="/" className="text-brand-amber hover:text-amber-300 font-semibold">
+        TidyFlow
+      </Link>
+      <span className="text-slate-700">/</span>
+      {def.isPillar ? (
+        <span className="text-slate-400">{copy.eyebrow}</span>
+      ) : (
+        <>
+          <Link href="/cleaning-company-software" className="text-slate-400 hover:text-white">
+            {ui.pillarLink}
           </Link>
           <span className="text-slate-700">/</span>
-          {def.isPillar ? (
-            <span className="text-slate-400">{copy.eyebrow}</span>
-          ) : (
-            <>
-              <Link href="/cleaning-company-software" className="text-slate-400 hover:text-white">
-                {ui.pillarLink}
-              </Link>
-              <span className="text-slate-700">/</span>
-              <span className="text-slate-400">{copy.eyebrow}</span>
-            </>
-          )}
-        </nav>
+          <span className="text-slate-400">{copy.eyebrow}</span>
+        </>
+      )}
+    </nav>
+  );
 
-        {/* Hero */}
-        <header className="max-w-3xl space-y-5 mb-16 sm:mb-20">
-          <p className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-brand-amber/25 bg-brand-amber/10 text-brand-amber text-xs font-semibold">
-            <LandingIcon name={def.icon} className="text-brand-amber" />
-            {copy.eyebrow}
-          </p>
-          <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.12]">
-            {copy.h1}
-          </h1>
-          <p className="text-slate-300 text-base sm:text-lg leading-relaxed">{copy.heroSubtitle}</p>
-          <CtaRow ui={ui} />
-        </header>
+  const heroCopy = (
+    <>
+      <p className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-brand-amber/25 bg-brand-amber/10 text-brand-amber text-xs font-semibold backdrop-blur-sm">
+        <LandingIcon name={def.icon} className="text-brand-amber" />
+        {copy.eyebrow}
+      </p>
+      <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.12] drop-shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
+        {copy.h1}
+      </h1>
+      <p className="text-slate-200/95 text-base sm:text-lg leading-relaxed max-w-xl">
+        {copy.heroSubtitle}
+      </p>
+      <CtaRow ui={ui} />
+    </>
+  );
 
-        {copy.heroImage && (
-          <div className="mb-16 sm:mb-20 max-w-5xl mx-auto">
-            <FeaturePromoImage
-              src={copy.heroImage.src}
-              alt={copy.heroImage.alt}
-              priority
-              wide
-            />
+  return (
+    <MarketingShell>
+      <article className="pb-28">
+        {copy.heroImage ? (
+          <SeoLandingHeroBanner src={copy.heroImage.src} alt={copy.heroImage.alt}>
+            {crumbs}
+            <header className="space-y-5">{heroCopy}</header>
+          </SeoLandingHeroBanner>
+        ) : (
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
+            {crumbs}
+            <header className="max-w-3xl space-y-5 mb-16 sm:mb-20">{heroCopy}</header>
           </div>
         )}
 
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Problems */}
         <section className="mb-16 sm:mb-20" aria-labelledby="problems-heading">
           <p className="text-[11px] font-mono uppercase tracking-widest text-brand-amber/80 mb-3">{ui.problemsLabel}</p>
@@ -376,6 +383,7 @@ export function SeoLandingPage({ slug }: { slug: SeoLandingSlug }) {
               </div>
             </aside>
           )}
+        </div>
         </div>
       </article>
     </MarketingShell>

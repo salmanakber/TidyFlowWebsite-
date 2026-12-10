@@ -641,6 +641,11 @@ html.light-mode .promo-visual:hover .promo-visual__img,
   }
 }
 
+/* SEO landing full-bleed hero */
+.seo-hero-banner {
+  isolation: isolate;
+}
+
 /* Homepage scroll atmosphere — faint job-complete steps */
 @keyframes hero-scroll-job-step {
   0%,
