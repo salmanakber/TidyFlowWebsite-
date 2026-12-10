@@ -135,8 +135,13 @@ export function SeoLandingPage({ slug }: { slug: SeoLandingSlug }) {
         </header>
 
         {copy.heroImage && (
-          <div className="mb-16 sm:mb-20 max-w-4xl mx-auto">
-            <FeaturePromoImage src={copy.heroImage.src} alt={copy.heroImage.alt} />
+          <div className="mb-16 sm:mb-20 max-w-5xl mx-auto">
+            <FeaturePromoImage
+              src={copy.heroImage.src}
+              alt={copy.heroImage.alt}
+              priority
+              wide
+            />
           </div>
         )}
 

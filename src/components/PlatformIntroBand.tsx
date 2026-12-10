@@ -104,7 +104,7 @@ export function PlatformIntroBand({ language }: { language: string }) {
   );
 }
 
-/** Showcase assets we re-exported as equal 4:3 WebP for sharper delivery. */
+/** Showcase assets we re-exported as optimized WebP. */
 const SHOWCASE_WEBP = new Set([
   "offline-cleaning-app-sync",
   "geofenced-onsite-proof",
@@ -114,40 +114,64 @@ const SHOWCASE_WEBP = new Set([
   "task-group-chat-team",
 ]);
 
-function promoSrc(src: string): string {
+/** Wide 16:9 product shots (booking, chat, AI roster) — do not force into 4:3. */
+const SHOWCASE_WIDE = new Set([
+  "customer-booking-embed-widget",
+  "task-group-chat-team",
+  "ai-scheduling-roster",
+]);
+
+function promoBase(src: string): string | null {
   const match = src.match(/\/images\/([^/?#]+)\.(png|jpe?g|webp)$/i);
-  if (!match) return src;
-  const base = match[1];
+  return match ? match[1] : null;
+}
+
+function promoSrc(src: string): string {
+  const base = promoBase(src);
+  if (!base) return src;
   return SHOWCASE_WEBP.has(base) ? `/images/${base}.webp` : src;
 }
 
-/** Homepage / landing feature shots — equal 4:3 frame, high quality, lazy by default. */
+/** Homepage / landing feature shots — high quality, lazy by default. */
 export function FeaturePromoImage({
   src,
   alt,
   className = "",
   priority = false,
+  wide = false,
 }: {
   src: string;
   alt: string;
   className?: string;
   priority?: boolean;
+  /** Force 16:9 layout (also auto for known wide showcase assets). */
+  wide?: boolean;
 }) {
   const optimizedSrc = promoSrc(src);
+  const base = promoBase(src);
+  const isWide = wide || (base ? SHOWCASE_WIDE.has(base) : false);
+  const width = isWide ? 1920 : 1400;
+  const height = isWide ? 1080 : 1050;
+  const aspect = isWide ? "aspect-[16/9]" : "aspect-[4/3]";
+  const maxW = isWide ? "max-w-4xl" : "max-w-[560px]";
 
   return (
-    <div className={`relative w-full max-w-[560px] mx-auto ${className}`}>
-      <div className="promo-visual relative aspect-[4/3] w-full">
-        <div className="promo-visual__glow pointer-events-none absolute inset-[-8%] sm:inset-[-12%]" aria-hidden />
+    <div className={`relative w-full ${maxW} mx-auto ${className}`}>
+      <div className={`promo-visual relative ${aspect} w-full`}>
+        <div className="promo-visual__glow pointer-events-none absolute inset-[-6%] sm:inset-[-10%]" aria-hidden />
         <div className="relative z-10 h-full w-full flex items-center justify-center">
           <Image
             src={optimizedSrc}
             alt={alt}
-            width={1400}
-            height={1050}
+            width={width}
+            height={height}
             className="promo-visual__img h-full w-full object-contain"
-            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 70vw, 560px"
-            quality={90}
+            sizes={
+              isWide
+                ? "(max-width: 640px) 96vw, (max-width: 1024px) 90vw, 896px"
+                : "(max-width: 640px) 92vw, (max-width: 1024px) 70vw, 560px"
+            }
+            quality={95}
             priority={priority}
             loading={priority ? undefined : "lazy"}
           />
