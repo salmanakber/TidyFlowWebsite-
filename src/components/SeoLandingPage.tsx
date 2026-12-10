@@ -12,6 +12,7 @@ import {
   Clock,
   FileCheck,
   LayoutDashboard,
+  MessagesSquare,
   Sparkles,
   TrendingUp,
   Wallet,
@@ -19,6 +20,7 @@ import {
 } from "lucide-react";
 import { MarketingShell } from "./MarketingSite";
 import { BlogRichText } from "./BlogRichText";
+import { FeaturePromoImage } from "./PlatformIntroBand";
 import { useSite } from "../context/SiteContext";
 import { SUBSCRIBE_BASE_URL } from "../config/appLinks";
 import { getSeoLandingCopy } from "../content/seoLandings";
@@ -39,6 +41,7 @@ const ICONS: Record<string, React.ComponentType<{ size?: number; className?: str
   Clock,
   WifiOff,
   TrendingUp,
+  MessagesSquare,
 };
 
 function LandingIcon({ name, className }: { name: string; className?: string }) {
@@ -130,6 +133,12 @@ export function SeoLandingPage({ slug }: { slug: SeoLandingSlug }) {
           <p className="text-slate-300 text-base sm:text-lg leading-relaxed">{copy.heroSubtitle}</p>
           <CtaRow ui={ui} />
         </header>
+
+        {copy.heroImage && (
+          <div className="mb-16 sm:mb-20 max-w-4xl mx-auto">
+            <FeaturePromoImage src={copy.heroImage.src} alt={copy.heroImage.alt} />
+          </div>
+        )}
 
         {/* Problems */}
         <section className="mb-16 sm:mb-20" aria-labelledby="problems-heading">

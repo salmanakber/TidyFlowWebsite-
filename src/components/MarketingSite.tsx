@@ -62,6 +62,7 @@ import {
 import { motion, AnimatePresence } from "motion/react";
 import AppStoreButtons from "./AppStoreButtons";
 import { FeaturePromoImage, PlatformIntroBand } from "./PlatformIntroBand";
+import IntegrationPartners from "./IntegrationPartners";
 import { getPlatformIntro } from "../content/platformIntroI18n";
 
 const InteractiveMockup = dynamic(() => import("./InteractiveMockup"), {
@@ -1346,11 +1347,11 @@ function HomePage({
         {/* Module 0: Offline-first field app */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-            <div className="lg:col-span-6 flex justify-center relative order-last lg:order-first">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-violet-500/5 via-transparent to-transparent opacity-50 blur-2xl pointer-events-none" />
-              <PhoneFrame>
-                <OfflineAppSimulator />
-              </PhoneFrame>
+            <div className="lg:col-span-6 relative order-last lg:order-first">
+              <FeaturePromoImage
+                src="/images/offline-cleaning-app-sync.png"
+                alt="TidyFlow mobile app offline mode showing cleaning timer, checklist progress, saved photos, and automatic sync when the signal returns"
+              />
             </div>
             <div className="lg:col-span-6 space-y-6 text-left">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-violet-500/10 text-violet-300 text-xs font-semibold rounded-full border border-violet-500/20">
@@ -1416,11 +1417,11 @@ function HomePage({
                 tone="emerald"
               />
             </div>
-            <div className="lg:col-span-6 flex justify-center relative">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-emerald-500/5 via-transparent to-transparent opacity-40 blur-2xl pointer-events-none" />
-              <PhoneFrame>
-                <GpsTrackerSimulator />
-              </PhoneFrame>
+            <div className="lg:col-span-6 relative">
+              <FeaturePromoImage
+                src="/images/geofenced-onsite-proof.png"
+                alt="TidyFlow geofencing on mobile showing property boundary, verified on-site cleaner status, clock-in and completion GPS proof, and manager off-site alerts"
+              />
             </div>
           </div>
         </div>
@@ -1471,12 +1472,11 @@ function HomePage({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             
-            {/* Visual Phone Mockup on Left */}
-            <div className="lg:col-span-6 flex justify-center relative order-last lg:order-first">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-blue-500/5 via-transparent to-transparent opacity-40 blur-2xl pointer-events-none" />
-              <PhoneFrame>
-                <AiDispatchSimulator />
-              </PhoneFrame>
+            <div className="lg:col-span-6 relative order-last lg:order-first">
+              <FeaturePromoImage
+                src="/images/ai-scheduling-roster.png"
+                alt="TidyFlow AI scheduling on mobile showing staff calendars, unstaffed shift recommendations, conflict spotlights, and intelligent proximity routing"
+              />
             </div>
 
             {/* Description Text on Right */}
@@ -1571,8 +1571,8 @@ function HomePage({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             <div className="lg:col-span-6 relative order-last lg:order-first">
               <FeaturePromoImage
-                src="/images/2v-image-for-showing-embeding-on-client-side.png"
-                alt={platform.bookingPromoAlt}
+                src="/images/customer-booking-embed-widget.png"
+                alt="TidyFlow customer booking embed widget on a cleaning company website with branded calendar, service selection, and Powered by TidyFlow badge"
               />
             </div>
             <div className="lg:col-span-6 space-y-6 text-left">
@@ -1613,39 +1613,11 @@ function HomePage({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
             
-            {/* Visual on Left */}
-            <div className="lg:col-span-6 flex justify-center relative order-last lg:order-first">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-rose-500/5 via-transparent to-transparent opacity-40 blur-2xl pointer-events-none" />
-              <PhoneFrame>
-                <div className="p-5 flex flex-col h-full justify-between bg-slate-950 text-left">
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-mono text-rose-450 font-bold uppercase tracking-wider block">{mt("homeSosMockBadge")}</span>
-                    <p className="text-sm font-bold text-white">{mt("homeSosMockTitle")}</p>
-                  </div>
-
-                  <div className="flex-1 my-6 bg-rose-500/[0.02] border border-rose-500/10 rounded-2xl p-5 flex flex-col justify-center items-center text-center space-y-4">
-                    <div className="w-20 h-20 rounded-full bg-rose-500/10 border border-rose-500/30 flex items-center justify-center relative animate-pulse">
-                      <div className="absolute inset-0 bg-rose-500/20 rounded-full animate-ping scale-110" />
-                      <ShieldAlert size={36} className="text-rose-500 relative z-10" />
-                    </div>
-                    <div className="space-y-1">
-                      <span className="text-xs font-bold text-white block">{mt("homeSosMockActive")}</span>
-                      <p className="text-[10px] text-slate-450 leading-relaxed max-w-[200px] mx-auto">
-                        {mt("homeSosMockDesc")}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="bg-slate-900 border border-slate-800 p-3 rounded-xl space-y-1 font-mono text-[9px] text-slate-400">
-                    <div className="flex justify-between font-bold text-rose-400">
-                      <span>{mt("homeSosMockBroadcast")}</span>
-                      <span className="animate-pulse">{mt("homeSosMockActive2")}</span>
-                    </div>
-                    <div>{mt("homeSosMockQueued")}</div>
-                    <div>{mt("homeSosMockTarget")}</div>
-                  </div>
-                </div>
-              </PhoneFrame>
+            <div className="lg:col-span-6 relative order-last lg:order-first">
+              <FeaturePromoImage
+                src="/images/lone-worker-sos-safety.png"
+                alt="TidyFlow lone-worker SOS safety screen with live GPS tracking map, slide-to-trigger SOS button, and dispatcher visual alarm alerts"
+              />
             </div>
 
             {/* Content on Right */}
@@ -2196,25 +2168,14 @@ function FeaturesPage({ language }: { language: string }) {
         )}
 
         {activeTab === "integrations" && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-5 space-y-5">
+          <div className="space-y-8">
+            <div className="max-w-3xl space-y-3">
               <h3 className="font-display font-bold text-xl text-white">{st("featuresIntegTitle")}</h3>
               <p className="text-[11px] sm:text-xs text-slate-400 leading-relaxed">{st("featuresIntegDesc")}</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                <div className="p-3 bg-slate-900/40 rounded-xl border border-slate-850">
-                  <h5 className="font-bold text-[11px] text-brand-amber">{st("featuresIntegMaps")}</h5>
-                  <p className="text-[10px] text-slate-400 mt-1 leading-relaxed">{st("featuresIntegMapsDesc")}</p>
-                </div>
-                <div className="p-3 bg-slate-900/40 rounded-xl border border-slate-850">
-                  <h5 className="font-bold text-[11px] text-brand-amber">{st("featuresIntegQbo")}</h5>
-                  <p className="text-[10px] text-slate-400 mt-1 leading-relaxed">{st("featuresIntegQboDesc")}</p>
-                </div>
-              </div>
             </div>
-            <div className="lg:col-span-7 max-w-full overflow-hidden">
-              <div className="rounded-xl border border-slate-850 bg-slate-900/30 p-2.5 shadow-lg">
-                <SheetIntegrationSimulator />
-              </div>
+            <IntegrationPartners dense />
+            <div className="max-w-full overflow-hidden rounded-xl border border-slate-850 bg-slate-900/30 p-2.5 shadow-lg">
+              <SheetIntegrationSimulator />
             </div>
           </div>
         )}
@@ -2760,19 +2721,21 @@ function IntegrationsPage({ language }: { language: string }) {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16 text-left relative">
-      
-      <div className="absolute top-12 right-12 w-24 h-24 text-slate-900/60 pointer-events-none hidden md:block">
-        <svg viewBox="0 0 100 100" fill="currentColor">
-          <circle cx="50" cy="50" r="40" stroke="currentColor" strokeWidth="2" fill="none" strokeDasharray="4 4" />
-        </svg>
-      </div>
-
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <span className="text-[10px] font-mono font-bold text-brand-amber uppercase tracking-widest bg-brand-amber/5 px-3 py-1.5 rounded-full border border-brand-amber/15">
           {t("integPageBadge")}
         </span>
-        <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">{t("integPageTitle")}</h1>
-        <p className="text-slate-400 text-sm sm:text-base max-w-xl mx-auto">{t("integPageSubtitle")}</p>
+        <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
+          {t("integPageTitle")}
+        </h1>
+        <p className="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto">{t("integPageSubtitle")}</p>
+      </div>
+
+      <div className="max-w-5xl mx-auto space-y-4">
+        <h2 className="font-display font-bold text-xl sm:text-2xl text-white tracking-tight text-center sm:text-left">
+          Connected tools for cleaning operations
+        </h2>
+        <IntegrationPartners />
       </div>
 
       <div className="max-w-5xl mx-auto">
@@ -2788,7 +2751,9 @@ function IntegrationsPage({ language }: { language: string }) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 px-4.5 py-3 bg-emerald-950/40 hover:bg-emerald-900/30 border border-emerald-800/40 text-emerald-400 hover:text-emerald-300 rounded-xl text-xs font-bold transition-all shadow-sm group cursor-pointer"
               >
-                <div className="w-5.5 h-5.5 bg-emerald-600 text-white font-bold rounded flex items-center justify-center shrink-0 text-[10px]">田</div>
+                <div className="w-5.5 h-5.5 bg-emerald-600 text-white font-bold rounded flex items-center justify-center shrink-0 text-[10px]">
+                  田
+                </div>
                 <span>{t("integPageOpenTemplate")}</span>
               </a>
             </div>
@@ -2800,22 +2765,7 @@ function IntegrationsPage({ language }: { language: string }) {
               <p className="text-xs text-slate-400 leading-relaxed">{t("integPageFormatDesc")}</p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs pt-2">
-              <div className="p-4 bg-slate-900/20 backdrop-blur-sm border border-slate-900 rounded-xl">
-                <h3 className="font-bold text-white text-sm">{t("integPageQboTitle")}</h3>
-                <p className="text-[11px] mt-1.5 text-slate-400 leading-relaxed">{t("integPageQboDesc")}</p>
-              </div>
-              <div className="p-4 bg-slate-900/20 backdrop-blur-sm border border-slate-900 rounded-xl">
-                <h3 className="font-bold text-white text-sm">{t("integPageMapsTitle")}</h3>
-                <p className="text-[11px] mt-1.5 text-slate-400 leading-relaxed">{t("integPageMapsDesc")}</p>
-              </div>
-            </div>
-
             <div className="space-y-4 pt-2">
-              <section className="p-4 bg-slate-900/20 border border-slate-900 rounded-xl space-y-2">
-                <h2 className="font-display font-bold text-white text-sm">{mt("integExtraQboTitle")}</h2>
-                <p className="text-xs text-slate-400 leading-relaxed">{mt("integExtraQboDesc")}</p>
-              </section>
               <section className="p-4 bg-slate-900/20 border border-slate-900 rounded-xl space-y-2">
                 <h2 className="font-display font-bold text-white text-sm">{mt("integExtraHubTitle")}</h2>
                 <p className="text-xs text-slate-400 leading-relaxed">{mt("integExtraHubDesc")}</p>

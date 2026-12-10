@@ -13,6 +13,8 @@ export const SEO_LANDING_SLUGS: SeoLandingSlug[] = [
   "cleaning-time-tracking-software",
   "offline-cleaning-software",
   "cleaning-business-software",
+  "online-cleaning-booking",
+  "cleaning-team-chat",
 ];
 
 export const SEO_LANDING_DEFINITIONS: SeoLandingDefinition[] = [
@@ -124,6 +126,28 @@ export const SEO_LANDING_DEFINITIONS: SeoLandingDefinition[] = [
     icon: "TrendingUp",
     targetKeyword: "cleaning business software",
     related: ["cleaning-company-software", "cleaning-management-software", "cleaning-payroll-software"],
+  },
+  {
+    slug: "online-cleaning-booking",
+    icon: "CalendarDays",
+    targetKeyword: "online cleaning booking",
+    related: [
+      "cleaning-company-software",
+      "cleaning-scheduling-software",
+      "cleaning-business-software",
+      "cleaning-team-chat",
+    ],
+  },
+  {
+    slug: "cleaning-team-chat",
+    icon: "MessagesSquare",
+    targetKeyword: "cleaning team chat",
+    related: [
+      "janitorial-software",
+      "cleaning-company-software",
+      "online-cleaning-booking",
+      "cleaning-scheduling-software",
+    ],
   },
 ];
 

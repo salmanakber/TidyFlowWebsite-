@@ -10,7 +10,9 @@ export type SeoLandingSlug =
   | "cleaning-inspection-software"
   | "cleaning-time-tracking-software"
   | "offline-cleaning-software"
-  | "cleaning-business-software";
+  | "cleaning-business-software"
+  | "online-cleaning-booking"
+  | "cleaning-team-chat";
 
 export type SeoLandingFeature = {
   title: string;
@@ -61,6 +63,8 @@ export type SeoLandingCopy = {
   useCases: { title: string; items: SeoLandingUseCase[] };
   faqs: SeoLandingFaq[];
   navLabel: string;
+  /** Optional product showcase image under the hero */
+  heroImage?: { src: string; alt: string };
 };
 
 export type SeoLandingUi = {

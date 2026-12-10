@@ -4,10 +4,10 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Logo from "./Logo";
-import { Menu, X, BookOpen, ChevronRight, ChevronDown, Check, Sun, Moon, Monitor } from "lucide-react";
+import { Menu, X, BookOpen, ChevronRight, ChevronDown, Check, Sun, Moon, Monitor, LayoutDashboard } from "lucide-react";
 import { getMarketingTranslation } from "../utils/marketingTranslations";
 import { pathForPage } from "../utils/seo";
-import { SUBSCRIBE_BASE_URL } from "../config/appLinks";
+import { LOGIN_URL, SUBSCRIBE_BASE_URL } from "../config/appLinks";
 import { SOLUTIONS_NAV } from "../lib/internalLinks";
 import AuthLoginLink from "./AuthLoginLink";
 
@@ -265,15 +265,33 @@ export default function Header({
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center gap-2 min-h-10">
-          <Link
-            href="/"
-            className="cursor-pointer shrink-0"
-            onClick={() => setIsOpen(false)}
-            aria-label="TidyFlow home"
-          >
-            <Logo size={28} className="sm:hidden" />
-            <Logo size={32} className="hidden sm:flex" />
-          </Link>
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0 min-w-0">
+            <Link
+              href="/"
+              className="cursor-pointer shrink-0"
+              onClick={() => setIsOpen(false)}
+              aria-label="TidyFlow home"
+            >
+              <Logo size={28} className="sm:hidden" />
+              <Logo size={32} className="hidden sm:flex" />
+            </Link>
+            {/* Scroll reveal: dashboard chip docks into the header after leaving the hero */}
+            <a
+              href={LOGIN_URL}
+              aria-label={t("goToDashboard")}
+              title={t("goToDashboard")}
+              className={`inline-flex items-center gap-1.5 h-8 rounded-md border transition-all duration-300 ease-out overflow-hidden ${
+                isScrolled
+                  ? "max-w-[160px] opacity-100 translate-x-0 px-2 border-brand-amber/35 bg-brand-amber/10 text-brand-amber shadow-[0_0_20px_-6px_rgba(245,158,11,0.55)]"
+                  : "max-w-0 opacity-0 -translate-x-2 px-0 border-transparent pointer-events-none"
+              }`}
+            >
+              <LayoutDashboard size={14} className="shrink-0" />
+              <span className="text-[10px] font-bold whitespace-nowrap hidden sm:inline">
+                {t("goToDashboard")}
+              </span>
+            </a>
+          </div>
 
           <nav className="hidden lg:flex items-center gap-2.5 xl:gap-3.5" aria-label="Primary">
             {navItems.map((item) => {

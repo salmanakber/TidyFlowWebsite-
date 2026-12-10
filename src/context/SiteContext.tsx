@@ -23,7 +23,7 @@ export function SiteProvider({
   initialLanguage?: string;
 }) {
   const [language, setLanguageState] = useState(initialLanguage);
-  const [theme, setThemeState] = useState<Theme>("dark");
+  const [theme, setThemeState] = useState<Theme>("light");
   const [docJumpChapter, setDocJumpChapter] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
 

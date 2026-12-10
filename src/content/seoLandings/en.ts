@@ -1164,4 +1164,220 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
       { q: "Can I upgrade as my business grows?", a: "Yes. Change plans in-app as property and team limits increase." },
     ],
   },
+
+  "online-cleaning-booking": {
+    seoTitle: "Online Cleaning Booking Widget — Embed on Your Website | TidyFlow",
+    seoDescription:
+      "Branded online cleaning booking for your website: customize colors, services, and availability. Collect booking requests in TidyFlow — no third-party scheduler required.",
+    keywords:
+      "online cleaning booking, cleaning company booking widget, embed booking form website, book cleaner online, cleaning appointment scheduler, branded booking page, Airbnb turnover booking, end of tenancy booking online, cleaning service availability calendar, recurring cleaning booking, cleaning company website booking embed, TidyFlow",
+    eyebrow: "Online cleaning booking",
+    h1: "Customer booking embed for cleaning company websites",
+    heroSubtitle:
+      "Let clients book cleaning on your brand — pick a service, date, and time on your site. Requests land in TidyFlow so owners keep scheduling, jobs, and invoices in one place instead of a separate booking app.",
+    navLabel: "Online booking",
+    heroImage: {
+      src: "/images/customer-booking-embed-widget.png",
+      alt: "TidyFlow customer booking embed on a cleaning company website showing branded calendar, available dates, and Powered by TidyFlow badge",
+    },
+    problems: {
+      title: "Third-party booking tools split your cleaning operations",
+      items: [
+        "Clients book in one app while your cleaners and payroll live somewhere else — every request is retyped.",
+        "Generic schedulers cannot match your service catalog (standard, deep, end of tenancy, Airbnb turnover).",
+        "Brand colors and logos never match your cleaning company website.",
+        "You lose the thread between a website booking and the live job checklist, GPS proof, and invoice.",
+        "Availability rules (lead time, buffers, closed dates) are hard to enforce across tools.",
+      ],
+    },
+    solution: {
+      title: "Branded booking on your site — ops stay inside TidyFlow",
+      paragraphs: [
+        "TidyFlow Booking Studio lets owners customize branding (logo, headline, primary and accent colors), services, form fields, and weekly availability. Share a public booking link or embed the widget with an iframe or script tag on your website.",
+        "Clients choose a date and time slot, then complete service and contact details. Booking requests notify managers; optional automation can create the property and convert the request into a scheduled job. Clients can track status on a branded page and leave star feedback after completion — without you installing another booking SaaS.",
+      ],
+      subsections: [
+        {
+          heading: "Embed, link, or both",
+          paragraphs: [
+            "Publish a public page at your booking slug, or paste the embed snippet so the calendar lives on your domain. Either path uses the same branded experience and the same inbox in TidyFlow.",
+          ],
+        },
+        {
+          heading: "Services and availability you control",
+          paragraphs: [
+            "Configure service cards with duration and descriptions, weekly hours, closed dates, slot intervals, lead time, max days ahead, and buffers between jobs — so clients only see times you can actually staff.",
+          ],
+        },
+      ],
+    },
+    features: [
+      {
+        title: "Brand-matched booking page",
+        description: "Logo, colors, headline, and success copy so the form feels like your cleaning company — not a generic widget.",
+        benefit: "Clients trust the booking because it looks like your site.",
+        linkHref: "/features",
+        linkLabel: "Explore features",
+      },
+      {
+        title: "Website embed + public link",
+        description: "Iframe or script embed for your site, plus a shareable /book link for Instagram, email, and WhatsApp.",
+        benefit: "Collect bookings wherever clients already find you.",
+        linkHref: "/cleaning-company-software",
+        linkLabel: "Cleaning company software",
+      },
+      {
+        title: "Service catalog & calendar rules",
+        description: "Standard, deep, end of tenancy, Airbnb turnover, and custom services with duration, hours, and buffers.",
+        benefit: "Fewer impossible slots and fewer back-and-forth messages.",
+        linkHref: "/cleaning-scheduling-software",
+        linkLabel: "Scheduling software",
+      },
+      {
+        title: "Requests become operations",
+        description: "Inbox for owners/managers, optional auto property/task creation, tracking link, and post-job feedback.",
+        benefit: "Website demand flows into the same jobs your field team runs.",
+        linkHref: "/cleaning-team-chat",
+        linkLabel: "Team chat per job",
+      },
+    ],
+    howItWorks: {
+      title: "Studio → Brand → Share → Book → Confirm",
+      steps: [
+        { title: "Open Booking Studio", description: "Enable booking and preview Brand, Fields, Calendar, and Share tabs." },
+        { title: "Match your brand", description: "Set logo, colors, services, form fields, hours, and confirmation copy." },
+        { title: "Publish", description: "Copy the public link or paste the iframe/script embed on your cleaning website." },
+        { title: "Client books", description: "They pick a slot and service; the request appears in TidyFlow." },
+        { title: "Confirm & run", description: "Approve or auto-convert to a job, then track status and collect feedback." },
+      ],
+    },
+    useCases: {
+      title: "Who uses online cleaning booking",
+      items: [
+        { title: "Residential & maid services", description: "Let homeowners book standard or deep cleans on your site." },
+        { title: "Airbnb & short-let turnovers", description: "Offer turnover slots with clear duration and lead time." },
+        { title: "End of tenancy specialists", description: "Collect deposit-clean requests without phone tag." },
+        { title: "Commercial quote follow-ups", description: "Send a branded booking link after a walkthrough." },
+      ],
+    },
+    faqs: [
+      {
+        q: "Can I embed the cleaning booking form on my own website?",
+        a: "Yes. TidyFlow provides iframe and script embed options, plus a public booking link. Branding and services stay under your control.",
+      },
+      {
+        q: "Do clients pay inside the booking widget?",
+        a: "The booking flow collects the request, service, and schedule details into TidyFlow. Payment and invoicing stay with your existing TidyFlow client invoice workflow (including QuickBooks or Xero sync when connected).",
+      },
+      {
+        q: "Can I customize colors and services?",
+        a: "Yes. Booking Studio supports logo, primary/accent/background/text colors, custom form fields, and a service catalog with durations.",
+      },
+      {
+        q: "Will bookings sync to Google Calendar immediately?",
+        a: "Client booking requests are managed in TidyFlow first. When a request becomes a scheduled job and Google Calendar is connected, that job can sync to your calendar.",
+      },
+    ],
+  },
+
+  "cleaning-team-chat": {
+    seoTitle: "Cleaning Team Chat — Group Messaging Per Job | TidyFlow",
+    seoDescription:
+      "Per-task group chat for cleaning teams: assigned cleaners and managers message in one thread with text, voice, unread badges, and job context — replace WhatsApp chaos.",
+    keywords:
+      "cleaning team chat, cleaner manager messaging, job chat for cleaning companies, field staff communication, cleaning ops messaging, task-based team chat, cleaning company internal chat, replace WhatsApp cleaning, TidyFlow",
+    eyebrow: "Cleaning team chat",
+    h1: "Group chat per cleaning task for cleaners and managers",
+    heroSubtitle:
+      "When five cleaners share a deep-clean job, they need one thread with the manager — not five WhatsApp groups. TidyFlow opens a group chat per task so messages, photos, and voice notes stay attached to that job.",
+    navLabel: "Team chat",
+    heroImage: {
+      src: "/images/task-group-chat-team.png",
+      alt: "TidyFlow group chat on desktop and mobile for a deep cleaning task with team messages, photo proof, and typing indicators",
+    },
+    problems: {
+      title: "WhatsApp mixes every site, shift, and manager reply",
+      items: [
+        "Access codes for Suite 402 disappear under unrelated weekend chatter.",
+        "New cleaners join mid-job and cannot see earlier instructions.",
+        "Managers cannot tell which property a voice note belongs to.",
+        "Photo follow-ups float in personal chats instead of the job record.",
+        "Multi-manager teams duplicate answers because nobody sees who already replied.",
+      ],
+    },
+    solution: {
+      title: "One chat thread per job — assignees + office staff",
+      paragraphs: [
+        "TidyFlow creates a task chat for assigned cleaners and company staff (owners, managers, company admins). Cleaners only see chats for jobs they are on; managers open an inbox of active jobs with unread counts and search.",
+        "Send text or voice messages with realtime delivery when online, plus push and in-app notifications when offline. Staff replies can mark cleaner questions as answered so other managers know the thread is handled. Clients never see task chat — it is internal operations messaging.",
+      ],
+    },
+    features: [
+      {
+        title: "Group chat per task",
+        description: "Everyone assigned to the job shares one thread with managers — ideal for multi-cleaner crews.",
+        benefit: "Context stays with the address, schedule, and checklist.",
+        linkHref: "/whats-new/task-chat",
+        linkLabel: "Task chat release notes",
+      },
+      {
+        title: "Text + voice notes",
+        description: "Type updates or send voice when gloves, noise, or wet hands make typing awkward.",
+        benefit: "Field teams communicate without leaving the job screen.",
+        linkHref: "/janitorial-software",
+        linkLabel: "Janitorial software",
+      },
+      {
+        title: "Inbox with unread badges",
+        description: "Managers scan active job chats, search threads, and deep-link to a task.",
+        benefit: "Fewer missed cleaner questions during peak hours.",
+        linkHref: "/cleaning-company-software",
+        linkLabel: "Cleaning company software",
+      },
+      {
+        title: "Replaces scattered WhatsApp groups",
+        description: "Keep access notes, checklist clarifications, and photo follow-ups on the job record.",
+        benefit: "New assignees inherit the conversation history for that clean.",
+        linkHref: "/blog/replace-whatsapp-cleaning-ops",
+        linkLabel: "Replace WhatsApp guide",
+      },
+    ],
+    howItWorks: {
+      title: "Assign → Chat opens → Message → Notify → Resolve",
+      steps: [
+        { title: "Assign cleaners", description: "Chat becomes available once the job has assignees." },
+        { title: "Open task chat", description: "Cleaners use the job chat; managers use the chat inbox." },
+        { title: "Coordinate live", description: "Share updates, photos context, and voice notes in the same thread." },
+        { title: "Stay notified", description: "Unread badges and push alerts catch messages when the app is closed." },
+        { title: "Keep history", description: "The conversation remains on the task for handovers and QA." },
+      ],
+    },
+    useCases: {
+      title: "When group chat per task matters",
+      items: [
+        { title: "Multi-cleaner commercial jobs", description: "Four cleaners + one manager coordinate rooms without group-chat noise." },
+        { title: "Night janitorial shifts", description: "Voice notes replace long typed messages in quiet buildings." },
+        { title: "Quality follow-ups", description: "Managers ask for a retake photo tied to the exact job." },
+        { title: "Handover between crews", description: "Next shift reads prior access notes on the same task." },
+      ],
+    },
+    faqs: [
+      {
+        q: "Is chat per job or company-wide?",
+        a: "Per job. Each task has its own thread for assignees and company chat staff — not a single company-wide free-for-all.",
+      },
+      {
+        q: "Can clients see the cleaning team chat?",
+        a: "No. Task chat is for cleaners and internal staff only.",
+      },
+      {
+        q: "Does chat support voice messages?",
+        a: "Yes. Cleaners and managers can send voice notes in addition to text.",
+      },
+      {
+        q: "How is this different from WhatsApp?",
+        a: "Messages stay attached to the job (property, assignees, status) with unread badges and manager inbox search — instead of mixing every site in personal chats.",
+      },
+    ],
+  },
 };

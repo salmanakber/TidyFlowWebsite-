@@ -15,7 +15,7 @@
  - Premium: https://app.tidyflowapp.com/subscribe/premium
 - [How it works](https://tidyflowapp.com/how-it-works): Sheet → field → payroll pipeline
 - [Personas](https://tidyflowapp.com/personas): Owners, managers, cleaners, clients
-- [Integrations](https://tidyflowapp.com/integrations): Google Sheets, QuickBooks Online, Google Maps
+- [Integrations](https://tidyflowapp.com/integrations): Google Sheets, QuickBooks Online, Google Calendar, Xero, Google Maps
 - [Contact](https://tidyflowapp.com/contact): Book a demo / start free trial
 - [Documentation](https://tidyflowapp.com/documentation): Interactive user guide + TidyBot (chat, QuickBooks, billing, Revenue AI included)
 - [Blog](https://tidyflowapp.com/blog): Cleaning operations articles
@@ -32,6 +32,8 @@
 - [Cleaning time tracking software](https://tidyflowapp.com/cleaning-time-tracking-software): GPS clock-in, geofencing, timesheets
 - [Offline cleaning software](https://tidyflowapp.com/offline-cleaning-software): Offline checklists, timer, photos, GPS queue
 - [Cleaning business software](https://tidyflowapp.com/cleaning-business-software): Grow from startup to multi-team operations
+- [Online cleaning booking](https://tidyflowapp.com/online-cleaning-booking): Branded booking embed for cleaning company websites
+- [Cleaning team chat](https://tidyflowapp.com/cleaning-team-chat): Group chat per job for cleaners and managers
 
 ## What's New feature pages
 - [Task chat](https://tidyflowapp.com/whats-new/task-chat): Per-job team messaging + voice notes

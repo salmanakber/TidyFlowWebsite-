@@ -26,7 +26,7 @@ const en = {
   syncLogManual: "Manual sync triggered at {time} — Updated {count} active properties",
   integPageBadge: "Continuous Synchronization",
   integPageTitle: "Unified Cloud Integration",
-  integPageSubtitle: "Connect Google Sheets, QuickBooks Online, and Google Maps — the tools cleaning companies already use every day.",
+  integPageSubtitle: "Connect Google Sheets, QuickBooks Online, Google Calendar, Xero, and Google Maps — the tools cleaning companies already use every day.",
   integPageSheetsTitle: "Two-Way Google Sheets Sync",
   integPageSheetsDesc:
     "Many professional cleaning operations run on customized spreadsheet rosters. TidyFlow respects this workflow. By connecting your master Sheet URL, our system automatically populates your app's property listings, checklists, and active tasks.",
@@ -48,7 +48,7 @@ const en = {
   featuresTabIntegrations: "API Integrations",
   featuresIntegTitle: "Enterprise API Integrations",
   featuresIntegDesc:
-    "Never restrict your data. TidyFlow connects with the foundational cloud tools your janitorial operations already run on, ensuring reliable data portability.",
+    "Never restrict your data. TidyFlow connects Google Sheets, QuickBooks Online, Google Calendar, Xero, and Google Maps so janitorial operations keep reliable data portability.",
   featuresIntegMaps: "Google Maps Platform",
   featuresIntegMapsDesc: "Powers property-boundary geofencing so clock-in and live on-site status are verified at the job address.",
   featuresIntegQbo: "QuickBooks Online",

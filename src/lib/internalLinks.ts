@@ -125,9 +125,14 @@ export const LINKS = {
     title: "Self-serve billing and plan changes",
   },
   onlineBooking: {
-    href: "/features",
-    anchor: "online booking for cleaning clients",
-    title: "Online booking — TidyFlow features",
+    href: "/online-cleaning-booking",
+    anchor: "online cleaning booking widget",
+    title: "Online cleaning booking — branded embed for your website",
+  },
+  cleaningTeamChat: {
+    href: "/cleaning-team-chat",
+    anchor: "cleaning team chat per job",
+    title: "Cleaning team chat — group messaging per task",
   },
   loneWorkerSos: {
     href: "/features",
@@ -197,6 +202,16 @@ export const SOLUTIONS_NAV: InternalLink[] = [
     href: LINKS.offlineCleaningSoftware.href,
     anchor: "Offline cleaning",
     title: LINKS.offlineCleaningSoftware.title,
+  },
+  {
+    href: LINKS.onlineBooking.href,
+    anchor: "Online booking",
+    title: LINKS.onlineBooking.title,
+  },
+  {
+    href: LINKS.cleaningTeamChat.href,
+    anchor: "Team chat",
+    title: LINKS.cleaningTeamChat.title,
   },
 ];
 
@@ -298,6 +313,19 @@ export const SOLUTION_RELATED: Record<string, InternalLink[]> = {
     LINKS.cleaningPayrollSoftware,
     LINKS.pricing,
   ],
+  "online-cleaning-booking": [
+    LINKS.cleaningCompanySoftware,
+    LINKS.cleaningTeamChat,
+    LINKS.cleaningSchedulingSoftware,
+    LINKS.pricing,
+  ],
+  "cleaning-team-chat": [
+    LINKS.whatsNewTaskChat,
+    LINKS.onlineBooking,
+    LINKS.janitorialSoftware,
+    LINKS.cleaningCompanySoftware,
+    LINKS.pricing,
+  ],
 };
 
 /** One contextual solution link for each /whats-new/* feature page. */
@@ -308,7 +336,7 @@ export const WHATS_NEW_SOLUTION_LINK: Record<string, InternalLink> = {
   "integrations-hub": LINKS.cleaningCompanySoftware,
   quickbooks: LINKS.cleaningPayrollSoftware,
   "self-serve-billing": LINKS.cleaningCompanySoftware,
-  "task-chat": LINKS.janitorialSoftware,
+  "task-chat": LINKS.cleaningTeamChat,
   "revenue-ai": LINKS.cleaningCompanySoftware,
   "plan-limits": LINKS.cleaningCompanySoftware,
   announcements: LINKS.cleaningCompanySoftware,
@@ -407,7 +435,7 @@ export const HOME_LINKS = {
   },
   payrollQuickbooks: LINKS.whatsNewQuickbooks,
   payrollRevenueAi: LINKS.whatsNewRevenueAi,
-  whatsappTaskChat: LINKS.whatsNewTaskChat,
+  whatsappTaskChat: LINKS.cleaningTeamChat,
   staleSpreadsheetScheduling: {
     href: LINKS.cleaningSchedulingSoftware.href,
     anchor: "cleaning scheduling software",

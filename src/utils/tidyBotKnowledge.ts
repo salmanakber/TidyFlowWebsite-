@@ -35,7 +35,9 @@ export const TIDYBOT_COMPANY_KNOWLEDGE = `
 **Finance:** plan subscriptions (self-serve plan change/cancel), plan usage meters, client invoicing, QuickBooks Online invoice sync, expense claims with receipts, multi-currency, Revenue dashboard + AI analysis.
 **AI (managers decide):** Cleaner recommendations, checklist suggestions, business insights / Revenue AI, photo quality flags, setup assistant. AI never auto-assigns.
 **Supplies:** Company supply catalog, per-job usage logging from field or office, low-stock awareness.
-**Integrations hub:** Google Sheets (two-way), QuickBooks Online, Google Maps/geofencing — connection status + activity in one screen.
+**Integrations hub:** Google Sheets (two-way), QuickBooks Online, Xero invoices, Google Calendar job sync, Google Maps/geofencing — connection status + activity in one screen.
+**Customer booking embed:** Branded public booking page / website iframe for services + calendar slots; requests land in TidyFlow.
+**Task group chat:** Per-job thread for assigned cleaners + managers (text/voice), not client-facing.
 **Platform:** Multi-tenant SaaS (data isolated per company), 11 languages, mobile + web, built-in onboarding tours, smart address autocomplete by company country.
 
 ## Languages supported
@@ -65,7 +67,9 @@ const TIDYBOT_WEBSITE_KNOWLEDGE = `
 - **/pricing** — live Startup / Standard / Premium plans + trial.
 - **/how-it-works** — spreadsheet → field → payroll pipeline.
 - **/personas** — owners, managers, cleaners, facility clients.
-- **/integrations** — Sheets, QuickBooks, Maps / Integrations hub.
+- **/integrations** — Sheets, QuickBooks, Xero, Google Calendar, Maps / Integrations hub.
+- **/online-cleaning-booking** — Branded website booking embed.
+- **/cleaning-team-chat** — Group chat per cleaning job.
 - **/contact** — book demo / 14-day free trial (no card required).
 - **/documentation** — interactive user guide + TidyBot.
 - **/blog** (+ individual posts) — cleaning ops education; QuickBooks invoice sync, rota & leave, verified payroll, Revenue AI, TidyFlow vs Jobber, replacing WhatsApp ops, and offline field apps for commercial cleaning.
