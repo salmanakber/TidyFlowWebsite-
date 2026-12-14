@@ -161,11 +161,11 @@ function HeroDispatchStage() {
   return (
     <div
       ref={stageRef}
-      className="hero-dispatch-stage relative mx-auto min-w-0 w-full max-w-[560px] lg:mx-0 lg:col-span-4 lg:max-w-none"
+      className="hero-dispatch-stage relative mx-auto min-w-0 w-full max-w-[640px] lg:mx-0 lg:max-w-none lg:scale-[1.06] lg:origin-center"
     >
       <div
         aria-hidden
-        className="hero-dispatch-glow pointer-events-none absolute left-1/2 top-1/2 h-[82%] w-[96%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(245,163,15,0.3),rgba(60,90,220,0.12)_58%,transparent_100%)] blur-[40px]"
+        className="hero-dispatch-glow pointer-events-none absolute left-1/2 top-1/2 h-[86%] w-[100%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(245,163,15,0.32),rgba(60,90,220,0.12)_58%,transparent_100%)] blur-[40px]"
       />
       <div className="hero-dispatch-float relative w-full">
         <Image
@@ -178,7 +178,7 @@ function HeroDispatchStage() {
           unoptimized
           fetchPriority="high"
           className="hero-dispatch-img relative z-10 h-auto w-full object-contain select-none"
-          sizes="(max-width: 1023px) 92vw, (max-width: 1280px) 40vw, 520px"
+          sizes="(max-width: 1023px) 94vw, (max-width: 1360px) 50vw, 680px"
         />
       </div>
     </div>
@@ -1313,9 +1313,9 @@ function HomePage({
 
       {/* SECTION 1: HERO + VIDEO — ~60% copy / ~40% graphic */}
       <div className="space-y-0 relative z-[1]">
-      <section className="relative mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-3 sm:pt-5 lg:pt-6 pb-6 lg:pb-10">
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-10 lg:gap-x-8 xl:gap-x-10">
-          <div className="relative z-10 flex flex-col justify-center space-y-4 text-left lg:col-span-6">
+      <section className="relative mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-8 pt-3 sm:pt-5 lg:pt-6 pb-6 lg:pb-10">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-x-8 xl:gap-x-10">
+          <div className="relative z-10 flex flex-col justify-center space-y-4 text-left">
             <div className="flex flex-wrap items-center gap-2">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-brand-amber/[0.08] text-brand-amber text-xs font-semibold rounded-full border border-brand-amber/40 backdrop-blur-sm">
                 <span className="w-1.5 h-1.5 rounded-full bg-brand-amber inline-block animate-pulse shadow-[0_0_0_0_rgba(245,163,15,0.6)]" />
