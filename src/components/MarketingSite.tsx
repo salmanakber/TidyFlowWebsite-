@@ -1322,7 +1322,7 @@ function HomePage({
                 width={2048}
                 height={1152}
                 priority
-                quality={96}
+                quality={95}
                 fetchPriority="high"
                 className="hero-dispatch-img relative z-10 h-auto w-full max-w-none object-contain select-none"
                 sizes="(max-width: 1023px) 96vw, (max-width: 1280px) 66vw, (max-width: 1536px) 900px, 1100px"

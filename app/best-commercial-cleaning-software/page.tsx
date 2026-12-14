@@ -23,8 +23,10 @@ const HERO_ALT =
   "Best commercial cleaning software in a modern office lobby: a janitorial crew with a floor scrubber and a supervisor on a tablet dispatch board for team scheduling, lobby disinfection, floor care, and live job progress";
 
 const CHECKLIST_IMG = "/images/commercial-cleaning-software-checklist.jpg";
+const CHECKLIST_WIDTH = 2048;
+const CHECKLIST_HEIGHT = 1142;
 const CHECKLIST_ALT =
-  "Commercial cleaning software evaluation checklist for smart scheduling, GPS clock-in, an offline field app, and AI photo verification";
+  "Evaluation checklist for commercial cleaning software: smart scheduling, GPS clock-in, offline field app, and AI photo verification";
 
 const DASHBOARD_IMG = "/images/tidyflow-cleaning-dispatch-dashboard.jpg";
 const DASHBOARD_ALT =
@@ -322,8 +324,8 @@ export default async function BestCommercialCleaningSoftwarePage(_props: PagePro
           <GuideFigure
             src={CHECKLIST_IMG}
             alt={CHECKLIST_ALT}
-            width={2688}
-            height={1512}
+            width={CHECKLIST_WIDTH}
+            height={CHECKLIST_HEIGHT}
             caption="A practical checklist for commercial cleaning software: scheduling, on-site clock-in, offline mobile work, and photo proof."
           />
         </div>
