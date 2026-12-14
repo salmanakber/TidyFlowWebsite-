@@ -1,12 +1,14 @@
 "use client";
 
+import { Fragment } from "react";
 import Link from "next/link";
-import { Crown, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { getAllPosts } from "../content/blogPosts";
 import { useSite } from "../context/SiteContext";
 import { getMarketingTranslation } from "../utils/marketingTranslations";
 import { SUBSCRIBE_BASE_URL } from "../config/appLinks";
 import { SITE_URL } from "../utils/seo";
+import { BlogTrialBanner, BlogTrialLink } from "./BlogTrialBanner";
 
 const DATE_LOCALES: Record<string, string> = {
   en: "en-US",
@@ -27,6 +29,7 @@ export default function BlogIndexView() {
   const mt = (key: string) => getMarketingTranslation(key, language);
   const posts = getAllPosts();
   const dateLocale = DATE_LOCALES[language] || "en-US";
+  const midAt = Math.ceil(posts.length / 2);
 
   const listSchema = {
     "@context": "https://schema.org",
@@ -80,10 +83,19 @@ export default function BlogIndexView() {
           <p className="text-sm leading-relaxed text-slate-300 sm:text-base">{mt("blogIndexSub")}</p>
         </header>
 
+        <BlogTrialBanner
+          variant="mid"
+          kicker={mt("blogCtaKicker")}
+          title={mt("blogCtaMidTitle")}
+          body={mt("blogCtaCompact")}
+        >
+          <BlogTrialLink href={SUBSCRIBE_BASE_URL}>{mt("blogCtaBtn")}</BlogTrialLink>
+        </BlogTrialBanner>
+
         <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
-          {posts.map((post) => (
+          {posts.map((post, index) => (
+            <Fragment key={post.slug}>
             <article
-              key={post.slug}
               className="flex flex-col rounded-2xl border border-slate-800 bg-slate-900/35 p-5 shadow-[0_18px_40px_-32px_rgba(0,0,0,0.8)] transition-colors hover:border-brand-amber/35 sm:p-6"
             >
               <p className="mb-2 text-[11px] text-slate-400 sm:text-xs">
@@ -117,30 +129,25 @@ export default function BlogIndexView() {
                 {mt("blogReadArticle")}
               </Link>
             </article>
+            {index + 1 === midAt && posts.length >= 4 ? (
+              <div className="sm:col-span-2 xl:col-span-3">
+                <BlogTrialBanner
+                  variant="mid"
+                  kicker={mt("blogCtaKicker")}
+                  title={mt("blogCtaMidTitle")}
+                  body={mt("blogCtaMidBody")}
+                >
+                  <BlogTrialLink href={SUBSCRIBE_BASE_URL}>{mt("blogCtaBtn")}</BlogTrialLink>
+                </BlogTrialBanner>
+              </div>
+            ) : null}
+            </Fragment>
           ))}
         </div>
 
-        <aside className="relative overflow-hidden rounded-3xl border border-brand-amber/35 bg-slate-900/70 p-6 shadow-[0_30px_80px_-42px_rgba(245,158,11,0.65)] sm:p-8">
-          <div aria-hidden className="pointer-events-none absolute -right-6 -top-8 text-brand-amber/15">
-            <Crown size={120} strokeWidth={1} />
-          </div>
-          <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
-              <h2 className="flex items-center gap-2 font-display text-lg font-bold text-white sm:text-xl">
-                <Crown size={20} className="shrink-0 text-brand-amber" aria-hidden />
-                {mt("ctaTitle")}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">{mt("ctaSub")}</p>
-            </div>
-            <a
-              href={SUBSCRIBE_BASE_URL}
-              className="inline-flex items-center justify-center gap-2 self-start rounded-xl bg-brand-amber px-5 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-brand-amber/90"
-            >
-              <Sparkles size={15} aria-hidden />
-              {mt("ctaTrialBtn")}
-            </a>
-          </div>
-        </aside>
+        <BlogTrialBanner variant="strong" title={mt("ctaTitle")} body={mt("ctaSub")}>
+          <BlogTrialLink href={SUBSCRIBE_BASE_URL}>{mt("blogCtaBtn")}</BlogTrialLink>
+        </BlogTrialBanner>
       </section>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listSchema) }} />

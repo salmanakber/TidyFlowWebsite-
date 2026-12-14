@@ -43,6 +43,12 @@ export const homeStripI18n: Record<string, Record<string, string>> = {
       "Practical articles on scheduling, workforce reliability, payroll quality, QuickBooks sync, and scaling your cleaning business with better operational systems.",
     blogReadArticle: "Read article →",
     blogEnglishNote: "This article is published in English.",
+    blogCtaKicker: "Free trial",
+    blogCtaCompact: "14-day free trial — dispatch, GPS clock-in, and photo proof in one place.",
+    blogCtaMidTitle: "Run this on a live crew",
+    blogCtaMidBody:
+      "Start a free trial and put scheduling, GPS clock-in, and client-ready photo proof on the jobs you already run.",
+    blogCtaBtn: "Start free trial",
   },
   pt: {
     reviewOnCapterra: "Capterra",
@@ -91,6 +97,12 @@ export const homeStripI18n: Record<string, Record<string, string>> = {
       "Artigos práticos sobre agendamento, fiabilidade da equipa, qualidade da folha, sincronização QuickBooks e crescimento da empresa de limpeza.",
     blogReadArticle: "Ler artigo →",
     blogEnglishNote: "Este artigo está publicado em inglês.",
+    blogCtaKicker: "Teste grátis",
+    blogCtaCompact: "Teste grátis de 14 dias — despacho, ponto GPS e prova fotográfica num só lugar.",
+    blogCtaMidTitle: "Leve isto para uma equipa real",
+    blogCtaMidBody:
+      "Comece um teste grátis e coloque agendamento, ponto GPS e prova fotográfica nos trabalhos que já faz.",
+    blogCtaBtn: "Começar teste grátis",
   },
   es: {
     reviewOnCapterra: "Capterra",
@@ -139,6 +151,12 @@ export const homeStripI18n: Record<string, Record<string, string>> = {
       "Artículos prácticos sobre programación, fiabilidad del equipo, calidad de nómina, sincronización QuickBooks y cómo escalar tu empresa de limpieza.",
     blogReadArticle: "Leer artículo →",
     blogEnglishNote: "Este artículo está publicado en inglés.",
+    blogCtaKicker: "Prueba gratis",
+    blogCtaCompact: "Prueba gratis de 14 días — despacho, fichaje GPS y prueba fotográfica en un solo lugar.",
+    blogCtaMidTitle: "Llévalo a un equipo real",
+    blogCtaMidBody:
+      "Empieza una prueba gratis y pon planificación, fichaje GPS y prueba fotográfica en los trabajos que ya haces.",
+    blogCtaBtn: "Empezar prueba gratis",
   },
   ar: {
     reviewOnCapterra: "Capterra",
@@ -187,6 +205,12 @@ export const homeStripI18n: Record<string, Record<string, string>> = {
       "مقالات عملية عن الجدولة وموثوقية الفريق وجودة الرواتب ومزامنة QuickBooks وتوسيع شركة التنظيف.",
     blogReadArticle: "اقرأ المقال ←",
     blogEnglishNote: "نُشر هذا المقال بالإنجليزية.",
+    blogCtaKicker: "تجربة مجانية",
+    blogCtaCompact: "تجربة مجانية 14 يومًا — توزيع المهام وتسجيل GPS وإثبات الصور في مكان واحد.",
+    blogCtaMidTitle: "جرّبه مع فريق ميداني حقيقي",
+    blogCtaMidBody:
+      "ابدأ تجربة مجانية وضع الجدولة وتسجيل GPS وإثبات الصور على الأعمال التي تديرها اليوم.",
+    blogCtaBtn: "ابدأ التجربة المجانية",
   },
   cn: {
     reviewOnCapterra: "Capterra",
@@ -234,6 +258,11 @@ export const homeStripI18n: Record<string, Record<string, string>> = {
     blogIndexSub: "排班、团队稳定性、工资质量、QuickBooks 同步，以及用更好的操作系统扩大保洁业务。",
     blogReadArticle: "阅读文章 →",
     blogEnglishNote: "本文以英文发布。",
+    blogCtaKicker: "免费试用",
+    blogCtaCompact: "14 天免费试用 — 调度、GPS 打卡和照片证明，集中在一处。",
+    blogCtaMidTitle: "放到真实班组里跑一周",
+    blogCtaMidBody: "开始免费试用，把排班、GPS 打卡和可交给客户的照片证明用到你正在做的工单上。",
+    blogCtaBtn: "开始免费试用",
   },
   fr: {
     reviewOnCapterra: "Capterra",
@@ -282,6 +311,12 @@ export const homeStripI18n: Record<string, Record<string, string>> = {
       "Articles pratiques sur la planification, la fiabilité des équipes, la paie, QuickBooks et la croissance de votre entreprise de nettoyage.",
     blogReadArticle: "Lire l'article →",
     blogEnglishNote: "Cet article est publié en anglais.",
+    blogCtaKicker: "Essai gratuit",
+    blogCtaCompact: "Essai gratuit 14 jours — dispatch, pointage GPS et preuves photo au même endroit.",
+    blogCtaMidTitle: "Passez-le sur une équipe réelle",
+    blogCtaMidBody:
+      "Démarrez un essai gratuit et mettez planification, pointage GPS et preuves photo sur les chantiers que vous gérez déjà.",
+    blogCtaBtn: "Démarrer l'essai gratuit",
   },
   de: {
     reviewOnCapterra: "Capterra",
@@ -330,6 +365,12 @@ export const homeStripI18n: Record<string, Record<string, string>> = {
       "Praxisartikel zu Planung, Teamzuverlässigkeit, Lohnqualität, QuickBooks-Sync und dem Skalieren Ihres Reinigungsbetriebs.",
     blogReadArticle: "Artikel lesen →",
     blogEnglishNote: "Dieser Artikel ist auf Englisch veröffentlicht.",
+    blogCtaKicker: "Kostenlos testen",
+    blogCtaCompact: "14 Tage kostenlos — Disposition, GPS-Stempelung und Fotobelege an einem Ort.",
+    blogCtaMidTitle: "Testen Sie es mit einem echten Team",
+    blogCtaMidBody:
+      "Starten Sie die kostenlose Testphase und nutzen Sie Planung, GPS-Stempelung und Fotobelege für die Aufträge, die Sie schon fahren.",
+    blogCtaBtn: "Kostenlos testen",
   },
   pl: {
     reviewOnCapterra: "Capterra",
@@ -378,6 +419,12 @@ export const homeStripI18n: Record<string, Record<string, string>> = {
       "Praktyczne artykuły o grafiku, niezawodności zespołu, jakości płac, QuickBooks i skalowaniu firmy sprzątającej.",
     blogReadArticle: "Czytaj artykuł →",
     blogEnglishNote: "Ten artykuł jest opublikowany po angielsku.",
+    blogCtaKicker: "Darmowy okres",
+    blogCtaCompact: "14 dni za darmo — dyspozytornia, odbicie GPS i dowód zdjęciowy w jednym miejscu.",
+    blogCtaMidTitle: "Sprawdź to na prawdziwej ekipie",
+    blogCtaMidBody:
+      "Zacznij darmowy okres próbny i ustaw grafik, odbicie GPS oraz dowód zdjęciowy na zleceniach, które już realizujesz.",
+    blogCtaBtn: "Rozpocznij darmowy okres",
   },
   no: {
     reviewOnCapterra: "Capterra",
@@ -426,6 +473,12 @@ export const homeStripI18n: Record<string, Record<string, string>> = {
       "Praktiske artikler om planlegging, teamstabilitet, lønnskvalitet, QuickBooks og vekst i rengjøringsbedriften.",
     blogReadArticle: "Les artikkel →",
     blogEnglishNote: "Denne artikkelen er publisert på engelsk.",
+    blogCtaKicker: "Gratis prøve",
+    blogCtaCompact: "14 dager gratis — disponering, GPS-stempling og fotobevis på ett sted.",
+    blogCtaMidTitle: "Kjør det på et ekte lag",
+    blogCtaMidBody:
+      "Start en gratis prøveperiode og ta planlegging, GPS-stempling og fotobevis inn i jobbene du allerede kjører.",
+    blogCtaBtn: "Start gratis prøveperiode",
   },
   sv: {
     reviewOnCapterra: "Capterra",
@@ -474,6 +527,12 @@ export const homeStripI18n: Record<string, Record<string, string>> = {
       "Praktiska artiklar om schemaläggning, teamstabilitet, lön, QuickBooks och att skala städföretaget.",
     blogReadArticle: "Läs artikel →",
     blogEnglishNote: "Den här artikeln är publicerad på engelska.",
+    blogCtaKicker: "Gratis test",
+    blogCtaCompact: "14 dagar gratis — dispatch, GPS-instämpling och fotobevis på ett ställe.",
+    blogCtaMidTitle: "Kör det på ett riktigt lag",
+    blogCtaMidBody:
+      "Starta en gratis testperiod och lägg schema, GPS-instämpling och fotobevis på jobben du redan kör.",
+    blogCtaBtn: "Starta gratis test",
   },
   it: {
     reviewOnCapterra: "Capterra",
@@ -522,5 +581,11 @@ export const homeStripI18n: Record<string, Record<string, string>> = {
       "Articoli pratici su pianificazione, affidabilità del team, buste paga, QuickBooks e crescita dell'impresa di pulizie.",
     blogReadArticle: "Leggi l'articolo →",
     blogEnglishNote: "Questo articolo è pubblicato in inglese.",
+    blogCtaKicker: "Prova gratuita",
+    blogCtaCompact: "Prova gratuita 14 giorni — dispatch, timbratura GPS e prove foto in un unico posto.",
+    blogCtaMidTitle: "Provalo su una squadra vera",
+    blogCtaMidBody:
+      "Inizia la prova gratuita e porta pianificazione, timbratura GPS e prove foto sui lavori che gestisci già.",
+    blogCtaBtn: "Inizia la prova gratuita",
   },
 };

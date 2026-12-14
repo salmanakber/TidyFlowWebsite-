@@ -689,6 +689,68 @@ html.light-mode .promo-visual:hover .promo-visual__img,
   }
 }
 
+/* Homepage dispatch hero — whole graphic drifts; glow lags so cards feel lifted */
+@keyframes hero-dispatch-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes hero-dispatch-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate3d(-50%, -46%, 0) scale(0.96);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate3d(-50%, -54%, 0) scale(1.06);
+  }
+}
+
+.hero-dispatch-float {
+  animation: hero-dispatch-float 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-dispatch-glow {
+  animation: hero-dispatch-glow 7.5s ease-in-out infinite;
+}
+
+.hero-dispatch-img {
+  filter:
+    drop-shadow(0 28px 56px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 0 48px rgba(245, 158, 11, 0.12));
+  transform-origin: center center;
+}
+
+@media (min-width: 1024px) {
+  .hero-dispatch-img {
+    /* Slight scale so floating glass cards read large on desktop */
+    transform: scale(1.06);
+  }
+
+  .hero-dispatch-float {
+    margin-right: -2%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-dispatch-float,
+  .hero-dispatch-glow {
+    animation: none;
+  }
+
+  .hero-dispatch-glow {
+    opacity: 0.7;
+    transform: translate3d(-50%, -50%, 0);
+  }
+}
+
 /* ==========================================================================
    App Store / Play Store badges — theme-aware (light + dark)
    ========================================================================== */

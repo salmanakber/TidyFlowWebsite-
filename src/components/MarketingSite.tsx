@@ -1232,48 +1232,47 @@ function HomePage({
     <div className="space-y-40 pb-32 relative z-[1]">
       <HeroScrollBackdrop />
 
-      {/* SECTION 1: HERO + FULL-BLEED VIDEO */}
+      {/* SECTION 1: HERO + VIDEO */}
       <div className="space-y-0 relative z-[1]">
-      {/* SECTION 1: HERO */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 lg:pt-6 pb-8 lg:pb-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-start">
-          <div className="lg:col-span-6 space-y-5 text-left relative z-10">
-            <div className="flex flex-col gap-2">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-brand-amber/10 text-brand-amber text-xs font-semibold rounded-full border border-brand-amber/20 self-start backdrop-blur-sm">
-                <span className="w-1.5 h-1.5 rounded-full bg-brand-amber inline-block animate-pulse"></span>
+      <section className="relative mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8 pt-2 sm:pt-3 lg:pt-4 pb-4 lg:pb-6">
+        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-x-4 xl:gap-x-6">
+          <div className="relative z-10 space-y-3 text-left lg:col-span-4 xl:col-span-4">
+            <div className="flex flex-col gap-1.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-brand-amber/10 text-brand-amber text-[11px] font-semibold rounded-full border border-brand-amber/20 self-start backdrop-blur-sm">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-amber inline-block animate-pulse" />
                 {getTranslation("heroBadge", language)}
               </div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-500/10 text-blue-400 text-[10px] font-mono font-bold rounded-lg border border-blue-500/20 self-start">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-blue-500/10 text-blue-400/90 text-[10px] font-mono font-bold rounded-md border border-blue-500/20 self-start">
                 ✨ {getTranslation("langSupported", language)}
               </div>
             </div>
 
-            <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-[1.12] text-slate-100 tracking-tight">
+            <h1 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-[1.85rem] xl:text-3xl leading-[1.2] text-slate-200 tracking-tight">
               {getTranslation("heroTitle", language)}
             </h1>
 
-            <p className="text-slate-400 text-sm sm:text-base leading-relaxed max-w-xl">
+            <p className="text-slate-500 text-[13px] sm:text-sm leading-relaxed max-w-md">
               <LinkedPhrases text={getTranslation("heroSub", language)} links={HERO_SUB_LINKS} />
             </p>
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2.5 pt-0.5">
               <a
                 href={SUBSCRIBE_BASE_URL}
-                className="px-8 py-4.5 bg-brand-amber hover:bg-brand-amber/90 active:scale-[0.98] text-slate-950 font-bold rounded-xl text-sm transition-all shadow-lg shadow-brand-amber/15 hover:shadow-brand-amber/25 cursor-pointer flex items-center gap-2 group"
+                className="px-5 py-2.5 bg-brand-amber hover:bg-brand-amber/90 active:scale-[0.98] text-slate-950 font-bold rounded-xl text-[13px] transition-all shadow-lg shadow-brand-amber/15 hover:shadow-brand-amber/25 cursor-pointer flex items-center gap-2 group"
               >
                 {getTranslation("startTrial", language)}
-                <ArrowRight size={16} className="transform group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight size={14} className="transform group-hover:translate-x-0.5 transition-transform" />
               </a>
 
               <Link
                 href="/documentation"
-                className="px-8 py-4.5 bg-slate-900 border border-slate-800 hover:border-slate-700 hover:bg-slate-850 active:scale-[0.98] text-slate-200 font-semibold rounded-xl text-sm transition-all cursor-pointer flex items-center gap-2"
+                className="px-5 py-2.5 bg-slate-900/80 border border-slate-800 hover:border-slate-700 text-slate-300 font-semibold rounded-xl text-[13px] transition-all cursor-pointer flex items-center gap-2"
               >
                 {getTranslation("userDocs", language)}
               </Link>
             </div>
 
-            <p className="text-xs text-slate-500 font-medium">
+            <p className="text-[11px] text-slate-600 font-medium">
               <LinkedPhrase
                 text={getTranslation("heroTrialNote", language)}
                 phrase="plans from $29/mo"
@@ -1284,46 +1283,49 @@ function HomePage({
 
             <AppDownloadButtons language={language} />
 
-            <div className="grid grid-cols-2 gap-x-6 gap-y-3 border-t border-slate-900 pt-5 text-xs text-slate-400">
-              <div className="flex items-center gap-2.5">
-                <CheckCircle size={15} className="text-brand-amber shrink-0" />
+            <div className="grid grid-cols-2 gap-x-4 gap-y-2 border-t border-slate-900/80 pt-3 text-[11px] text-slate-500">
+              <div className="flex items-center gap-2">
+                <CheckCircle size={13} className="text-brand-amber shrink-0" />
                 <span>{getTranslation("badgeOffline", language)}</span>
               </div>
-              <div className="flex items-center gap-2.5">
-                <CheckCircle size={15} className="text-brand-amber shrink-0" />
+              <div className="flex items-center gap-2">
+                <CheckCircle size={13} className="text-brand-amber shrink-0" />
                 <span>{getTranslation("badgeSync", language)}</span>
               </div>
-              <div className="flex items-center gap-2.5">
-                <CheckCircle size={15} className="text-brand-amber shrink-0" />
+              <div className="flex items-center gap-2">
+                <CheckCircle size={13} className="text-brand-amber shrink-0" />
                 <span>{getTranslation("badgeGPS", language)}</span>
               </div>
-              <div className="flex items-center gap-2.5">
-                <CheckCircle size={15} className="text-brand-amber shrink-0" />
+              <div className="flex items-center gap-2">
+                <CheckCircle size={13} className="text-brand-amber shrink-0" />
                 <Link href={LINKS.features.href} title={LINKS.features.title} className={HOME_INLINE_LINK_CLASS}>
                   {getTranslation("badgeSOS", language)}
                 </Link>
               </div>
             </div>
 
-            <div className="pt-2 border-t border-slate-900">
+            <div className="pt-1.5 border-t border-slate-900/80">
               <LocalReviewBadges language={language} />
             </div>
           </div>
 
-          {/* Hero product graphic — dispatch, GPS clock-in, and photo verification */}
-          <div className="lg:col-span-6 flex justify-center items-center relative">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-brand-amber/10 via-transparent to-transparent opacity-60 blur-3xl pointer-events-none" />
-            <div className="relative w-full max-w-[520px] lg:max-w-none">
+          {/* Dispatch composition — large, animated, glass-card graphic */}
+          <div className="relative min-w-0 w-full lg:col-span-8 xl:col-span-8 lg:-mr-2 xl:-mr-4">
+            <div
+              aria-hidden
+              className="hero-dispatch-glow pointer-events-none absolute left-1/2 top-[48%] h-[85%] w-[95%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(245,158,11,0.38)_0%,rgba(56,189,248,0.14)_34%,rgba(2,6,23,0.15)_58%,transparent_74%)] blur-3xl"
+            />
+            <div className="hero-dispatch-float relative w-full">
               <Image
                 src="/images/tidyflow-dispatch-hero.webp"
-                alt="TidyFlow dispatch dashboard for commercial cleaning teams, with a live route map, GPS clock-in, AI photo verification, fleet analytics, and crew status"
-                width={1024}
-                height={576}
+                alt="TidyFlow commercial cleaning dispatch dashboard with floating fleet analytics, AI photo verification, GPS clock-in, live team status, Active Dispatch, TidyFlow AI, and Auto-Route Optimized callouts"
+                width={2048}
+                height={1152}
                 priority
-                quality={85}
+                quality={96}
                 fetchPriority="high"
-                className="w-full h-auto object-contain drop-shadow-[0_22px_48px_rgba(0,0,0,0.4)]"
-                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 80vw, 560px"
+                className="hero-dispatch-img relative z-10 h-auto w-full max-w-none object-contain select-none"
+                sizes="(max-width: 1023px) 96vw, (max-width: 1280px) 66vw, (max-width: 1536px) 900px, 1100px"
               />
             </div>
           </div>

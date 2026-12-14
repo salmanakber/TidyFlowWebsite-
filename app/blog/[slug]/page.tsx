@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { Crown, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { BLOG_SLUG_REDIRECTS, getAllPosts, getPostBySlug } from "@/src/content/blogPosts";
 import { SITE_URL, buildCustomPageMetadata, OG_IMAGE, resolveSeoLanguage } from "@/src/utils/seo";
 import { BlogArticleNav } from "@/src/components/BlogArticleNav";
 import { BlogRichText } from "@/src/components/BlogRichText";
+import { BlogTrialBanner, BlogTrialLink } from "@/src/components/BlogTrialBanner";
 import { SUBSCRIBE_BASE_URL } from "@/src/config/appLinks";
 
 type BlogPageProps = {
@@ -75,6 +77,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
   const related = getAllPosts()
     .filter((p) => p.slug !== post.slug)
     .slice(0, 3);
+  const midIndex = Math.ceil(post.sections.length / 2) - 1;
 
   const cta = post.cta || {
     title: "Want this in your operation?",
@@ -161,18 +164,40 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
           <p className="text-base leading-relaxed text-slate-300 sm:text-lg">{post.excerpt}</p>
         </header>
 
+        <BlogTrialBanner
+          variant="mid"
+          className="mt-8 max-w-4xl"
+          kicker="Free trial"
+          title="Start free trial — 14 days"
+          body="Dispatch, GPS clock-in, and photo proof in one place. No credit card required to evaluate."
+        >
+          <BlogTrialLink href={SUBSCRIBE_BASE_URL}>Start free trial</BlogTrialLink>
+        </BlogTrialBanner>
+
         <div className="mt-10 max-w-4xl space-y-10 sm:mt-12 sm:space-y-12">
-          {post.sections.map((section) => (
-            <section key={section.heading} className="space-y-4">
-              <h2 className="font-display text-xl font-bold tracking-tight text-white sm:text-2xl">{section.heading}</h2>
-              {section.paragraphs.map((paragraph) => (
-                <BlogRichText
-                  key={paragraph.slice(0, 48)}
-                  text={paragraph}
-                  className="text-[15px] leading-8 text-slate-300 sm:text-base"
-                />
-              ))}
-            </section>
+          {post.sections.map((section, index) => (
+            <Fragment key={section.heading}>
+              <section className="space-y-4">
+                <h2 className="font-display text-xl font-bold tracking-tight text-white sm:text-2xl">{section.heading}</h2>
+                {section.paragraphs.map((paragraph) => (
+                  <BlogRichText
+                    key={paragraph.slice(0, 48)}
+                    text={paragraph}
+                    className="text-[15px] leading-8 text-slate-300 sm:text-base"
+                  />
+                ))}
+              </section>
+              {index === midIndex && post.sections.length >= 2 ? (
+                <BlogTrialBanner
+                  variant="compact"
+                  body="Still reading? Spin up a free trial and test this workflow on a live crew today."
+                >
+                  <BlogTrialLink href={SUBSCRIBE_BASE_URL} size="sm">
+                    Start free trial
+                  </BlogTrialLink>
+                </BlogTrialBanner>
+              ) : null}
+            </Fragment>
           ))}
         </div>
 
@@ -199,45 +224,32 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
           </nav>
         )}
 
-        <aside className="relative mt-12 overflow-hidden rounded-3xl border border-brand-amber/35 bg-slate-900/70 p-6 shadow-[0_30px_80px_-42px_rgba(245,158,11,0.65)] sm:mt-14 sm:p-8">
-          <div aria-hidden className="pointer-events-none absolute -right-6 -top-8 text-brand-amber/15">
-            <Crown size={120} strokeWidth={1} />
-          </div>
-          <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
-              <h2 className="flex items-center gap-2 font-display text-lg font-bold text-white sm:text-xl">
-                <Sparkles size={18} className="shrink-0 text-brand-amber" aria-hidden />
-                {cta.title}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">{cta.body}</p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Link
-                href={cta.primaryHref}
-                className="inline-flex items-center gap-2 rounded-xl bg-brand-amber px-5 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-brand-amber/90"
-              >
-                <Sparkles size={15} aria-hidden />
-                {cta.primaryLabel}
-              </Link>
-              {cta.primaryLabel !== "Start free trial" && (
-                <a
-                  href={SUBSCRIBE_BASE_URL}
-                  className="inline-flex items-center rounded-xl border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-brand-amber/50"
-                >
-                  Start free trial
-                </a>
-              )}
-              {cta.secondaryHref && cta.secondaryLabel && (
-                <Link
-                  href={cta.secondaryHref}
-                  className="inline-flex items-center rounded-xl border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-brand-amber/50"
-                >
-                  {cta.secondaryLabel}
-                </Link>
-              )}
-            </div>
-          </div>
-        </aside>
+        <BlogTrialBanner variant="strong" className="mt-12 sm:mt-14" title={cta.title} body={cta.body}>
+          {cta.primaryLabel === "Start free trial" ? (
+            <BlogTrialLink href={SUBSCRIBE_BASE_URL}>{cta.primaryLabel}</BlogTrialLink>
+          ) : (
+            <Link
+              href={cta.primaryHref}
+              className="inline-flex items-center gap-2 self-start rounded-xl bg-brand-amber px-5 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-brand-amber/90"
+            >
+              <Sparkles size={15} aria-hidden />
+              {cta.primaryLabel}
+            </Link>
+          )}
+          {cta.primaryLabel !== "Start free trial" && (
+            <BlogTrialLink href={SUBSCRIBE_BASE_URL} tone="outline">
+              Start free trial
+            </BlogTrialLink>
+          )}
+          {cta.secondaryHref && cta.secondaryLabel && (
+            <Link
+              href={cta.secondaryHref}
+              className="inline-flex items-center self-start rounded-xl border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-brand-amber/50"
+            >
+              {cta.secondaryLabel}
+            </Link>
+          )}
+        </BlogTrialBanner>
 
         {related.length > 0 && (
           <section className="mt-12 border-t border-slate-800 pt-8 sm:mt-14">
