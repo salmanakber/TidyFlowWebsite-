@@ -197,8 +197,28 @@ function PhoneFrame({ children }: PhoneFrameProps) {
   );
 }
 
-function AppDownloadButtons({ language, layout = "row" }: { language: string; layout?: "row" | "stack" }) {
-  return <AppStoreButtons language={language} layout={layout} showNote size="md" />;
+function AppDownloadButtons({
+  language,
+  layout = "row",
+  size = "md",
+  showNote = true,
+  className = "",
+}: {
+  language: string;
+  layout?: "row" | "stack";
+  size?: "sm" | "md";
+  showNote?: boolean;
+  className?: string;
+}) {
+  return (
+    <AppStoreButtons
+      language={language}
+      layout={layout}
+      showNote={showNote}
+      size={size}
+      className={className}
+    />
+  );
 }
 
 // ==========================================
@@ -210,33 +230,31 @@ function LocalReviewBadges({ language }: { language: string }) {
   const operators = formatMarketingTranslation("trustedOperators", language);
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap gap-3 items-center">
-        <div className="flex items-center gap-2.5 bg-slate-900/50 border border-slate-800 px-5 py-3 rounded-2xl backdrop-blur-sm">
+    <div className="space-y-2.5 max-w-md">
+      <div className="flex flex-wrap gap-2 items-center">
+        <div className="flex items-center gap-1.5 bg-slate-900/50 border border-slate-800 px-3 py-1.5 rounded-lg backdrop-blur-sm">
           <div className="flex text-brand-amber gap-0.5" aria-hidden>
             {[...Array(5)].map((_, i) => (
-              <Star key={i} size={15} fill="currentColor" className="stroke-none" />
+              <Star key={i} size={11} fill="currentColor" className="stroke-none" />
             ))}
           </div>
-          <div className="text-sm text-slate-300 font-medium">
-            <span className="text-white font-bold">{mt("reviewOnCapterra")}</span>
-          </div>
+          <span className="text-[11px] text-slate-300 font-medium">
+            <span className="text-white font-semibold">{mt("reviewOnCapterra")}</span>
+          </span>
         </div>
-        <div className="flex items-center gap-2.5 bg-slate-900/50 border border-slate-800 px-5 py-3 rounded-2xl backdrop-blur-sm">
+        <div className="flex items-center gap-1.5 bg-slate-900/50 border border-slate-800 px-3 py-1.5 rounded-lg backdrop-blur-sm">
           <div className="flex text-brand-amber gap-0.5" aria-hidden>
             {[...Array(5)].map((_, i) => (
-              <Star key={i} size={15} fill="currentColor" className="stroke-none" />
+              <Star key={i} size={11} fill="currentColor" className="stroke-none" />
             ))}
           </div>
-          <div className="text-sm text-slate-300 font-medium">
-            <span className="text-white font-bold">{mt("reviewOnG2")}</span>
-          </div>
+          <span className="text-[11px] text-slate-300 font-medium">
+            <span className="text-white font-semibold">{mt("reviewOnG2")}</span>
+          </span>
         </div>
       </div>
 
-      <p className="text-sm text-slate-300 leading-snug bg-slate-900/40 p-3 rounded-xl border border-slate-800 max-w-md">
-        {operators}
-      </p>
+      <p className="text-[11px] text-slate-400 leading-snug">{operators}</p>
     </div>
   );
 }
@@ -1232,47 +1250,47 @@ function HomePage({
     <div className="space-y-40 pb-32 relative z-[1]">
       <HeroScrollBackdrop />
 
-      {/* SECTION 1: HERO + VIDEO */}
+      {/* SECTION 1: HERO + VIDEO — ~60% copy / ~40% graphic, vertically centered */}
       <div className="space-y-0 relative z-[1]">
-      <section className="relative mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8 pt-2 sm:pt-3 lg:pt-4 pb-4 lg:pb-6">
-        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-x-4 xl:gap-x-6">
-          <div className="relative z-10 space-y-3 text-left lg:col-span-4 xl:col-span-4">
-            <div className="flex flex-col gap-1.5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-brand-amber/10 text-brand-amber text-[11px] font-semibold rounded-full border border-brand-amber/20 self-start backdrop-blur-sm">
+      <section className="relative mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-3 sm:pt-5 lg:pt-6 pb-5 lg:pb-8">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-10 lg:gap-x-8 xl:gap-x-10">
+          <div className="relative z-10 flex flex-col justify-center space-y-3.5 text-left lg:col-span-6">
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-brand-amber/10 text-brand-amber text-[11px] font-semibold rounded-full border border-brand-amber/20 backdrop-blur-sm">
                 <span className="w-1.5 h-1.5 rounded-full bg-brand-amber inline-block animate-pulse" />
                 {getTranslation("heroBadge", language)}
               </div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-blue-500/10 text-blue-400/90 text-[10px] font-mono font-bold rounded-md border border-blue-500/20 self-start">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-blue-500/10 text-blue-400/90 text-[10px] font-mono font-bold rounded-md border border-blue-500/20">
                 ✨ {getTranslation("langSupported", language)}
               </div>
             </div>
 
-            <h1 className="font-display font-extrabold text-2xl sm:text-3xl lg:text-[1.85rem] xl:text-3xl leading-[1.2] text-slate-200 tracking-tight">
+            <h1 className="font-display font-extrabold text-[1.65rem] sm:text-3xl lg:text-[2rem] xl:text-[2.15rem] leading-[1.18] text-slate-100 tracking-tight max-w-xl">
               {getTranslation("heroTitle", language)}
             </h1>
 
-            <p className="text-slate-500 text-[13px] sm:text-sm leading-relaxed max-w-md">
+            <p className="text-slate-400 text-sm sm:text-[15px] leading-relaxed max-w-xl">
               <LinkedPhrases text={getTranslation("heroSub", language)} links={HERO_SUB_LINKS} />
             </p>
 
             <div className="flex flex-wrap gap-2.5 pt-0.5">
               <a
                 href={SUBSCRIBE_BASE_URL}
-                className="px-5 py-2.5 bg-brand-amber hover:bg-brand-amber/90 active:scale-[0.98] text-slate-950 font-bold rounded-xl text-[13px] transition-all shadow-lg shadow-brand-amber/15 hover:shadow-brand-amber/25 cursor-pointer flex items-center gap-2 group"
+                className="px-5 py-2.5 bg-brand-amber hover:bg-brand-amber/90 active:scale-[0.98] text-slate-950 font-bold rounded-xl text-sm transition-all shadow-lg shadow-brand-amber/15 hover:shadow-brand-amber/25 cursor-pointer flex items-center gap-2 group"
               >
                 {getTranslation("startTrial", language)}
-                <ArrowRight size={14} className="transform group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight size={15} className="transform group-hover:translate-x-0.5 transition-transform" />
               </a>
 
               <Link
                 href="/documentation"
-                className="px-5 py-2.5 bg-slate-900/80 border border-slate-800 hover:border-slate-700 text-slate-300 font-semibold rounded-xl text-[13px] transition-all cursor-pointer flex items-center gap-2"
+                className="px-5 py-2.5 bg-slate-900/80 border border-slate-800 hover:border-slate-700 text-slate-300 font-semibold rounded-xl text-sm transition-all cursor-pointer flex items-center gap-2"
               >
                 {getTranslation("userDocs", language)}
               </Link>
             </div>
 
-            <p className="text-[11px] text-slate-600 font-medium">
+            <p className="text-[11px] text-slate-500 font-medium">
               <LinkedPhrase
                 text={getTranslation("heroTrialNote", language)}
                 phrase="plans from $29/mo"
@@ -1281,39 +1299,44 @@ function HomePage({
               />
             </p>
 
-            <AppDownloadButtons language={language} />
+            <AppDownloadButtons
+              language={language}
+              size="sm"
+              showNote
+              className="!gap-2 max-w-md [&_a]:!rounded-lg [&_a]:!gap-2"
+            />
 
-            <div className="grid grid-cols-2 gap-x-4 gap-y-2 border-t border-slate-900/80 pt-3 text-[11px] text-slate-500">
+            <div className="grid grid-cols-2 gap-x-5 gap-y-2 border-t border-slate-900/80 pt-3 text-xs text-slate-400 max-w-md">
               <div className="flex items-center gap-2">
-                <CheckCircle size={13} className="text-brand-amber shrink-0" />
+                <CheckCircle size={14} className="text-brand-amber shrink-0" />
                 <span>{getTranslation("badgeOffline", language)}</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle size={13} className="text-brand-amber shrink-0" />
+                <CheckCircle size={14} className="text-brand-amber shrink-0" />
                 <span>{getTranslation("badgeSync", language)}</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle size={13} className="text-brand-amber shrink-0" />
+                <CheckCircle size={14} className="text-brand-amber shrink-0" />
                 <span>{getTranslation("badgeGPS", language)}</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle size={13} className="text-brand-amber shrink-0" />
+                <CheckCircle size={14} className="text-brand-amber shrink-0" />
                 <Link href={LINKS.features.href} title={LINKS.features.title} className={HOME_INLINE_LINK_CLASS}>
                   {getTranslation("badgeSOS", language)}
                 </Link>
               </div>
             </div>
 
-            <div className="pt-1.5 border-t border-slate-900/80">
+            <div className="pt-1">
               <LocalReviewBadges language={language} />
             </div>
           </div>
 
-          {/* Dispatch composition — large, animated, glass-card graphic */}
-          <div className="relative min-w-0 w-full lg:col-span-8 xl:col-span-8 lg:-mr-2 xl:-mr-4">
+          {/* Dispatch graphic — ~40% column, optically centered with copy */}
+          <div className="relative mx-auto min-w-0 w-full max-w-[520px] lg:mx-0 lg:col-span-4 lg:max-w-none">
             <div
               aria-hidden
-              className="hero-dispatch-glow pointer-events-none absolute left-1/2 top-[48%] h-[85%] w-[95%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(245,158,11,0.38)_0%,rgba(56,189,248,0.14)_34%,rgba(2,6,23,0.15)_58%,transparent_74%)] blur-3xl"
+              className="hero-dispatch-glow pointer-events-none absolute left-1/2 top-1/2 h-[78%] w-[92%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(245,158,11,0.34)_0%,rgba(56,189,248,0.12)_38%,transparent_72%)] blur-3xl"
             />
             <div className="hero-dispatch-float relative w-full">
               <Image
@@ -1324,8 +1347,8 @@ function HomePage({
                 priority
                 quality={95}
                 fetchPriority="high"
-                className="hero-dispatch-img relative z-10 h-auto w-full max-w-none object-contain select-none"
-                sizes="(max-width: 1023px) 96vw, (max-width: 1280px) 66vw, (max-width: 1536px) 900px, 1100px"
+                className="hero-dispatch-img relative z-10 h-auto w-full object-contain select-none"
+                sizes="(max-width: 1023px) 92vw, (max-width: 1280px) 38vw, 480px"
               />
             </div>
           </div>

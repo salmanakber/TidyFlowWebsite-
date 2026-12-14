@@ -22,7 +22,7 @@ const HERO_HEIGHT = 1512;
 const HERO_ALT =
   "Best commercial cleaning software in a modern office lobby: a janitorial crew with a floor scrubber and a supervisor on a tablet dispatch board for team scheduling, lobby disinfection, floor care, and live job progress";
 
-const CHECKLIST_IMG = "/images/commercial-cleaning-software-checklist.jpg";
+const CHECKLIST_IMG = "/images/commercial-cleaning-software-evaluation-checklist.jpg";
 const CHECKLIST_WIDTH = 2048;
 const CHECKLIST_HEIGHT = 1142;
 const CHECKLIST_ALT =

@@ -723,20 +723,9 @@ html.light-mode .promo-visual:hover .promo-visual__img,
 
 .hero-dispatch-img {
   filter:
-    drop-shadow(0 28px 56px rgba(0, 0, 0, 0.55))
-    drop-shadow(0 0 48px rgba(245, 158, 11, 0.12));
+    drop-shadow(0 22px 44px rgba(0, 0, 0, 0.5))
+    drop-shadow(0 0 36px rgba(245, 158, 11, 0.1));
   transform-origin: center center;
-}
-
-@media (min-width: 1024px) {
-  .hero-dispatch-img {
-    /* Slight scale so floating glass cards read large on desktop */
-    transform: scale(1.06);
-  }
-
-  .hero-dispatch-float {
-    margin-right: -2%;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
