@@ -65,7 +65,7 @@ export default function BlogIndexView() {
   };
 
   return (
-    <div className="relative isolate min-h-screen overflow-hidden bg-[#060a1b] pt-20 text-slate-100 sm:pt-24 pb-16 sm:pb-20">
+    <div className="relative isolate min-h-screen overflow-hidden bg-slate-950 pt-20 text-slate-100 sm:pt-24 pb-16 sm:pb-20">
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute -top-28 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-brand-amber/10 blur-3xl" />
         <div className="absolute top-[46%] -right-16 h-72 w-72 rounded-full bg-sky-500/[0.06] blur-3xl" />

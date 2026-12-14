@@ -775,10 +775,8 @@ html.light-mode .promo-visual:hover .promo-visual__img,
   }
 }
 
-/* Display titles + amber emphasis gradient (Claude hero direction) */
-html:not(.light-mode) :where(h1, h2).font-display:not(.title-split),
+/* Display titles + amber emphasis — DARK ONLY (never system-light) */
 .dark-mode :where(h1, h2).font-display:not(.title-split),
-html:not(.light-mode) .title-wash,
 .dark-mode .title-wash {
   letter-spacing: -0.03em;
   background-image: linear-gradient(100deg, #ffffff 8%, #ffe0a0 58%, #f5a30f 100%);
@@ -788,7 +786,6 @@ html:not(.light-mode) .title-wash,
   -webkit-text-fill-color: transparent;
 }
 
-html:not(.light-mode) :where(h1, h2).font-display.title-split,
 .dark-mode :where(h1, h2).font-display.title-split {
   letter-spacing: -0.03em;
   color: #f4f6fc;
@@ -796,7 +793,7 @@ html:not(.light-mode) :where(h1, h2).font-display.title-split,
   background-image: none;
 }
 
-.title-gradient {
+.dark-mode .title-gradient {
   background: linear-gradient(100deg, #fff 18%, #ffc65c 68%, #f5a30f 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -804,18 +801,78 @@ html:not(.light-mode) :where(h1, h2).font-display.title-split,
   -webkit-text-fill-color: transparent;
 }
 
+@media (prefers-color-scheme: dark) {
+  html.system-mode :where(h1, h2).font-display:not(.title-split),
+  html.system-mode .title-wash {
+    letter-spacing: -0.03em;
+    background-image: linear-gradient(100deg, #ffffff 8%, #ffe0a0 58%, #f5a30f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  html.system-mode :where(h1, h2).font-display.title-split {
+    letter-spacing: -0.03em;
+    color: #f4f6fc;
+    -webkit-text-fill-color: #f4f6fc;
+    background-image: none;
+  }
+
+  html.system-mode .title-gradient {
+    background: linear-gradient(100deg, #fff 18%, #ffc65c 68%, #f5a30f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* Light mode: normal solid titles — no clipped gradients */
+.dark-mode .hero-title-lead {
+  color: #f4f6fc;
+  -webkit-text-fill-color: #f4f6fc;
+}
+
 html.light-mode :where(h1, h2).font-display,
 .light-mode :where(h1, h2).font-display,
 html.light-mode .title-wash,
 .light-mode .title-wash,
 html.light-mode .title-gradient,
-.light-mode .title-gradient {
-  background-image: none;
-  -webkit-text-fill-color: unset;
-  color: inherit;
+.light-mode .title-gradient,
+html.light-mode .title-split,
+.light-mode .title-split,
+html.light-mode .hero-title-lead,
+.light-mode .hero-title-lead {
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: unset !important;
+  color: var(--theme-text-primary) !important;
 }
 
-/* Primary CTA — amber gradient + sheen + lift */
+@media (prefers-color-scheme: light) {
+  html.system-mode :where(h1, h2).font-display,
+  html.system-mode .title-wash,
+  html.system-mode .title-gradient,
+  html.system-mode .title-split,
+  html.system-mode .hero-title-lead {
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: unset !important;
+    color: var(--theme-text-primary) !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  html.system-mode .hero-title-lead {
+    color: #f4f6fc;
+    -webkit-text-fill-color: #f4f6fc;
+  }
+}
+
+/* Primary CTA — amber gradient + sheen + lift (theme-safe) */
 .btn-primary,
 a.btn-primary,
 button.btn-primary,
@@ -828,11 +885,11 @@ button.btn-primary,
   gap: 0.6rem;
   font-weight: 700;
   border-radius: 0.875rem;
-  color: var(--tf-ink, #1b1200) !important;
+  color: #1b1200 !important;
   background: linear-gradient(180deg, #ffb92e, #f5a30f) !important;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    0 12px 34px -8px rgba(245, 163, 15, 0.7);
+    0 12px 34px -8px rgba(245, 163, 15, 0.55);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -859,7 +916,7 @@ a.btn-primary:hover,
 button.btn-primary:hover,
 :is(a, button).tf-cta-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 18px 40px -8px rgba(245, 163, 15, 0.85);
+  box-shadow: 0 18px 40px -8px rgba(245, 163, 15, 0.75);
 }
 
 @keyframes tf-sheen {
@@ -868,7 +925,7 @@ button.btn-primary:hover,
   }
 }
 
-/* Secondary / ghost CTA */
+/* Secondary / ghost CTA — adapts to theme */
 .btn-secondary,
 a.btn-secondary,
 button.btn-secondary {
@@ -878,25 +935,37 @@ button.btn-secondary {
   gap: 0.55rem;
   font-weight: 600;
   border-radius: 0.875rem;
-  color: #f4f6fc;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
+  color: var(--theme-text-primary);
+  border: 1px solid var(--theme-border-light);
+  background: color-mix(in srgb, var(--theme-surface) 70%, transparent);
   backdrop-filter: blur(8px);
   transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.dark-mode .btn-secondary,
+.dark-mode a.btn-secondary,
+.dark-mode button.btn-secondary {
+  color: #f4f6fc;
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .btn-secondary:hover,
 a.btn-secondary:hover,
 button.btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.2);
+  background: color-mix(in srgb, var(--theme-surface-muted) 85%, transparent);
+  border-color: var(--theme-border);
   transform: translateY(-1px);
 }
 
-/* Auto-upgrade common solid amber marketing CTAs (not translucent chips) */
-html:not(.light-mode) :is(a, button).bg-brand-amber.rounded-xl:not([class*="bg-brand-amber/"]),
-html:not(.light-mode) :is(a, button).bg-brand-amber.rounded-md:not([class*="bg-brand-amber/"]),
-html:not(.light-mode) :is(a, button).bg-brand-amber.rounded-lg:not([class*="bg-brand-amber/"]),
+.dark-mode .btn-secondary:hover,
+.dark-mode a.btn-secondary:hover,
+.dark-mode button.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Auto-upgrade solid amber CTAs — DARK ONLY */
 .dark-mode :is(a, button).bg-brand-amber.rounded-xl:not([class*="bg-brand-amber/"]),
 .dark-mode :is(a, button).bg-brand-amber.rounded-md:not([class*="bg-brand-amber/"]),
 .dark-mode :is(a, button).bg-brand-amber.rounded-lg:not([class*="bg-brand-amber/"]) {
@@ -911,9 +980,6 @@ html:not(.light-mode) :is(a, button).bg-brand-amber.rounded-lg:not([class*="bg-b
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-html:not(.light-mode) :is(a, button).bg-brand-amber.rounded-xl:not([class*="bg-brand-amber/"])::after,
-html:not(.light-mode) :is(a, button).bg-brand-amber.rounded-md:not([class*="bg-brand-amber/"])::after,
-html:not(.light-mode) :is(a, button).bg-brand-amber.rounded-lg:not([class*="bg-brand-amber/"])::after,
 .dark-mode :is(a, button).bg-brand-amber.rounded-xl:not([class*="bg-brand-amber/"])::after,
 .dark-mode :is(a, button).bg-brand-amber.rounded-md:not([class*="bg-brand-amber/"])::after,
 .dark-mode :is(a, button).bg-brand-amber.rounded-lg:not([class*="bg-brand-amber/"])::after {
@@ -931,9 +997,6 @@ html:not(.light-mode) :is(a, button).bg-brand-amber.rounded-lg:not([class*="bg-b
   pointer-events: none;
 }
 
-html:not(.light-mode) :is(a, button).bg-brand-amber.rounded-xl:not([class*="bg-brand-amber/"]):hover,
-html:not(.light-mode) :is(a, button).bg-brand-amber.rounded-md:not([class*="bg-brand-amber/"]):hover,
-html:not(.light-mode) :is(a, button).bg-brand-amber.rounded-lg:not([class*="bg-brand-amber/"]):hover,
 .dark-mode :is(a, button).bg-brand-amber.rounded-xl:not([class*="bg-brand-amber/"]):hover,
 .dark-mode :is(a, button).bg-brand-amber.rounded-md:not([class*="bg-brand-amber/"]):hover,
 .dark-mode :is(a, button).bg-brand-amber.rounded-lg:not([class*="bg-brand-amber/"]):hover {
@@ -941,8 +1004,6 @@ html:not(.light-mode) :is(a, button).bg-brand-amber.rounded-lg:not([class*="bg-b
   box-shadow: 0 16px 36px -8px rgba(245, 163, 15, 0.85);
 }
 
-/* Gradient header CTAs */
-html:not(.light-mode) a.bg-gradient-to-r.from-brand-amber,
 .dark-mode a.bg-gradient-to-r.from-brand-amber {
   position: relative;
   overflow: hidden;
@@ -952,10 +1013,32 @@ html:not(.light-mode) a.bg-gradient-to-r.from-brand-amber,
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-html:not(.light-mode) a.bg-gradient-to-r.from-brand-amber:hover,
 .dark-mode a.bg-gradient-to-r.from-brand-amber:hover {
   transform: translateY(-1px);
   box-shadow: 0 14px 30px -10px rgba(245, 163, 15, 0.75);
+}
+
+@media (prefers-color-scheme: dark) {
+  html.system-mode :is(a, button).bg-brand-amber.rounded-xl:not([class*="bg-brand-amber/"]),
+  html.system-mode :is(a, button).bg-brand-amber.rounded-md:not([class*="bg-brand-amber/"]),
+  html.system-mode :is(a, button).bg-brand-amber.rounded-lg:not([class*="bg-brand-amber/"]) {
+    position: relative;
+    overflow: hidden;
+    background-image: linear-gradient(180deg, #ffb92e, #f5a30f) !important;
+    background-color: #f5a30f !important;
+    color: #1b1200 !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.4),
+      0 10px 28px -10px rgba(245, 163, 15, 0.65);
+  }
+
+  html.system-mode .btn-secondary,
+  html.system-mode a.btn-secondary,
+  html.system-mode button.btn-secondary {
+    color: #f4f6fc;
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05);
+  }
 }
 
 /* Homepage dispatch hero */
@@ -1005,13 +1088,18 @@ html:not(.light-mode) a.bg-gradient-to-r.from-brand-amber:hover,
 
 /* Full-width proof strip (partner-logo style) */
 .feature-proof-strip {
-  border-block: 1px solid rgba(255, 255, 255, 0.08);
+  border-block: 1px solid var(--theme-border);
+  background: color-mix(in srgb, var(--theme-surface) 55%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.dark-mode .feature-proof-strip {
+  border-block-color: rgba(255, 255, 255, 0.08);
   background: linear-gradient(
     180deg,
     rgba(18, 26, 56, 0.45) 0%,
     rgba(6, 10, 27, 0.2) 100%
   );
-  backdrop-filter: blur(8px);
 }
 
 .feature-proof-strip__item {
@@ -1020,16 +1108,48 @@ html:not(.light-mode) a.bg-gradient-to-r.from-brand-amber:hover,
   justify-content: center;
   gap: 0.65rem;
   padding: 1rem 0.75rem;
-  color: #c8d0e6;
+  color: var(--theme-text-secondary);
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   white-space: nowrap;
 }
 
+.dark-mode .feature-proof-strip__item {
+  color: #c8d0e6;
+}
+
 .feature-proof-strip__item svg {
   color: #f5a30f;
   flex-shrink: 0;
+}
+
+html.light-mode .feature-proof-strip,
+.light-mode .feature-proof-strip {
+  border-block-color: #e2e8f0;
+  background: #ffffff;
+}
+
+html.light-mode .feature-proof-strip__item,
+.light-mode .feature-proof-strip__item {
+  color: #334155;
+}
+
+html.light-mode .feature-proof-strip [class*="divide-slate"],
+.light-mode .feature-proof-strip [class*="divide-slate"] {
+  --tw-divide-opacity: 1;
+  border-color: #e2e8f0;
+}
+
+@media (prefers-color-scheme: light) {
+  html.system-mode .feature-proof-strip {
+    border-block-color: #e2e8f0;
+    background: #ffffff;
+  }
+
+  html.system-mode .feature-proof-strip__item {
+    color: #334155;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1041,9 +1161,9 @@ html:not(.light-mode) a.bg-gradient-to-r.from-brand-amber:hover,
   a.btn-primary::after,
   button.btn-primary::after,
   :is(a, button).tf-cta-primary::after,
-  html:not(.light-mode) :is(a, button).bg-brand-amber.rounded-xl:not([class*="bg-brand-amber/"])::after,
-  html:not(.light-mode) :is(a, button).bg-brand-amber.rounded-md:not([class*="bg-brand-amber/"])::after,
-  html:not(.light-mode) :is(a, button).bg-brand-amber.rounded-lg:not([class*="bg-brand-amber/"])::after {
+  .dark-mode :is(a, button).bg-brand-amber.rounded-xl:not([class*="bg-brand-amber/"])::after,
+  .dark-mode :is(a, button).bg-brand-amber.rounded-md:not([class*="bg-brand-amber/"])::after,
+  .dark-mode :is(a, button).bg-brand-amber.rounded-lg:not([class*="bg-brand-amber/"])::after {
     animation: none !important;
   }
 
@@ -1058,17 +1178,16 @@ html:not(.light-mode) a.bg-gradient-to-r.from-brand-amber:hover,
   }
 }
 
+/* Ambient blobs are dark-only — hide in light / system-light */
 html.light-mode .site-ambient,
 .light-mode .site-ambient {
-  opacity: 0.35;
+  display: none !important;
 }
 
-html.light-mode .title-gradient,
-.light-mode .title-gradient {
-  background: linear-gradient(100deg, #0f172a 10%, #b45309 75%, #f5a30f);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+@media (prefers-color-scheme: light) {
+  html.system-mode .site-ambient {
+    display: none !important;
+  }
 }
 
 /* ==========================================================================

@@ -110,8 +110,8 @@ function DeferredMount({
 
 export function MarketingShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="pt-24 min-h-screen flex flex-col bg-[#060a1b] text-slate-100 selection:bg-brand-amber/30 selection:text-white relative overflow-x-hidden">
-      <div className="site-ambient" aria-hidden>
+    <div className="pt-24 min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-brand-amber/30 selection:text-white relative overflow-x-hidden">
+      <div className="site-ambient keep-dark" aria-hidden>
         <div className="site-ambient__blob site-ambient__blob--amber" />
         <div className="site-ambient__blob site-ambient__blob--blue" />
         <div className="site-ambient__blob site-ambient__blob--violet" />
@@ -128,9 +128,7 @@ function GradientHeroTitle({ text }: { text: string }) {
   if (parts.length < 2) return <>{text}</>;
   return (
     <>
-      <span className="text-white" style={{ backgroundImage: "none", WebkitTextFillColor: "#fff" }}>
-        {parts[0]} —{" "}
-      </span>
+      <span className="hero-title-lead">{parts[0]} — </span>
       <span className="title-gradient">{parts.slice(1).join(" — ")}</span>
     </>
   );
@@ -1330,7 +1328,7 @@ function HomePage({
               <GradientHeroTitle text={getTranslation("heroTitle", language)} />
             </h1>
 
-            <p className="text-[#a9b3d0] text-sm sm:text-[15px] leading-relaxed max-w-xl">
+            <p className="text-slate-400 text-sm sm:text-[15px] leading-relaxed max-w-xl">
               <LinkedPhrases text={getTranslation("heroSub", language)} links={HERO_SUB_LINKS} />
             </p>
 
@@ -1345,7 +1343,7 @@ function HomePage({
               </Link>
             </div>
 
-            <p className="text-[13px] text-[#a9b3d0] font-medium">
+            <p className="text-[13px] text-slate-400 font-medium">
               <LinkedPhrase
                 text={getTranslation("heroTrialNote", language)}
                 phrase="plans from $29/mo"
@@ -1372,7 +1370,7 @@ function HomePage({
 
       {/* Full-width proof strip — partner-logo style */}
       <section className="feature-proof-strip relative z-[1]" aria-label="Product highlights">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 divide-y divide-white/5 sm:grid-cols-4 sm:divide-x sm:divide-y-0 sm:divide-white/5">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 divide-y divide-slate-800/60 sm:grid-cols-4 sm:divide-x sm:divide-y-0 sm:divide-slate-800/60">
           {[
             { key: "badgeOffline", label: getTranslation("badgeOffline", language) },
             { key: "badgeSync", label: getTranslation("badgeSync", language) },
