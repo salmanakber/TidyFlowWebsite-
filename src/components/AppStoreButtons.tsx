@@ -45,10 +45,11 @@ export default function AppStoreButtons({
 
   const btnBase =
     "app-store-btn group relative inline-flex items-center gap-3 rounded-xl border transition-all duration-200 " +
-    "hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber focus-visible:ring-offset-2 " +
-    (compact ? "px-3.5 py-2" : "px-4 py-2.5 sm:px-5 sm:py-3");
+    "hover:-translate-y-0.5 hover:border-brand-amber/50 hover:shadow-[0_10px_28px_-10px_rgba(245,163,15,0.5)] " +
+    "focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-amber focus-visible:ring-offset-2 " +
+    (compact ? "px-3 py-1.5" : "px-4 py-2.5 sm:px-5 sm:py-3");
 
-  const iconClass = compact ? "w-6 h-6 shrink-0" : "w-7 h-7 shrink-0";
+  const iconClass = compact ? "w-5 h-5 shrink-0" : "w-7 h-7 shrink-0";
 
   return (
     <div
@@ -61,7 +62,7 @@ export default function AppStoreButtons({
         aria-label={`${mt("downloadOn")} ${mt("appleStore")}`}
         className={`${btnBase} ${stack ? "w-full" : ""}`}
       >
-        <span className="app-store-btn__icon flex items-center justify-center rounded-lg">
+        <span className={`app-store-btn__icon flex items-center justify-center rounded-lg ${compact ? "!w-8 !h-8" : ""}`}>
           <AppleIcon className={iconClass} />
         </span>
         <span className="text-left min-w-0 leading-tight">
@@ -81,7 +82,7 @@ export default function AppStoreButtons({
         aria-label={`${mt("getItOn")} ${mt("playStore")}`}
         className={`${btnBase} ${stack ? "w-full" : ""}`}
       >
-        <span className="app-store-btn__icon flex items-center justify-center rounded-lg">
+        <span className={`app-store-btn__icon flex items-center justify-center rounded-lg ${compact ? "!w-8 !h-8" : ""}`}>
           <PlayIcon className={iconClass} />
         </span>
         <span className="text-left min-w-0 leading-tight">

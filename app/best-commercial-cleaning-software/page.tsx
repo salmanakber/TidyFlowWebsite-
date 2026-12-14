@@ -236,7 +236,7 @@ export default async function BestCommercialCleaningSoftwarePage(_props: PagePro
   };
 
   return (
-    <article className="relative isolate min-h-screen overflow-hidden bg-slate-950 pt-20 text-slate-100 sm:pt-24 pb-16 sm:pb-20">
+    <article className="relative isolate min-h-screen overflow-hidden bg-[#060a1b] pt-20 text-slate-100 sm:pt-24 pb-16 sm:pb-20">
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute -top-32 left-1/2 h-[460px] w-[780px] -translate-x-1/2 rounded-full bg-brand-amber/10 blur-3xl" />
         <div className="absolute top-[32%] -left-24 h-72 w-72 rounded-full bg-sky-500/[0.07] blur-3xl" />
@@ -600,7 +600,7 @@ export default async function BestCommercialCleaningSoftwarePage(_props: PagePro
             <div className="flex flex-wrap gap-2">
               <a
                 href={SUBSCRIBE_BASE_URL}
-                className="inline-flex items-center gap-2 rounded-xl bg-brand-amber px-5 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-brand-amber/90"
+                className="btn-primary px-5 py-3 text-sm"
               >
                 <Sparkles size={15} aria-hidden />
                 Start free trial

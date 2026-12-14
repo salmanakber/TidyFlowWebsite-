@@ -75,7 +75,7 @@ export function PlatformIntroBand({ language }: { language: string }) {
           <div className="flex flex-wrap gap-3 pt-2">
             <a
               href={SUBSCRIBE_BASE_URL}
-              className="px-6 py-3 bg-brand-amber hover:bg-brand-amber/90 text-slate-950 font-bold rounded-xl text-sm transition-all inline-flex items-center gap-2"
+              className="btn-primary px-6 py-3 text-sm"
             >
               {copy.platformCtaPrimary}
               <ArrowRight size={15} />

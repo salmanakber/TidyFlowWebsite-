@@ -4,7 +4,7 @@ import { Crown, Sparkles } from "lucide-react";
 type Variant = "compact" | "mid" | "strong";
 
 const trialLinkClass =
-  "inline-flex items-center justify-center gap-2 self-start rounded-xl bg-brand-amber font-semibold text-slate-950 transition-colors hover:bg-brand-amber/90";
+  "btn-primary inline-flex items-center justify-center gap-2 self-start text-sm font-semibold";
 
 export function BlogTrialLink({
   href,
@@ -20,7 +20,7 @@ export function BlogTrialLink({
   const pad = size === "sm" ? "px-3.5 py-2 text-sm" : "px-5 py-3 text-sm";
   const toneClass =
     tone === "outline"
-      ? "inline-flex items-center justify-center gap-2 self-start rounded-xl border border-slate-600 bg-slate-950/40 font-semibold text-slate-100 transition-colors hover:border-brand-amber/50 hover:text-white"
+      ? "btn-secondary inline-flex items-center justify-center gap-2 self-start text-sm font-semibold"
       : trialLinkClass;
   return (
     <a href={href} className={`${toneClass} ${pad}`}>

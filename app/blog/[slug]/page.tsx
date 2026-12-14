@@ -138,7 +138,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
   };
 
   return (
-    <article className="relative isolate min-h-screen overflow-hidden bg-slate-950 pt-20 text-slate-100 sm:pt-24 pb-16 sm:pb-20">
+    <article className="relative isolate min-h-screen overflow-hidden bg-[#060a1b] pt-20 text-slate-100 sm:pt-24 pb-16 sm:pb-20">
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute -top-32 left-1/2 h-[420px] w-[680px] -translate-x-1/2 rounded-full bg-brand-amber/[0.09] blur-3xl" />
         <div className="absolute top-[50%] -left-20 h-64 w-64 rounded-full bg-sky-500/[0.06] blur-3xl" />

@@ -110,16 +110,77 @@ function DeferredMount({
 
 export function MarketingShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="pt-24 min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-brand-amber/30 selection:text-white relative overflow-x-hidden">
-      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-brand-amber/[0.04] rounded-full blur-[160px] pointer-events-none -z-10" />
-      <div className="absolute top-[800px] left-[-300px] w-[900px] h-[900px] bg-blue-500/[0.03] rounded-full blur-[200px] pointer-events-none -z-10" />
-      <div className="absolute bottom-0 right-[-200px] w-[800px] h-[800px] bg-emerald-500/[0.03] rounded-full blur-[160px] pointer-events-none -z-10" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#0f172a_1px,transparent_1px),linear-gradient(to_bottom,#0f172a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_80%,transparent_100%)] opacity-25 pointer-events-none -z-10" />
-      <div className="absolute top-6 left-6 w-16 h-16 border-l border-t border-slate-800/80 pointer-events-none hidden lg:block" />
-      <div className="absolute top-6 right-6 w-16 h-16 border-r border-t border-slate-800/80 pointer-events-none hidden lg:block" />
-      <div className="absolute bottom-6 left-6 w-16 h-16 border-l border-b border-slate-800/80 pointer-events-none hidden lg:block" />
-      <div className="absolute bottom-6 right-6 w-16 h-16 border-r border-b border-slate-800/80 pointer-events-none hidden lg:block" />
-      <div className="flex-1 z-10">{children}</div>
+    <div className="pt-24 min-h-screen flex flex-col bg-[#060a1b] text-slate-100 selection:bg-brand-amber/30 selection:text-white relative overflow-x-hidden">
+      <div className="site-ambient" aria-hidden>
+        <div className="site-ambient__blob site-ambient__blob--amber" />
+        <div className="site-ambient__blob site-ambient__blob--blue" />
+        <div className="site-ambient__blob site-ambient__blob--violet" />
+        <div className="site-ambient__grid" />
+      </div>
+      <div className="flex-1 relative z-10">{children}</div>
+    </div>
+  );
+}
+
+/** Emphasize the phrase after an em dash with the amber title gradient. */
+function GradientHeroTitle({ text }: { text: string }) {
+  const parts = text.split(/\s+[—–-]\s+/);
+  if (parts.length < 2) return <>{text}</>;
+  return (
+    <>
+      <span className="text-white" style={{ backgroundImage: "none", WebkitTextFillColor: "#fff" }}>
+        {parts[0]} —{" "}
+      </span>
+      <span className="title-gradient">{parts.slice(1).join(" — ")}</span>
+    </>
+  );
+}
+
+/** Hero product graphic with float + mouse parallax (from Claude hero.html). */
+function HeroDispatchStage() {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = usePrefersReducedMotion();
+
+  useEffect(() => {
+    if (reducedMotion) return;
+    const el = stageRef.current;
+    if (!el) return;
+
+    const onMove = (e: MouseEvent) => {
+      if (!window.matchMedia("(hover: hover) and (min-width: 1024px)").matches) return;
+      const nx = e.clientX / window.innerWidth - 0.5;
+      const ny = e.clientY / window.innerHeight - 0.5;
+      el.style.setProperty("--tx", `${nx * -22}px`);
+      el.style.setProperty("--ty", `${ny * -16}px`);
+    };
+
+    window.addEventListener("mousemove", onMove, { passive: true });
+    return () => window.removeEventListener("mousemove", onMove);
+  }, [reducedMotion]);
+
+  return (
+    <div
+      ref={stageRef}
+      className="hero-dispatch-stage relative mx-auto min-w-0 w-full max-w-[560px] lg:mx-0 lg:col-span-4 lg:max-w-none"
+    >
+      <div
+        aria-hidden
+        className="hero-dispatch-glow pointer-events-none absolute left-1/2 top-1/2 h-[82%] w-[96%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(245,163,15,0.3),rgba(60,90,220,0.12)_58%,transparent_100%)] blur-[40px]"
+      />
+      <div className="hero-dispatch-float relative w-full">
+        <Image
+          src="/images/tidyflow-dispatch-hero.webp"
+          alt="TidyFlow commercial cleaning dispatch dashboard with floating fleet analytics, AI photo verification, GPS clock-in, live team status, Active Dispatch, TidyFlow AI, and Auto-Route Optimized callouts"
+          width={1500}
+          height={1069}
+          priority
+          quality={95}
+          unoptimized
+          fetchPriority="high"
+          className="hero-dispatch-img relative z-10 h-auto w-full object-contain select-none"
+          sizes="(max-width: 1023px) 92vw, (max-width: 1280px) 40vw, 520px"
+        />
+      </div>
     </div>
   );
 }
@@ -1250,47 +1311,41 @@ function HomePage({
     <div className="space-y-40 pb-32 relative z-[1]">
       <HeroScrollBackdrop />
 
-      {/* SECTION 1: HERO + VIDEO — ~60% copy / ~40% graphic, vertically centered */}
+      {/* SECTION 1: HERO + VIDEO — ~60% copy / ~40% graphic */}
       <div className="space-y-0 relative z-[1]">
-      <section className="relative mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-3 sm:pt-5 lg:pt-6 pb-5 lg:pb-8">
+      <section className="relative mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 pt-3 sm:pt-5 lg:pt-6 pb-6 lg:pb-10">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-10 lg:gap-x-8 xl:gap-x-10">
-          <div className="relative z-10 flex flex-col justify-center space-y-3.5 text-left lg:col-span-6">
+          <div className="relative z-10 flex flex-col justify-center space-y-4 text-left lg:col-span-6">
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-brand-amber/10 text-brand-amber text-[11px] font-semibold rounded-full border border-brand-amber/20 backdrop-blur-sm">
-                <span className="w-1.5 h-1.5 rounded-full bg-brand-amber inline-block animate-pulse" />
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-brand-amber/[0.08] text-brand-amber text-xs font-semibold rounded-full border border-brand-amber/40 backdrop-blur-sm">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-amber inline-block animate-pulse shadow-[0_0_0_0_rgba(245,163,15,0.6)]" />
                 {getTranslation("heroBadge", language)}
               </div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-blue-500/10 text-blue-400/90 text-[10px] font-mono font-bold rounded-md border border-blue-500/20">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[rgba(96,150,255,0.08)] text-[#86adff] text-xs font-semibold rounded-full border border-[rgba(96,150,255,0.35)] backdrop-blur-sm">
                 ✨ {getTranslation("langSupported", language)}
               </div>
             </div>
 
-            <h1 className="font-display font-extrabold text-[1.65rem] sm:text-3xl lg:text-[2rem] xl:text-[2.15rem] leading-[1.18] text-slate-100 tracking-tight max-w-xl">
-              {getTranslation("heroTitle", language)}
+            <h1 className="title-split font-display font-extrabold text-[1.7rem] sm:text-3xl lg:text-[2.15rem] xl:text-[2.4rem] leading-[1.08] tracking-tight max-w-xl">
+              <GradientHeroTitle text={getTranslation("heroTitle", language)} />
             </h1>
 
-            <p className="text-slate-400 text-sm sm:text-[15px] leading-relaxed max-w-xl">
+            <p className="text-[#a9b3d0] text-sm sm:text-[15px] leading-relaxed max-w-xl">
               <LinkedPhrases text={getTranslation("heroSub", language)} links={HERO_SUB_LINKS} />
             </p>
 
-            <div className="flex flex-wrap gap-2.5 pt-0.5">
-              <a
-                href={SUBSCRIBE_BASE_URL}
-                className="px-5 py-2.5 bg-brand-amber hover:bg-brand-amber/90 active:scale-[0.98] text-slate-950 font-bold rounded-xl text-sm transition-all shadow-lg shadow-brand-amber/15 hover:shadow-brand-amber/25 cursor-pointer flex items-center gap-2 group"
-              >
+            <div className="flex flex-wrap gap-3 pt-0.5">
+              <a href={SUBSCRIBE_BASE_URL} className="btn-primary px-5 py-3 text-[15px] group">
                 {getTranslation("startTrial", language)}
-                <ArrowRight size={15} className="transform group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight size={16} className="relative z-[1] transform group-hover:translate-x-0.5 transition-transform" />
               </a>
 
-              <Link
-                href="/documentation"
-                className="px-5 py-2.5 bg-slate-900/80 border border-slate-800 hover:border-slate-700 text-slate-300 font-semibold rounded-xl text-sm transition-all cursor-pointer flex items-center gap-2"
-              >
+              <Link href="/documentation" className="btn-secondary px-5 py-3 text-[15px]">
                 {getTranslation("userDocs", language)}
               </Link>
             </div>
 
-            <p className="text-[11px] text-slate-500 font-medium">
+            <p className="text-[13px] text-[#a9b3d0] font-medium">
               <LinkedPhrase
                 text={getTranslation("heroTrialNote", language)}
                 phrase="plans from $29/mo"
@@ -1303,55 +1358,38 @@ function HomePage({
               language={language}
               size="sm"
               showNote
-              className="!gap-2 max-w-md [&_a]:!rounded-lg [&_a]:!gap-2"
+              className="!gap-2.5 max-w-md [&_a]:!rounded-xl"
             />
-
-            <div className="grid grid-cols-2 gap-x-5 gap-y-2 border-t border-slate-900/80 pt-3 text-xs text-slate-400 max-w-md">
-              <div className="flex items-center gap-2">
-                <CheckCircle size={14} className="text-brand-amber shrink-0" />
-                <span>{getTranslation("badgeOffline", language)}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle size={14} className="text-brand-amber shrink-0" />
-                <span>{getTranslation("badgeSync", language)}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle size={14} className="text-brand-amber shrink-0" />
-                <span>{getTranslation("badgeGPS", language)}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle size={14} className="text-brand-amber shrink-0" />
-                <Link href={LINKS.features.href} title={LINKS.features.title} className={HOME_INLINE_LINK_CLASS}>
-                  {getTranslation("badgeSOS", language)}
-                </Link>
-              </div>
-            </div>
 
             <div className="pt-1">
               <LocalReviewBadges language={language} />
             </div>
           </div>
 
-          {/* Dispatch graphic — ~40% column, optically centered with copy */}
-          <div className="relative mx-auto min-w-0 w-full max-w-[520px] lg:mx-0 lg:col-span-4 lg:max-w-none">
-            <div
-              aria-hidden
-              className="hero-dispatch-glow pointer-events-none absolute left-1/2 top-1/2 h-[78%] w-[92%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(245,158,11,0.34)_0%,rgba(56,189,248,0.12)_38%,transparent_72%)] blur-3xl"
-            />
-            <div className="hero-dispatch-float relative w-full">
-              <Image
-                src="/images/tidyflow-dispatch-hero.webp"
-                alt="TidyFlow commercial cleaning dispatch dashboard with floating fleet analytics, AI photo verification, GPS clock-in, live team status, Active Dispatch, TidyFlow AI, and Auto-Route Optimized callouts"
-                width={2048}
-                height={1152}
-                priority
-                quality={95}
-                fetchPriority="high"
-                className="hero-dispatch-img relative z-10 h-auto w-full object-contain select-none"
-                sizes="(max-width: 1023px) 92vw, (max-width: 1280px) 38vw, 480px"
-              />
+          <HeroDispatchStage />
+        </div>
+      </section>
+
+      {/* Full-width proof strip — partner-logo style */}
+      <section className="feature-proof-strip relative z-[1]" aria-label="Product highlights">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 divide-y divide-white/5 sm:grid-cols-4 sm:divide-x sm:divide-y-0 sm:divide-white/5">
+          {[
+            { key: "badgeOffline", label: getTranslation("badgeOffline", language) },
+            { key: "badgeSync", label: getTranslation("badgeSync", language) },
+            { key: "badgeGPS", label: getTranslation("badgeGPS", language) },
+            { key: "badgeSOS", label: getTranslation("badgeSOS", language), href: LINKS.features.href, title: LINKS.features.title },
+          ].map((item) => (
+            <div key={item.key} className="feature-proof-strip__item">
+              <CheckCircle size={18} strokeWidth={2} aria-hidden />
+              {"href" in item && item.href ? (
+                <Link href={item.href} title={item.title} className="hover:text-brand-amber transition-colors">
+                  {item.label}
+                </Link>
+              ) : (
+                <span>{item.label}</span>
+              )}
             </div>
-          </div>
+          ))}
         </div>
       </section>
 
