@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { Crown, Sparkles } from "lucide-react";
 import { BLOG_SLUG_REDIRECTS, getAllPosts, getPostBySlug } from "@/src/content/blogPosts";
 import { SITE_URL, buildCustomPageMetadata, OG_IMAGE, resolveSeoLanguage } from "@/src/utils/seo";
 import { BlogArticleNav } from "@/src/components/BlogArticleNav";
 import { BlogRichText } from "@/src/components/BlogRichText";
+import { SUBSCRIBE_BASE_URL } from "@/src/config/appLinks";
 
 type BlogPageProps = {
   params: Promise<{ slug: string }>;
@@ -133,12 +135,17 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
   };
 
   return (
-    <article className="pt-20 sm:pt-24 pb-16 sm:pb-20 min-h-screen bg-slate-950 text-slate-100">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <article className="relative isolate min-h-screen overflow-hidden bg-slate-950 pt-20 text-slate-100 sm:pt-24 pb-16 sm:pb-20">
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="absolute -top-32 left-1/2 h-[420px] w-[680px] -translate-x-1/2 rounded-full bg-brand-amber/[0.09] blur-3xl" />
+        <div className="absolute top-[50%] -left-20 h-64 w-64 rounded-full bg-sky-500/[0.06] blur-3xl" />
+      </div>
+
+      <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <BlogArticleNav currentTitle={post.metaTitle} />
 
-        <header className="mt-2 space-y-3 sm:space-y-4">
-          <p className="text-[11px] sm:text-xs text-slate-400">
+        <header className="mt-2 max-w-4xl space-y-4">
+          <p className="text-[11px] text-slate-400 sm:text-xs">
             <time dateTime={post.publishedAt}>
               {new Date(post.publishedAt).toLocaleDateString("en-US", {
                 year: "numeric",
@@ -148,21 +155,21 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
             </time>{" "}
             · {post.readTime} · {post.author}
           </p>
-          <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight text-white">
+          <h1 className="font-display text-3xl font-extrabold leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-5xl">
             {post.title}
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base">{post.excerpt}</p>
+          <p className="text-base leading-relaxed text-slate-300 sm:text-lg">{post.excerpt}</p>
         </header>
 
-        <div className="mt-8 sm:mt-10 space-y-8 sm:space-y-10">
+        <div className="mt-10 max-w-4xl space-y-10 sm:mt-12 sm:space-y-12">
           {post.sections.map((section) => (
-            <section key={section.heading} className="space-y-3 sm:space-y-4">
-              <h2 className="font-display text-xl sm:text-2xl font-bold text-white">{section.heading}</h2>
+            <section key={section.heading} className="space-y-4">
+              <h2 className="font-display text-xl font-bold tracking-tight text-white sm:text-2xl">{section.heading}</h2>
               {section.paragraphs.map((paragraph) => (
                 <BlogRichText
                   key={paragraph.slice(0, 48)}
                   text={paragraph}
-                  className="text-slate-300 text-sm sm:text-base leading-7"
+                  className="text-[15px] leading-8 text-slate-300 sm:text-base"
                 />
               ))}
             </section>
@@ -171,18 +178,18 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
 
         {post.relatedSolutions && post.relatedSolutions.length > 0 && (
           <nav
-            className="mt-10 sm:mt-12 rounded-xl sm:rounded-2xl border border-slate-800 bg-slate-900/40 p-5 sm:p-6"
+            className="mt-12 rounded-2xl border border-slate-800 bg-slate-900/40 p-5 sm:mt-14 sm:p-6"
             aria-label="Related solutions"
           >
-            <h2 className="font-display font-bold text-white text-base sm:text-lg mb-3">
+            <h2 className="mb-3 font-display text-base font-bold text-white sm:text-lg">
               Related TidyFlow solutions
             </h2>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {post.relatedSolutions.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="block rounded-lg border border-slate-800 bg-slate-950/50 px-3 py-2.5 text-sm font-semibold text-brand-amber hover:border-brand-amber/40 hover:bg-slate-900 transition-colors"
+                    className="block rounded-xl border border-slate-800 bg-slate-950/50 px-3 py-2.5 text-sm font-semibold text-brand-amber transition-colors hover:border-brand-amber/40 hover:bg-slate-900"
                   >
                     {item.label}
                   </Link>
@@ -192,39 +199,58 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
           </nav>
         )}
 
-        <aside className="mt-10 sm:mt-14 border border-slate-800 rounded-xl sm:rounded-2xl p-5 sm:p-6 bg-slate-900/40">
-          <h3 className="font-display font-bold text-white text-base sm:text-lg">{cta.title}</h3>
-          <p className="text-slate-300 mt-2 text-sm leading-relaxed">{cta.body}</p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <Link
-              href={cta.primaryHref}
-              className="inline-block px-4 py-2.5 rounded-lg bg-brand-amber text-slate-950 font-semibold text-sm hover:bg-brand-amber/90 transition-colors"
-            >
-              {cta.primaryLabel}
-            </Link>
-            {cta.secondaryHref && cta.secondaryLabel && (
+        <aside className="relative mt-12 overflow-hidden rounded-3xl border border-brand-amber/35 bg-slate-900/70 p-6 shadow-[0_30px_80px_-42px_rgba(245,158,11,0.65)] sm:mt-14 sm:p-8">
+          <div aria-hidden className="pointer-events-none absolute -right-6 -top-8 text-brand-amber/15">
+            <Crown size={120} strokeWidth={1} />
+          </div>
+          <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-2xl">
+              <h2 className="flex items-center gap-2 font-display text-lg font-bold text-white sm:text-xl">
+                <Sparkles size={18} className="shrink-0 text-brand-amber" aria-hidden />
+                {cta.title}
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">{cta.body}</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
               <Link
-                href={cta.secondaryHref}
-                className="inline-block px-4 py-2.5 rounded-lg border border-slate-700 text-slate-200 font-semibold text-sm hover:border-brand-amber/50 transition-colors"
+                href={cta.primaryHref}
+                className="inline-flex items-center gap-2 rounded-xl bg-brand-amber px-5 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-brand-amber/90"
               >
-                {cta.secondaryLabel}
+                <Sparkles size={15} aria-hidden />
+                {cta.primaryLabel}
               </Link>
-            )}
+              {cta.primaryLabel !== "Start free trial" && (
+                <a
+                  href={SUBSCRIBE_BASE_URL}
+                  className="inline-flex items-center rounded-xl border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-brand-amber/50"
+                >
+                  Start free trial
+                </a>
+              )}
+              {cta.secondaryHref && cta.secondaryLabel && (
+                <Link
+                  href={cta.secondaryHref}
+                  className="inline-flex items-center rounded-xl border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-brand-amber/50"
+                >
+                  {cta.secondaryLabel}
+                </Link>
+              )}
+            </div>
           </div>
         </aside>
 
         {related.length > 0 && (
-          <section className="mt-12 sm:mt-14 border-t border-slate-800 pt-8">
-            <h2 className="font-display text-lg sm:text-xl font-bold text-white mb-4">Related guides</h2>
-            <ul className="space-y-3">
+          <section className="mt-12 border-t border-slate-800 pt-8 sm:mt-14">
+            <h2 className="mb-4 font-display text-lg font-bold text-white sm:text-xl">Related guides</h2>
+            <ul className="grid gap-3 sm:grid-cols-3">
               {related.map((item) => (
                 <li key={item.slug}>
                   <Link
                     href={`/blog/${item.slug}`}
-                    className="block rounded-lg border border-slate-800 bg-slate-900/30 p-3 sm:p-4 hover:border-brand-amber/40 transition-colors"
+                    className="block h-full rounded-2xl border border-slate-800 bg-slate-900/30 p-4 transition-colors hover:border-brand-amber/40"
                   >
-                    <span className="font-semibold text-sm sm:text-base text-white">{item.title}</span>
-                    <span className="block mt-1 text-xs sm:text-sm text-slate-400 line-clamp-2">
+                    <span className="text-sm font-semibold text-white sm:text-base">{item.title}</span>
+                    <span className="mt-1 block text-xs leading-relaxed text-slate-400 line-clamp-3 sm:text-sm">
                       {item.excerpt}
                     </span>
                   </Link>

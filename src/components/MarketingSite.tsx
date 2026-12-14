@@ -1235,10 +1235,10 @@ function HomePage({
       {/* SECTION 1: HERO + FULL-BLEED VIDEO */}
       <div className="space-y-0 relative z-[1]">
       {/* SECTION 1: HERO */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 lg:pt-12 pb-16 lg:pb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 items-start">
-          <div className="lg:col-span-6 space-y-8 text-left relative z-10">
-            <div className="flex flex-col gap-3">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 lg:pt-6 pb-8 lg:pb-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-start">
+          <div className="lg:col-span-6 space-y-5 text-left relative z-10">
+            <div className="flex flex-col gap-2">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-brand-amber/10 text-brand-amber text-xs font-semibold rounded-full border border-brand-amber/20 self-start backdrop-blur-sm">
                 <span className="w-1.5 h-1.5 rounded-full bg-brand-amber inline-block animate-pulse"></span>
                 {getTranslation("heroBadge", language)}
@@ -1248,15 +1248,15 @@ function HomePage({
               </div>
             </div>
 
-            <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6.5xl leading-[1.1] text-white tracking-tight">
+            <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-[1.12] text-slate-100 tracking-tight">
               {getTranslation("heroTitle", language)}
             </h1>
 
-            <p className="text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed max-w-xl">
+            <p className="text-slate-400 text-sm sm:text-base leading-relaxed max-w-xl">
               <LinkedPhrases text={getTranslation("heroSub", language)} links={HERO_SUB_LINKS} />
             </p>
 
-            <div className="flex flex-wrap gap-4 pt-2">
+            <div className="flex flex-wrap gap-3">
               <a
                 href={SUBSCRIBE_BASE_URL}
                 className="px-8 py-4.5 bg-brand-amber hover:bg-brand-amber/90 active:scale-[0.98] text-slate-950 font-bold rounded-xl text-sm transition-all shadow-lg shadow-brand-amber/15 hover:shadow-brand-amber/25 cursor-pointer flex items-center gap-2 group"
@@ -1284,7 +1284,7 @@ function HomePage({
 
             <AppDownloadButtons language={language} />
 
-            <div className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-slate-900 pt-8 text-xs text-slate-400">
+            <div className="grid grid-cols-2 gap-x-6 gap-y-3 border-t border-slate-900 pt-5 text-xs text-slate-400">
               <div className="flex items-center gap-2.5">
                 <CheckCircle size={15} className="text-brand-amber shrink-0" />
                 <span>{getTranslation("badgeOffline", language)}</span>
@@ -1305,25 +1305,25 @@ function HomePage({
               </div>
             </div>
 
-            <div className="pt-3 border-t border-slate-900">
+            <div className="pt-2 border-t border-slate-900">
               <LocalReviewBadges language={language} />
             </div>
           </div>
 
-          {/* Hero product mockup — web Mission Control + mobile language picker */}
-          <div className="lg:col-span-6 flex justify-center items-start relative lg:-mt-6 xl:-mt-10">
+          {/* Hero product graphic — dispatch, GPS clock-in, and photo verification */}
+          <div className="lg:col-span-6 flex justify-center items-center relative">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-brand-amber/10 via-transparent to-transparent opacity-60 blur-3xl pointer-events-none" />
-            <div className="relative w-full max-w-[560px] lg:max-w-none lg:translate-y-[-12px] xl:translate-y-[-28px]">
+            <div className="relative w-full max-w-[520px] lg:max-w-none">
               <Image
-                src="/images/tidyflow-web-mobile-hero.png"
-                alt="TidyFlow software dashboard showing mission control dispatch board on a laptop and mobile language selection menu on a smartphone"
+                src="/images/tidyflow-dispatch-hero.webp"
+                alt="TidyFlow dispatch dashboard for commercial cleaning teams, with a live route map, GPS clock-in, AI photo verification, fleet analytics, and crew status"
                 width={1024}
-                height={682}
+                height={576}
                 priority
-                quality={78}
+                quality={85}
                 fetchPriority="high"
-                className="w-full h-auto object-contain drop-shadow-2xl"
-                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 85vw, 560px"
+                className="w-full h-auto object-contain drop-shadow-[0_22px_48px_rgba(0,0,0,0.4)]"
+                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 80vw, 560px"
               />
             </div>
           </div>
