@@ -83,7 +83,7 @@ function CtaRow({
   );
 }
 
-/** Silent looping product demo — plays when in view; paused for reduced motion. */
+/** Silent looping product demo — text left, framed video right. */
 function SeoLandingShowcaseVideo({
   src,
   poster,
@@ -115,7 +115,7 @@ function SeoLandingShowcaseVideo({
           video.pause();
         }
       },
-      { threshold: 0.35 }
+      { threshold: 0.3 }
     );
     observer.observe(video);
     return () => observer.disconnect();
@@ -123,43 +123,60 @@ function SeoLandingShowcaseVideo({
 
   return (
     <section className="mb-16 sm:mb-20" aria-labelledby="showcase-video-heading">
-      <div className="mb-6 max-w-3xl">
-        <p className="mb-3 text-[11px] font-mono uppercase tracking-widest text-brand-amber/80">Product demo</p>
-        <h2 id="showcase-video-heading" className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-          {title}
-        </h2>
-        <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">{caption}</p>
-      </div>
-
-      <figure className="relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] ring-1 ring-white/5">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -inset-px rounded-2xl bg-[radial-gradient(ellipse_at_top,rgba(245,163,15,0.18),transparent_55%)]"
-        />
-        <div className="relative aspect-video w-full overflow-hidden bg-slate-950">
-          <video
-            ref={videoRef}
-            className="h-full w-full object-cover"
-            src={src}
-            poster={poster}
-            muted
-            playsInline
-            loop
-            autoPlay={!reducedMotion}
-            preload="metadata"
-            controls={false}
-            disablePictureInPicture
-            aria-label={title}
-          />
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-slate-950/50 to-transparent" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/70 to-transparent" />
-          <div className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-slate-950/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-200 backdrop-blur-md">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-amber" />
-            Autoplay · muted
-          </div>
+      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-x-10 xl:gap-x-12">
+        <div className="relative z-10 space-y-4 lg:col-span-5">
+          <p className="text-[11px] font-mono uppercase tracking-widest text-brand-amber/80">Product demo</p>
+          <h2
+            id="showcase-video-heading"
+            className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-[2rem] lg:leading-[1.15]"
+          >
+            {title}
+          </h2>
+          <p className="text-sm leading-relaxed text-slate-400 sm:text-base">{caption}</p>
+          <ul className="space-y-2.5 pt-1 text-sm text-slate-300">
+            <li className="flex items-start gap-2.5">
+              <CheckCircle size={16} className="mt-0.5 shrink-0 text-brand-amber" aria-hidden />
+              <span>Brand colors, logo, and services in Booking Studio</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <CheckCircle size={16} className="mt-0.5 shrink-0 text-brand-amber" aria-hidden />
+              <span>Publish a public link or website embed in minutes</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <CheckCircle size={16} className="mt-0.5 shrink-0 text-brand-amber" aria-hidden />
+              <span>Requests land in TidyFlow — ready for jobs and payroll</span>
+            </li>
+          </ul>
         </div>
-        <figcaption className="sr-only">{caption}</figcaption>
-      </figure>
+
+        <div className="relative lg:col-span-7">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -inset-3 rounded-[1.75rem] bg-[radial-gradient(ellipse_at_center,rgba(245,163,15,0.22),transparent_65%)] blur-2xl"
+          />
+          <figure className="relative overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-950 p-1.5 shadow-[0_36px_90px_-48px_rgba(0,0,0,0.95)] ring-1 ring-white/10 sm:p-2">
+            <div className="overflow-hidden rounded-xl border border-slate-800 bg-black">
+              <div className="relative aspect-video w-full">
+                <video
+                  ref={videoRef}
+                  className="h-full w-full object-contain bg-black"
+                  src={src}
+                  poster={poster}
+                  muted
+                  playsInline
+                  loop
+                  autoPlay={!reducedMotion}
+                  preload="auto"
+                  controls={false}
+                  disablePictureInPicture
+                  aria-label={title}
+                />
+              </div>
+            </div>
+            <figcaption className="sr-only">{caption}</figcaption>
+          </figure>
+        </div>
+      </div>
     </section>
   );
 }
@@ -178,15 +195,16 @@ function SeoLandingHowItWorksFigure({
   height: number;
 }) {
   return (
-    <figure className="mb-8 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/80 shadow-[0_28px_70px_-42px_rgba(0,0,0,0.95)] ring-1 ring-brand-amber/10">
-      <div className="relative w-full">
+    <figure className="mb-8 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-[0_28px_70px_-42px_rgba(0,0,0,0.95)] ring-1 ring-brand-amber/10">
+      <div className="relative w-full bg-black">
         <Image
           src={src}
           alt={alt}
           width={width}
           height={height}
-          quality={95}
-          sizes="(max-width: 1280px) 94vw, 1120px"
+          quality={100}
+          unoptimized
+          sizes="(max-width: 1280px) 96vw, 1200px"
           className="h-auto w-full object-contain"
         />
       </div>
