@@ -1180,6 +1180,21 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
       src: "/images/customer-booking-embed-widget.png",
       alt: "TidyFlow customer booking embed on a cleaning company website showing branded calendar, available dates, and Powered by TidyFlow badge",
     },
+    showcaseVideo: {
+      src: "/videos/online-cleaning-booking-widget-demo.mp4",
+      poster: "/images/online-cleaning-booking-widget-demo-poster.jpg",
+      title: "See Booking Studio in motion",
+      caption:
+        "Silent walkthrough of TidyFlow Booking Studio — enable the widget, match your brand, set services and availability, then publish a public link or website embed so clients book cleaning online.",
+    },
+    howItWorksImage: {
+      src: "/images/online-cleaning-booking-how-it-works.webp",
+      alt: "TidyFlow online cleaning booking how it works: five steps from Booking Studio setup and brand matching to publishing the widget, client booking, and confirming the job in TidyFlow",
+      caption:
+        "How online cleaning booking works in TidyFlow: Open Booking Studio → Match your brand → Publish the link or embed → Client books a slot → Confirm and run the job.",
+      width: 2048,
+      height: 1152,
+    },
     problems: {
       title: "Third-party booking tools split your cleaning operations",
       items: [

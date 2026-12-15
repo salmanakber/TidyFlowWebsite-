@@ -1,6 +1,7 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -22,6 +23,7 @@ import { MarketingShell } from "./MarketingSite";
 import { BlogRichText } from "./BlogRichText";
 import SeoLandingHeroBanner from "./SeoLandingHeroBanner";
 import { useSite } from "../context/SiteContext";
+import { usePrefersReducedMotion } from "../hooks/useInViewOnce";
 import { SUBSCRIBE_BASE_URL } from "../config/appLinks";
 import { getSeoLandingCopy } from "../content/seoLandings";
 import { getSeoLandingBySlug } from "../content/seoLandings/registry";
@@ -78,6 +80,120 @@ function CtaRow({
         {ui.ctaFeatures}
       </Link>
     </div>
+  );
+}
+
+/** Silent looping product demo — plays when in view; paused for reduced motion. */
+function SeoLandingShowcaseVideo({
+  src,
+  poster,
+  title,
+  caption,
+}: {
+  src: string;
+  poster?: string;
+  title: string;
+  caption: string;
+}) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const reducedMotion = usePrefersReducedMotion();
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (reducedMotion) {
+      video.pause();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          void video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.35 }
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [reducedMotion]);
+
+  return (
+    <section className="mb-16 sm:mb-20" aria-labelledby="showcase-video-heading">
+      <div className="mb-6 max-w-3xl">
+        <p className="mb-3 text-[11px] font-mono uppercase tracking-widest text-brand-amber/80">Product demo</p>
+        <h2 id="showcase-video-heading" className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          {title}
+        </h2>
+        <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">{caption}</p>
+      </div>
+
+      <figure className="relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)] ring-1 ring-white/5">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -inset-px rounded-2xl bg-[radial-gradient(ellipse_at_top,rgba(245,163,15,0.18),transparent_55%)]"
+        />
+        <div className="relative aspect-video w-full overflow-hidden bg-slate-950">
+          <video
+            ref={videoRef}
+            className="h-full w-full object-cover"
+            src={src}
+            poster={poster}
+            muted
+            playsInline
+            loop
+            autoPlay={!reducedMotion}
+            preload="metadata"
+            controls={false}
+            disablePictureInPicture
+            aria-label={title}
+          />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-slate-950/50 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/70 to-transparent" />
+          <div className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-slate-950/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-200 backdrop-blur-md">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-amber" />
+            Autoplay · muted
+          </div>
+        </div>
+        <figcaption className="sr-only">{caption}</figcaption>
+      </figure>
+    </section>
+  );
+}
+
+function SeoLandingHowItWorksFigure({
+  src,
+  alt,
+  caption,
+  width,
+  height,
+}: {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+}) {
+  return (
+    <figure className="mb-8 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/80 shadow-[0_28px_70px_-42px_rgba(0,0,0,0.95)] ring-1 ring-brand-amber/10">
+      <div className="relative w-full">
+        <Image
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          quality={95}
+          sizes="(max-width: 1280px) 94vw, 1120px"
+          className="h-auto w-full object-contain"
+        />
+      </div>
+      <figcaption className="border-t border-slate-800/80 px-4 py-3 text-sm leading-relaxed text-slate-400 sm:px-5 sm:py-3.5">
+        {caption}
+      </figcaption>
+    </figure>
   );
 }
 
@@ -220,6 +336,16 @@ export function SeoLandingPage({ slug }: { slug: SeoLandingSlug }) {
           )}
         </section>
 
+        {/* Product demo video — after solution, before feature grid */}
+        {copy.showcaseVideo ? (
+          <SeoLandingShowcaseVideo
+            src={copy.showcaseVideo.src}
+            poster={copy.showcaseVideo.poster}
+            title={copy.showcaseVideo.title}
+            caption={copy.showcaseVideo.caption}
+          />
+        ) : null}
+
         {/* Features */}
         <section className="mb-16 sm:mb-20" aria-labelledby="features-heading">
           <p className="text-[11px] font-mono uppercase tracking-widest text-brand-amber/80 mb-3">{ui.featuresLabel}</p>
@@ -278,6 +404,15 @@ export function SeoLandingPage({ slug }: { slug: SeoLandingSlug }) {
           <h2 id="how-heading" className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight mb-8">
             {copy.howItWorks.title}
           </h2>
+          {copy.howItWorksImage ? (
+            <SeoLandingHowItWorksFigure
+              src={copy.howItWorksImage.src}
+              alt={copy.howItWorksImage.alt}
+              caption={copy.howItWorksImage.caption}
+              width={copy.howItWorksImage.width}
+              height={copy.howItWorksImage.height}
+            />
+          ) : null}
           <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
             {copy.howItWorks.steps.map((step, i) => (
               <li

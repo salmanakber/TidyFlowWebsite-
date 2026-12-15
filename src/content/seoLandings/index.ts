@@ -29,7 +29,8 @@ export function getSeoLandingCopy(slug: SeoLandingSlug, language: string): SeoLa
   if (!base) throw new Error(`Unknown SEO landing slug: ${slug}`);
   if (language === "en") return base;
   const pack = LOCALE_PACKS[language]?.[slug];
-  return pack || base;
+  // Merge so optional EN media (video / how-it-works art) still appears on translated pages.
+  return pack ? { ...base, ...pack } : base;
 }
 
 export function getSeoLandingNavLabel(slug: SeoLandingSlug, language: string): string {
