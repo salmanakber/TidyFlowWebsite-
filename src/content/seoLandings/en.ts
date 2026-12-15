@@ -470,6 +470,11 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
     heroSubtitle:
       "Aimed at B2B commercial buyers (offices, retail, facilities) who need account-level QC and client-facing proof — not generic contract SLA paperwork. For SLA visit proof and multi-site contract books, use contract cleaning software.",
     navLabel: "Commercial cleaning",
+    heroVideo: {
+      src: "/videos/commercial-cleaning-software-demo.mp4",
+      ariaLabel:
+        "Product showcase of TidyFlow commercial cleaning software: multi-site schedules, quality checks, and client-ready proof",
+    },
     problems: {
       title: "Commercial account work needs more than a calendar app",
       items: [

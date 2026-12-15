@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { CreditCard, ShieldCheck, Smartphone, Star } from "lucide-react";
+import { BadgeCheck, CreditCard, Smartphone, Sparkles } from "lucide-react";
 
 type TrustItem = {
   title: string;
@@ -33,21 +33,21 @@ const DEFAULT_ITEMS: TrustItem[] = [
 ];
 
 function TrustIcon({ name }: { name: TrustItem["icon"] }) {
-  const className = "h-4 w-4 text-brand-amber";
+  const className = "h-5 w-5 text-brand-amber";
   switch (name) {
     case "card":
-      return <CreditCard className={className} aria-hidden strokeWidth={1.75} />;
+      return <CreditCard className={className} aria-hidden strokeWidth={1.6} />;
     case "device":
-      return <Smartphone className={className} aria-hidden strokeWidth={1.75} />;
+      return <Smartphone className={className} aria-hidden strokeWidth={1.6} />;
     case "shield":
-      return <ShieldCheck className={className} aria-hidden strokeWidth={1.75} />;
+      return <BadgeCheck className={className} aria-hidden strokeWidth={1.6} />;
     default:
-      return <Star className={className} fill="currentColor" aria-hidden />;
+      return <Sparkles className={className} aria-hidden strokeWidth={1.6} />;
   }
 }
 
 /**
- * Clean trust list under bottom CTAs — soft stack, no card borders.
+ * Polished trust cues under bottom CTAs — open spacing, larger icons, no card chrome.
  */
 export default function CtaTrustStrip({
   items = DEFAULT_ITEMS,
@@ -62,15 +62,17 @@ export default function CtaTrustStrip({
       role="list"
       aria-label="Why teams start with TidyFlow"
     >
-      <ul className="flex flex-col gap-5 sm:gap-6">
+      <ul className="flex flex-col gap-7">
         {items.map((item) => (
-          <li key={item.title} role="listitem" className="flex items-start gap-3.5">
-            <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-amber/10 text-brand-amber">
+          <li key={item.title} role="listitem" className="flex items-start gap-4">
+            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-amber/20 to-brand-amber/5 text-brand-amber shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] ring-1 ring-brand-amber/20">
               <TrustIcon name={item.icon} />
             </span>
-            <div className="min-w-0 pt-0.5">
-              <p className="text-sm font-medium leading-snug text-slate-100">{item.title}</p>
-              <p className="mt-0.5 text-xs leading-relaxed text-slate-500">{item.subtitle}</p>
+            <div className="min-w-0 pt-1">
+              <p className="text-[15px] font-semibold leading-snug tracking-tight text-white">
+                {item.title}
+              </p>
+              <p className="mt-1 text-sm leading-relaxed text-slate-400">{item.subtitle}</p>
             </div>
           </li>
         ))}

@@ -63,7 +63,7 @@ function CtaRow({
   showTrust?: boolean;
 }) {
   return (
-    <div className={`flex flex-col gap-5 ${compact ? "" : "pt-2"} ${showTrust ? "h-full" : ""}`}>
+    <div className={`flex flex-col ${compact ? "" : "pt-2"} ${showTrust ? "h-full gap-10" : "gap-5"}`}>
       <div className="flex flex-wrap gap-3">
         <a href={SUBSCRIBE_BASE_URL} className="btn-primary px-6 py-3.5 text-sm">
           {ui.ctaTrial}
