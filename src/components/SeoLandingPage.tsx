@@ -124,28 +124,26 @@ function SeoLandingHeroVideo({
   }, [reducedMotion]);
 
   return (
-    <div className="relative w-full lg:scale-[1.04] lg:origin-center">
+    <div className="relative mx-auto w-full max-w-[560px] lg:ml-auto lg:mr-0 lg:max-w-none">
       <div
         aria-hidden
-        className="pointer-events-none absolute -inset-5 rounded-[1.85rem] bg-[radial-gradient(ellipse_at_center,rgba(245,163,15,0.24),transparent_65%)] blur-2xl"
+        className="pointer-events-none absolute -inset-4 rounded-[1.75rem] bg-[radial-gradient(ellipse_at_center,rgba(245,163,15,0.18),transparent_65%)] blur-2xl"
       />
-      <figure className="relative overflow-hidden rounded-2xl border border-slate-700/80 bg-black p-1 shadow-[0_40px_100px_-48px_rgba(0,0,0,0.95)] ring-1 ring-white/10 sm:p-1.5">
-        <div className="overflow-hidden rounded-xl bg-black">
-          <div className="relative aspect-video w-full bg-black">
-            <video
-              ref={videoRef}
-              className="h-full w-full object-contain bg-black"
-              src={src}
-              muted
-              playsInline
-              loop
-              autoPlay={!reducedMotion}
-              preload="auto"
-              controls={false}
-              disablePictureInPicture
-              aria-label={ariaLabel}
-            />
-          </div>
+      <figure className="relative overflow-hidden rounded-2xl border border-slate-700/70 bg-black shadow-[0_32px_80px_-44px_rgba(0,0,0,0.9)]">
+        <div className="relative aspect-video w-full bg-black">
+          <video
+            ref={videoRef}
+            className="h-full w-full object-contain bg-black"
+            src={src}
+            muted
+            playsInline
+            loop
+            autoPlay={!reducedMotion}
+            preload="auto"
+            controls={false}
+            disablePictureInPicture
+            aria-label={ariaLabel}
+          />
         </div>
       </figure>
     </div>
@@ -349,16 +347,14 @@ export function SeoLandingPage({ slug }: { slug: SeoLandingSlug }) {
     <MarketingShell>
       <article className="pb-28">
         {copy.heroVideo ? (
-          <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-2 mb-16 sm:mb-20">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 mb-16 sm:mb-20">
             {crumbs}
-            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-x-8 xl:gap-x-10">
-              <header className="space-y-5 lg:col-span-5">{heroCopy}</header>
-              <div className="lg:col-span-7">
-                <SeoLandingHeroVideo
-                  src={copy.heroVideo.src}
-                  ariaLabel={copy.heroVideo.ariaLabel}
-                />
-              </div>
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-x-10 xl:gap-x-12">
+              <header className="space-y-5">{heroCopy}</header>
+              <SeoLandingHeroVideo
+                src={copy.heroVideo.src}
+                ariaLabel={copy.heroVideo.ariaLabel}
+              />
             </div>
           </div>
         ) : copy.heroImage ? (

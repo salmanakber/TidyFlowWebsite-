@@ -33,7 +33,7 @@ const DEFAULT_ITEMS: TrustItem[] = [
 ];
 
 function TrustIcon({ name }: { name: TrustItem["icon"] }) {
-  const className = "h-[18px] w-[18px] text-brand-amber";
+  const className = "h-4 w-4 text-brand-amber";
   switch (name) {
     case "card":
       return <CreditCard className={className} aria-hidden strokeWidth={1.75} />;
@@ -47,8 +47,7 @@ function TrustIcon({ name }: { name: TrustItem["icon"] }) {
 }
 
 /**
- * Tall panel under bottom CTAs — stacked rows that fill the blank beside Related,
- * not a flat horizontal strip.
+ * Clean trust list under bottom CTAs — soft stack, no card borders.
  */
 export default function CtaTrustStrip({
   items = DEFAULT_ITEMS,
@@ -59,44 +58,19 @@ export default function CtaTrustStrip({
 }) {
   return (
     <div
-      className={`cta-trust-panel relative flex h-full min-h-[18rem] flex-col overflow-hidden rounded-2xl border border-slate-800/90 bg-slate-950 ${className}`}
+      className={`cta-trust-panel relative ${className}`}
       role="list"
       aria-label="Why teams start with TidyFlow"
     >
-      {/* Atmosphere */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(245,163,15,0.14),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(56,189,248,0.1),transparent_50%)]"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-y-0 left-0 w-px bg-gradient-to-b from-transparent via-brand-amber/50 to-transparent"
-      />
-
-      <div className="relative border-b border-slate-800/80 px-5 py-3.5 sm:px-6">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-amber/90">
-          Why operators start here
-        </p>
-      </div>
-
-      <ul className="relative flex flex-1 flex-col divide-y divide-slate-800/70">
-        {items.map((item, i) => (
-          <li
-            key={item.title}
-            role="listitem"
-            className="group flex flex-1 items-center gap-4 px-5 py-3.5 transition-colors hover:bg-white/[0.03] sm:gap-5 sm:px-6 sm:py-4"
-          >
-            <span className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand-amber/25 bg-brand-amber/10 shadow-[0_0_28px_-10px_rgba(245,163,15,0.7)]">
+      <ul className="flex flex-col gap-5 sm:gap-6">
+        {items.map((item) => (
+          <li key={item.title} role="listitem" className="flex items-start gap-3.5">
+            <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-amber/10 text-brand-amber">
               <TrustIcon name={item.icon} />
-              <span
-                aria-hidden
-                className="absolute -left-[1.35rem] top-1/2 hidden h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-brand-amber sm:block"
-                style={{ opacity: 0.35 + i * 0.15 }}
-              />
             </span>
-            <div className="min-w-0">
-              <p className="text-sm font-semibold leading-snug text-white">{item.title}</p>
-              <p className="mt-0.5 text-xs leading-relaxed text-slate-400">{item.subtitle}</p>
+            <div className="min-w-0 pt-0.5">
+              <p className="text-sm font-medium leading-snug text-slate-100">{item.title}</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-slate-500">{item.subtitle}</p>
             </div>
           </li>
         ))}
