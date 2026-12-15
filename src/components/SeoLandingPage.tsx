@@ -63,7 +63,7 @@ function CtaRow({
   showTrust?: boolean;
 }) {
   return (
-    <div className={`space-y-5 ${compact ? "" : "pt-2"}`}>
+    <div className={`flex flex-col gap-5 ${compact ? "" : "pt-2"} ${showTrust ? "h-full" : ""}`}>
       <div className="flex flex-wrap gap-3">
         <a href={SUBSCRIBE_BASE_URL} className="btn-primary px-6 py-3.5 text-sm">
           {ui.ctaTrial}
@@ -82,19 +82,17 @@ function CtaRow({
           {ui.ctaFeatures}
         </Link>
       </div>
-      {showTrust ? <CtaTrustStrip /> : null}
+      {showTrust ? <CtaTrustStrip className="flex-1" /> : null}
     </div>
   );
 }
 
-/** Hero-framed muted autoplay video (scheduling and similar landings). */
+/** Hero-framed muted autoplay video (scheduling and similar landings). No poster flash. */
 function SeoLandingHeroVideo({
   src,
-  poster,
   ariaLabel,
 }: {
   src: string;
-  poster?: string;
   ariaLabel: string;
 }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -107,31 +105,37 @@ function SeoLandingHeroVideo({
       video.pause();
       return;
     }
+    const tryPlay = () => {
+      void video.play().catch(() => {});
+    };
+    // Start as soon as media can play — avoids any static first-frame flash
+    if (video.readyState >= 2) tryPlay();
+    else video.addEventListener("loadeddata", tryPlay, { once: true });
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) void video.play().catch(() => {});
+        if (entry.isIntersecting) tryPlay();
         else video.pause();
       },
-      { threshold: 0.25 }
+      { threshold: 0.2 }
     );
     observer.observe(video);
     return () => observer.disconnect();
   }, [reducedMotion]);
 
   return (
-    <div className="relative">
+    <div className="relative w-full lg:scale-[1.04] lg:origin-center">
       <div
         aria-hidden
-        className="pointer-events-none absolute -inset-4 rounded-[1.75rem] bg-[radial-gradient(ellipse_at_center,rgba(245,163,15,0.2),transparent_65%)] blur-2xl"
+        className="pointer-events-none absolute -inset-5 rounded-[1.85rem] bg-[radial-gradient(ellipse_at_center,rgba(245,163,15,0.24),transparent_65%)] blur-2xl"
       />
-      <figure className="relative overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-950 p-1.5 shadow-[0_36px_90px_-48px_rgba(0,0,0,0.95)] ring-1 ring-white/10 sm:p-2">
-        <div className="overflow-hidden rounded-xl border border-slate-800 bg-black">
-          <div className="relative aspect-video w-full">
+      <figure className="relative overflow-hidden rounded-2xl border border-slate-700/80 bg-black p-1 shadow-[0_40px_100px_-48px_rgba(0,0,0,0.95)] ring-1 ring-white/10 sm:p-1.5">
+        <div className="overflow-hidden rounded-xl bg-black">
+          <div className="relative aspect-video w-full bg-black">
             <video
               ref={videoRef}
               className="h-full w-full object-contain bg-black"
               src={src}
-              poster={poster}
               muted
               playsInline
               loop
@@ -345,15 +349,16 @@ export function SeoLandingPage({ slug }: { slug: SeoLandingSlug }) {
     <MarketingShell>
       <article className="pb-28">
         {copy.heroVideo ? (
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 mb-16 sm:mb-20">
+          <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-2 mb-16 sm:mb-20">
             {crumbs}
-            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-x-10 xl:gap-x-12">
-              <header className="space-y-5">{heroCopy}</header>
-              <SeoLandingHeroVideo
-                src={copy.heroVideo.src}
-                poster={copy.heroVideo.poster}
-                ariaLabel={copy.heroVideo.ariaLabel}
-              />
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-x-8 xl:gap-x-10">
+              <header className="space-y-5 lg:col-span-5">{heroCopy}</header>
+              <div className="lg:col-span-7">
+                <SeoLandingHeroVideo
+                  src={copy.heroVideo.src}
+                  ariaLabel={copy.heroVideo.ariaLabel}
+                />
+              </div>
             </div>
           </div>
         ) : copy.heroImage ? (
@@ -585,8 +590,8 @@ export function SeoLandingPage({ slug }: { slug: SeoLandingSlug }) {
         </section>
 
         {/* Bottom CTA + related */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-4 border-t border-slate-800">
-          <div className="lg:col-span-7 space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-4 border-t border-slate-800 lg:items-stretch">
+          <div className="lg:col-span-7 flex flex-col gap-5">
             <CtaRow ui={ui} showTrust />
           </div>
           {relatedFromConfig.length > 0 && (

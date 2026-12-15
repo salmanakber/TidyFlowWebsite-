@@ -68,7 +68,6 @@ export type SeoLandingCopy = {
   /** Optional muted autoplay video framed in the hero (replaces plain header) */
   heroVideo?: {
     src: string;
-    poster?: string;
     ariaLabel: string;
   };
   /** Optional silent autoplay demo video (looping product walkthrough) */

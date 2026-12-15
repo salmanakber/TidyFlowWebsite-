@@ -13,42 +13,42 @@ const DEFAULT_ITEMS: TrustItem[] = [
   {
     icon: "stars",
     title: "Rated on Capterra & G2",
-    subtitle: "Trusted by cleaning operators",
+    subtitle: "Trusted by cleaning operators worldwide",
   },
   {
     icon: "card",
     title: "No credit card required",
-    subtitle: "14-day free trial",
+    subtitle: "Start a 14-day free trial instantly",
   },
   {
     icon: "device",
     title: "Web + iOS & Android",
-    subtitle: "Works offline in the field",
+    subtitle: "Offline-ready field app for night crews",
   },
   {
     icon: "shield",
     title: "Cancel anytime",
-    subtitle: "Self-serve plans, zero lock-in",
+    subtitle: "Self-serve plans with zero lock-in",
   },
 ];
 
 function TrustIcon({ name }: { name: TrustItem["icon"] }) {
-  const className = "h-4 w-4 sm:h-[18px] sm:w-[18px] text-brand-amber shrink-0";
+  const className = "h-[18px] w-[18px] text-brand-amber";
   switch (name) {
     case "card":
-      return <CreditCard className={className} aria-hidden />;
+      return <CreditCard className={className} aria-hidden strokeWidth={1.75} />;
     case "device":
-      return <Smartphone className={className} aria-hidden />;
+      return <Smartphone className={className} aria-hidden strokeWidth={1.75} />;
     case "shield":
-      return <ShieldCheck className={className} aria-hidden />;
+      return <ShieldCheck className={className} aria-hidden strokeWidth={1.75} />;
     default:
       return <Star className={className} fill="currentColor" aria-hidden />;
   }
 }
 
 /**
- * Compact social-proof strip under CTA buttons — fills empty space next to
- * related-links columns without looking like a heavy banner.
+ * Tall panel under bottom CTAs — stacked rows that fill the blank beside Related,
+ * not a flat horizontal strip.
  */
 export default function CtaTrustStrip({
   items = DEFAULT_ITEMS,
@@ -59,29 +59,48 @@ export default function CtaTrustStrip({
 }) {
   return (
     <div
-      className={`cta-trust-strip rounded-2xl border border-slate-800/90 bg-slate-900/55 backdrop-blur-sm ${className}`}
+      className={`cta-trust-panel relative flex h-full min-h-[18rem] flex-col overflow-hidden rounded-2xl border border-slate-800/90 bg-slate-950 ${className}`}
       role="list"
       aria-label="Why teams start with TidyFlow"
     >
-      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-slate-800/50 sm:grid-cols-4">
-        {items.map((item) => (
-          <div
+      {/* Atmosphere */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(245,163,15,0.14),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(56,189,248,0.1),transparent_50%)]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-y-0 left-0 w-px bg-gradient-to-b from-transparent via-brand-amber/50 to-transparent"
+      />
+
+      <div className="relative border-b border-slate-800/80 px-5 py-3.5 sm:px-6">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-amber/90">
+          Why operators start here
+        </p>
+      </div>
+
+      <ul className="relative flex flex-1 flex-col divide-y divide-slate-800/70">
+        {items.map((item, i) => (
+          <li
             key={item.title}
             role="listitem"
-            className="flex flex-col gap-1.5 bg-slate-950/80 px-3.5 py-3.5 sm:px-4 sm:py-4"
+            className="group flex flex-1 items-center gap-4 px-5 py-3.5 transition-colors hover:bg-white/[0.03] sm:gap-5 sm:px-6 sm:py-4"
           >
-            <div className="flex items-center gap-2">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-brand-amber/25 bg-brand-amber/10">
-                <TrustIcon name={item.icon} />
-              </span>
-              <p className="text-[12px] font-semibold leading-snug text-slate-100 sm:text-[13px]">
-                {item.title}
-              </p>
+            <span className="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand-amber/25 bg-brand-amber/10 shadow-[0_0_28px_-10px_rgba(245,163,15,0.7)]">
+              <TrustIcon name={item.icon} />
+              <span
+                aria-hidden
+                className="absolute -left-[1.35rem] top-1/2 hidden h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-brand-amber sm:block"
+                style={{ opacity: 0.35 + i * 0.15 }}
+              />
+            </span>
+            <div className="min-w-0">
+              <p className="text-sm font-semibold leading-snug text-white">{item.title}</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-slate-400">{item.subtitle}</p>
             </div>
-            <p className="pl-9 text-[11px] leading-snug text-slate-500 sm:text-xs">{item.subtitle}</p>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

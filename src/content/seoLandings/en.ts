@@ -665,7 +665,6 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
     navLabel: "Scheduling",
     heroVideo: {
       src: "/videos/cleaning-scheduling-software-demo.mp4",
-      poster: "/images/cleaning-scheduling-software-demo-poster.jpg",
       ariaLabel:
         "Animated walkthrough of TidyFlow cleaning scheduling workflow: plan rotas, assign cleaners, notify the field app, and adjust jobs",
     },
