@@ -195,20 +195,22 @@ function SeoLandingHowItWorksFigure({
   height: number;
 }) {
   return (
-    <figure className="mb-8 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-[0_28px_70px_-42px_rgba(0,0,0,0.95)] ring-1 ring-brand-amber/10">
-      <div className="relative w-full bg-black">
-        <Image
-          src={src}
-          alt={alt}
-          width={width}
-          height={height}
-          quality={100}
-          unoptimized
-          sizes="(max-width: 1280px) 96vw, 1200px"
-          className="h-auto w-full object-contain"
-        />
+    <figure className="mb-8 mx-auto w-full max-w-[880px]">
+      <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/90 p-3 sm:p-5 shadow-[0_28px_70px_-42px_rgba(0,0,0,0.95)] ring-1 ring-brand-amber/10">
+        <div className="relative mx-auto w-full max-w-[760px] overflow-hidden rounded-xl bg-black">
+          <Image
+            src={src}
+            alt={alt}
+            width={width}
+            height={height}
+            quality={100}
+            unoptimized
+            sizes="(max-width: 840px) 92vw, 760px"
+            className="h-auto w-full object-contain"
+          />
+        </div>
       </div>
-      <figcaption className="border-t border-slate-800/80 px-4 py-3 text-sm leading-relaxed text-slate-400 sm:px-5 sm:py-3.5">
+      <figcaption className="mx-auto mt-3 max-w-[760px] px-1 text-center text-sm leading-relaxed text-slate-400">
         {caption}
       </figcaption>
     </figure>
