@@ -15,6 +15,7 @@ import {
 import { SUBSCRIBE_BASE_URL } from "@/src/config/appLinks";
 import { SOLUTION_RELATED } from "@/src/lib/internalLinks";
 import { SITE_URL, buildCustomPageMetadata, resolveSeoLanguage } from "@/src/utils/seo";
+import CtaTrustStrip from "@/src/components/CtaTrustStrip";
 
 const HERO_IMG = "/images/best-commercial-cleaning-software-hero.jpg";
 const HERO_WIDTH = 2688;
@@ -597,20 +598,23 @@ export default async function BestCommercialCleaningSoftwarePage(_props: PagePro
                 then decide with real field data.
               </p>
             </div>
-            <div className="flex flex-wrap gap-2">
-              <a
-                href={SUBSCRIBE_BASE_URL}
-                className="btn-primary px-5 py-3 text-sm"
-              >
-                <Sparkles size={15} aria-hidden />
-                Start free trial
-              </a>
-              <Link
-                href="/pricing"
-                className="inline-flex items-center rounded-xl border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-brand-amber/50"
-              >
-                View pricing
-              </Link>
+            <div className="flex w-full flex-col gap-4 lg:max-w-md">
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href={SUBSCRIBE_BASE_URL}
+                  className="btn-primary px-5 py-3 text-sm"
+                >
+                  <Sparkles size={15} aria-hidden />
+                  Start free trial
+                </a>
+                <Link
+                  href="/pricing"
+                  className="inline-flex items-center rounded-xl border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-brand-amber/50"
+                >
+                  View pricing
+                </Link>
+              </div>
+              <CtaTrustStrip />
             </div>
           </div>
         </aside>

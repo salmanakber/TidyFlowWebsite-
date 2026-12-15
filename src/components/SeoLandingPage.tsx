@@ -22,6 +22,7 @@ import {
 import { MarketingShell } from "./MarketingSite";
 import { BlogRichText } from "./BlogRichText";
 import SeoLandingHeroBanner from "./SeoLandingHeroBanner";
+import CtaTrustStrip from "./CtaTrustStrip";
 import { useSite } from "../context/SiteContext";
 import { usePrefersReducedMotion } from "../hooks/useInViewOnce";
 import { SUBSCRIBE_BASE_URL } from "../config/appLinks";
@@ -54,31 +55,95 @@ function LandingIcon({ name, className }: { name: string; className?: string }) 
 function CtaRow({
   ui,
   compact,
+  showTrust,
 }: {
   ui: ReturnType<typeof getSeoLandingUi>;
   compact?: boolean;
+  /** Fills empty space under buttons (bottom CTA + related column layout). */
+  showTrust?: boolean;
 }) {
   return (
-    <div className={`flex flex-wrap gap-3 ${compact ? "" : "pt-2"}`}>
-      <a
-        href={SUBSCRIBE_BASE_URL}
-        className="btn-primary px-6 py-3.5 text-sm"
-      >
-        {ui.ctaTrial}
-        <ArrowRight size={15} />
-      </a>
-      <Link
-        href="/pricing"
-        className="px-6 py-3.5 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-200 font-semibold rounded-xl text-sm transition-all"
-      >
-        {ui.ctaPricing}
-      </Link>
-      <Link
-        href="/features"
-        className="px-6 py-3.5 bg-slate-900/60 border border-slate-800 hover:border-slate-700 text-slate-300 font-semibold rounded-xl text-sm transition-all hidden sm:inline-flex"
-      >
-        {ui.ctaFeatures}
-      </Link>
+    <div className={`space-y-5 ${compact ? "" : "pt-2"}`}>
+      <div className="flex flex-wrap gap-3">
+        <a href={SUBSCRIBE_BASE_URL} className="btn-primary px-6 py-3.5 text-sm">
+          {ui.ctaTrial}
+          <ArrowRight size={15} />
+        </a>
+        <Link
+          href="/pricing"
+          className="px-6 py-3.5 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-200 font-semibold rounded-xl text-sm transition-all"
+        >
+          {ui.ctaPricing}
+        </Link>
+        <Link
+          href="/features"
+          className="px-6 py-3.5 bg-slate-900/60 border border-slate-800 hover:border-slate-700 text-slate-300 font-semibold rounded-xl text-sm transition-all hidden sm:inline-flex"
+        >
+          {ui.ctaFeatures}
+        </Link>
+      </div>
+      {showTrust ? <CtaTrustStrip /> : null}
+    </div>
+  );
+}
+
+/** Hero-framed muted autoplay video (scheduling and similar landings). */
+function SeoLandingHeroVideo({
+  src,
+  poster,
+  ariaLabel,
+}: {
+  src: string;
+  poster?: string;
+  ariaLabel: string;
+}) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const reducedMotion = usePrefersReducedMotion();
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (reducedMotion) {
+      video.pause();
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) void video.play().catch(() => {});
+        else video.pause();
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [reducedMotion]);
+
+  return (
+    <div className="relative">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -inset-4 rounded-[1.75rem] bg-[radial-gradient(ellipse_at_center,rgba(245,163,15,0.2),transparent_65%)] blur-2xl"
+      />
+      <figure className="relative overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-950 p-1.5 shadow-[0_36px_90px_-48px_rgba(0,0,0,0.95)] ring-1 ring-white/10 sm:p-2">
+        <div className="overflow-hidden rounded-xl border border-slate-800 bg-black">
+          <div className="relative aspect-video w-full">
+            <video
+              ref={videoRef}
+              className="h-full w-full object-contain bg-black"
+              src={src}
+              poster={poster}
+              muted
+              playsInline
+              loop
+              autoPlay={!reducedMotion}
+              preload="auto"
+              controls={false}
+              disablePictureInPicture
+              aria-label={ariaLabel}
+            />
+          </div>
+        </div>
+      </figure>
     </div>
   );
 }
@@ -256,12 +321,16 @@ export function SeoLandingPage({ slug }: { slug: SeoLandingSlug }) {
     </nav>
   );
 
+  const heroEyebrow = (
+    <p className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-brand-amber/25 bg-brand-amber/10 text-brand-amber text-xs font-semibold backdrop-blur-sm">
+      <LandingIcon name={def.icon} className="text-brand-amber" />
+      {copy.eyebrow}
+    </p>
+  );
+
   const heroCopy = (
     <>
-      <p className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-brand-amber/25 bg-brand-amber/10 text-brand-amber text-xs font-semibold backdrop-blur-sm">
-        <LandingIcon name={def.icon} className="text-brand-amber" />
-        {copy.eyebrow}
-      </p>
+      {heroEyebrow}
       <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.12] drop-shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
         {copy.h1}
       </h1>
@@ -275,7 +344,19 @@ export function SeoLandingPage({ slug }: { slug: SeoLandingSlug }) {
   return (
     <MarketingShell>
       <article className="pb-28">
-        {copy.heroImage ? (
+        {copy.heroVideo ? (
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 mb-16 sm:mb-20">
+            {crumbs}
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-x-10 xl:gap-x-12">
+              <header className="space-y-5">{heroCopy}</header>
+              <SeoLandingHeroVideo
+                src={copy.heroVideo.src}
+                poster={copy.heroVideo.poster}
+                ariaLabel={copy.heroVideo.ariaLabel}
+              />
+            </div>
+          </div>
+        ) : copy.heroImage ? (
           <SeoLandingHeroBanner src={copy.heroImage.src} alt={copy.heroImage.alt}>
             {crumbs}
             <header className="space-y-5">{heroCopy}</header>
@@ -506,7 +587,7 @@ export function SeoLandingPage({ slug }: { slug: SeoLandingSlug }) {
         {/* Bottom CTA + related */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-4 border-t border-slate-800">
           <div className="lg:col-span-7 space-y-6">
-            <CtaRow ui={ui} />
+            <CtaRow ui={ui} showTrust />
           </div>
           {relatedFromConfig.length > 0 && (
             <aside className="lg:col-span-5 space-y-4">

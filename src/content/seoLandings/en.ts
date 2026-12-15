@@ -663,6 +663,12 @@ export const SEO_LANDING_EN: Record<SeoLandingSlug, SeoLandingCopy> = {
     heroSubtitle:
       "Office-side rota planning for mixed books (residential + commercial): weekly rotas, recurring property visits, leave-aware assignment, and instant field-app updates. Planning night janitorial routes that also need GPS and offline proof? See janitorial scheduling software.",
     navLabel: "Scheduling",
+    heroVideo: {
+      src: "/videos/cleaning-scheduling-software-demo.mp4",
+      poster: "/images/cleaning-scheduling-software-demo-poster.jpg",
+      ariaLabel:
+        "Animated walkthrough of TidyFlow cleaning scheduling workflow: plan rotas, assign cleaners, notify the field app, and adjust jobs",
+    },
     problems: {
       title: "Scheduling breaks when the tool ignores cleaning reality",
       items: [

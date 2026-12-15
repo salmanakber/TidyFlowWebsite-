@@ -18,6 +18,7 @@ import {
   WifiOff,
 } from "lucide-react";
 import { MarketingShell } from "./MarketingSite";
+import CtaTrustStrip from "./CtaTrustStrip";
 import { useSite } from "../context/SiteContext";
 import { SUBSCRIBE_BASE_URL } from "../config/appLinks";
 import {
@@ -247,20 +248,23 @@ export function WhatsNewFeaturePage({ slug }: { slug: NewFeatureSlug }) {
               </div>
             </section>
 
-            <div className="flex flex-wrap gap-3 pt-2">
-              <a
-                href={SUBSCRIBE_BASE_URL}
-                className="btn-primary px-6 py-3.5 text-sm"
-              >
-                {ui.ctaTrial}
-                <ArrowRight size={15} />
-              </a>
-              <Link
-                href="/documentation"
-                className="px-6 py-3.5 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-200 font-semibold rounded-xl text-sm transition-all"
-              >
-                {ui.ctaDocs}
-              </Link>
+            <div className="space-y-5 pt-2">
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href={SUBSCRIBE_BASE_URL}
+                  className="btn-primary px-6 py-3.5 text-sm"
+                >
+                  {ui.ctaTrial}
+                  <ArrowRight size={15} />
+                </a>
+                <Link
+                  href="/documentation"
+                  className="px-6 py-3.5 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-200 font-semibold rounded-xl text-sm transition-all"
+                >
+                  {ui.ctaDocs}
+                </Link>
+              </div>
+              <CtaTrustStrip />
             </div>
           </div>
 

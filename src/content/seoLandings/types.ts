@@ -65,6 +65,12 @@ export type SeoLandingCopy = {
   navLabel: string;
   /** Optional product showcase image under the hero */
   heroImage?: { src: string; alt: string };
+  /** Optional muted autoplay video framed in the hero (replaces plain header) */
+  heroVideo?: {
+    src: string;
+    poster?: string;
+    ariaLabel: string;
+  };
   /** Optional silent autoplay demo video (looping product walkthrough) */
   showcaseVideo?: {
     src: string;
