@@ -1,7 +1,6 @@
 /**
- * Desktop installer downloads for /download.
- * When the Windows build is ready, drop the .exe in /public/downloads/
- * and set windows.available = true (update filename/version if needed).
+ * Desktop downloads for /download.
+ * Swap files under /public/downloads/ and update href/filename/sizeLabel as needed.
  */
 export const DESKTOP_VERSION = "0.1.0";
 
@@ -14,6 +13,8 @@ export type DesktopPlatformRelease = {
   requirements: string;
   label: string;
   shortLabel: string;
+  /** Optional tip shown under the download button (e.g. Windows SmartScreen). */
+  installNote?: string;
 };
 
 export const DESKTOP_DOWNLOADS: Record<"mac" | "windows", DesktopPlatformRelease> = {
@@ -23,19 +24,20 @@ export const DESKTOP_DOWNLOADS: Record<"mac" | "windows", DesktopPlatformRelease
     href: "/downloads/TidyFlow-mac-0.1.0.dmg",
     filename: "TidyFlow-mac-0.1.0.dmg",
     sizeLabel: "6.7 MB",
-    requirements: "macOS 12 Monterey or later · Apple silicon & Intel",
-    label: "macOS",
+    requirements: "Works on Mac computers running macOS 12 or newer",
+    label: "Mac",
     shortLabel: "Mac",
   },
   windows: {
     id: "windows",
-    available: false,
-    // Upload TidyFlow-win-0.1.0.exe here, then flip available to true.
-    href: "/downloads/TidyFlow-win-0.1.0.exe",
-    filename: "TidyFlow-win-0.1.0.exe",
-    sizeLabel: null,
-    requirements: "Windows 10 or later · 64-bit",
+    available: true,
+    href: "/downloads/TidyFlow-win-0.1.0-setup.exe",
+    filename: "TidyFlow-win-0.1.0-setup.exe",
+    sizeLabel: "3.1 MB",
+    requirements: "Works on Windows 10 and 11 (64-bit)",
     label: "Windows",
     shortLabel: "Windows",
+    installNote:
+      "Tip: right-click the downloaded file → Run as administrator. If Windows shows an unknown publisher warning, choose More info → Run anyway to finish setup.",
   },
 };

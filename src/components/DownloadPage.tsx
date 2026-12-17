@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowDownToLine, Check, Clock3, MonitorSmartphone, Shield } from "lucide-react";
+import { ArrowDownToLine, Check, Info, MonitorSmartphone, Shield } from "lucide-react";
 import AppStoreButtons from "./AppStoreButtons";
 import { useSite } from "../context/SiteContext";
 import { DESKTOP_DOWNLOADS, DESKTOP_VERSION } from "../config/desktopDownloads";
@@ -26,9 +26,9 @@ function WindowsGlyph({ className }: { className?: string }) {
 }
 
 const HIGHLIGHTS = [
-  "Office dashboard for schedules, QC, and payroll",
-  "Same account as the field apps — one operations stack",
-  "Secure installers · update when a new build ships",
+  "Schedules, quality checks, and payroll in one place",
+  "Same login as your phone apps — office and floor stay aligned",
+  "Free updates from this page whenever a new version arrives",
 ];
 
 export default function DownloadPage() {
@@ -55,7 +55,8 @@ export default function DownloadPage() {
         <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-slate-700/50 to-transparent" />
       </div>
 
-      <div className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6 sm:pb-28 sm:pt-14 lg:px-8">
+      {/* Extra top padding so hero clears sticky header */}
+      <div className="mx-auto max-w-6xl px-4 pb-20 pt-20 sm:px-6 sm:pb-28 sm:pt-24 lg:px-8 lg:pt-28">
         {/* Hero */}
         <section className="relative mx-auto max-w-3xl text-center" aria-labelledby="download-hero">
           <motion.p
@@ -63,7 +64,7 @@ export default function DownloadPage() {
             className="mb-5 inline-flex items-center gap-2 rounded-full border border-brand-amber/25 bg-brand-amber/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-amber"
           >
             <MonitorSmartphone className="h-3.5 w-3.5" aria-hidden />
-            Desktop &amp; mobile
+            Office &amp; field
           </motion.p>
 
           <motion.p
@@ -78,15 +79,15 @@ export default function DownloadPage() {
             {...fade(0.1)}
             className="mt-4 font-display text-2xl font-bold tracking-tight text-slate-100 sm:text-3xl lg:text-[2.15rem] lg:leading-tight"
           >
-            Download the ops desk your field team already runs on
+            Get the office app your field team already trusts
           </motion.h1>
 
           <motion.p
             {...fade(0.15)}
             className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg"
           >
-            Install the desktop app for office workflows — then grab iOS or Android for the floor.
-            One account. Zero spreadsheet chaos.
+            Put TidyFlow on your Mac or Windows computer — then keep iPhone and Android ready for
+            the crew. One account. Cleaner days.
           </motion.p>
 
           <motion.div
@@ -104,40 +105,48 @@ export default function DownloadPage() {
                 <ArrowDownToLine className="h-4 w-4 opacity-80" aria-hidden />
               </a>
             ) : null}
-            <a
-              href="#desktop"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/70 px-6 py-3.5 text-sm font-semibold text-slate-200 transition-colors hover:border-slate-500 hover:text-white"
-            >
-              All platforms
-            </a>
+            {windows.available ? (
+              <a
+                href={windows.href}
+                download={windows.filename}
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/70 px-6 py-3.5 text-sm font-semibold text-slate-200 transition-colors hover:border-slate-500 hover:text-white"
+              >
+                <WindowsGlyph className="h-4 w-4" />
+                Download for Windows
+              </a>
+            ) : (
+              <a
+                href="#desktop"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/70 px-6 py-3.5 text-sm font-semibold text-slate-200 transition-colors hover:border-slate-500 hover:text-white"
+              >
+                All platforms
+              </a>
+            )}
           </motion.div>
 
-          <motion.p
-            {...fade(0.25)}
-            className="mt-4 text-xs text-slate-500"
-          >
+          <motion.p {...fade(0.25)} className="mt-4 text-xs text-slate-500">
             Version {DESKTOP_VERSION}
-            {mac.sizeLabel ? ` · Mac ${mac.sizeLabel}` : ""}
-            {windows.available ? "" : " · Windows coming soon"}
+            {mac.available && mac.sizeLabel ? ` · Mac ${mac.sizeLabel}` : ""}
+            {windows.available && windows.sizeLabel ? ` · Windows ${windows.sizeLabel}` : ""}
           </motion.p>
         </section>
 
         {/* Desktop platforms */}
-        <section id="desktop" className="mt-16 scroll-mt-24 sm:mt-20" aria-labelledby="desktop-heading">
+        <section id="desktop" className="mt-16 scroll-mt-28 sm:mt-20" aria-labelledby="desktop-heading">
           <motion.div {...fade(0.28)} className="mb-8 text-center sm:mb-10">
             <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-brand-amber/80">
-              Desktop
+              Computer
             </p>
             <h2
               id="desktop-heading"
               className="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl"
             >
-              Choose your office machine
+              Choose your office computer
             </h2>
           </motion.div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
-            {/* macOS */}
+            {/* Mac */}
             <motion.article
               {...fade(0.32)}
               className="group relative overflow-hidden rounded-[1.35rem] border border-slate-700/80 bg-slate-950/80 p-6 sm:p-8"
@@ -151,15 +160,15 @@ export default function DownloadPage() {
                   <AppleGlyph className="h-7 w-7" />
                 </div>
                 <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
-                  Available
+                  Ready now
                 </span>
               </div>
               <h3 className="relative mt-6 font-display text-xl font-bold text-white sm:text-2xl">
                 {mac.label}
               </h3>
               <p className="relative mt-2 text-sm leading-relaxed text-slate-400">
-                Native installer for the office dashboard — schedules, quality, and payroll without
-                the browser tab maze.
+                Run TidyFlow on your Mac for schedules, quality, and payroll — without juggling a
+                dozen browser tabs.
               </p>
               <p className="relative mt-4 text-xs text-slate-500">{mac.requirements}</p>
               {mac.available ? (
@@ -169,7 +178,7 @@ export default function DownloadPage() {
                   className="btn-primary relative mt-7 inline-flex w-full items-center justify-center gap-2 px-5 py-3.5 text-sm sm:w-auto"
                 >
                   <ArrowDownToLine className="h-4 w-4" aria-hidden />
-                  Download .dmg
+                  Download for Mac
                   {mac.sizeLabel ? (
                     <span className="text-white/70">· {mac.sizeLabel}</span>
                   ) : null}
@@ -180,51 +189,52 @@ export default function DownloadPage() {
             {/* Windows */}
             <motion.article
               {...fade(0.38)}
-              className="group relative overflow-hidden rounded-[1.35rem] border border-slate-800 bg-slate-950/50 p-6 sm:p-8"
+              className="group relative overflow-hidden rounded-[1.35rem] border border-slate-700/80 bg-slate-950/80 p-6 sm:p-8"
             >
               <div
                 aria-hidden
-                className="pointer-events-none absolute -right-8 -top-10 h-40 w-40 rounded-full bg-sky-500/10 blur-3xl"
+                className="pointer-events-none absolute -right-8 -top-10 h-40 w-40 rounded-full bg-sky-500/15 blur-3xl"
               />
               <div className="relative flex items-start justify-between gap-4">
-                <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400/20 to-slate-800 text-sky-200 ring-1 ring-sky-400/25">
+                <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400/25 to-slate-800 text-sky-100 ring-1 ring-sky-400/30">
                   <WindowsGlyph className="h-7 w-7" />
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-600/60 bg-slate-900/80 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-300">
-                  <Clock3 className="h-3 w-3" aria-hidden />
-                  Coming soon
+                <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+                  Ready now
                 </span>
               </div>
               <h3 className="relative mt-6 font-display text-xl font-bold text-white sm:text-2xl">
                 {windows.label}
               </h3>
               <p className="relative mt-2 text-sm leading-relaxed text-slate-400">
-                Windows installer is on the way. This page unlocks the download the moment the
-                build ships — same account, same workflows.
+                Put TidyFlow on your Windows PC — same account, same workflows, ready for the
+                office desk.
               </p>
               <p className="relative mt-4 text-xs text-slate-500">{windows.requirements}</p>
               {windows.available ? (
-                <a
-                  href={windows.href}
-                  download={windows.filename}
-                  className="btn-primary relative mt-7 inline-flex w-full items-center justify-center gap-2 px-5 py-3.5 text-sm sm:w-auto"
-                >
-                  <ArrowDownToLine className="h-4 w-4" aria-hidden />
-                  Download .exe
-                  {windows.sizeLabel ? (
-                    <span className="text-white/70">· {windows.sizeLabel}</span>
+                <>
+                  <a
+                    href={windows.href}
+                    download={windows.filename}
+                    className="btn-primary relative mt-7 inline-flex w-full items-center justify-center gap-2 px-5 py-3.5 text-sm sm:w-auto"
+                  >
+                    <ArrowDownToLine className="h-4 w-4" aria-hidden />
+                    Download for Windows
+                    {windows.sizeLabel ? (
+                      <span className="text-white/70">· {windows.sizeLabel}</span>
+                    ) : null}
+                  </a>
+                  {windows.installNote ? (
+                    <p className="relative mt-4 flex gap-2.5 rounded-xl bg-sky-500/5 px-3.5 py-3 text-left text-xs leading-relaxed text-slate-400 ring-1 ring-sky-500/15">
+                      <Info
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-400"
+                        aria-hidden
+                      />
+                      <span>{windows.installNote}</span>
+                    </p>
                   ) : null}
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  disabled
-                  aria-disabled="true"
-                  className="relative mt-7 inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-slate-800 bg-slate-900/60 px-5 py-3.5 text-sm font-semibold text-slate-500 sm:w-auto"
-                >
-                  Windows build uploading soon
-                </button>
-              )}
+                </>
+              ) : null}
             </motion.article>
           </div>
         </section>
@@ -235,7 +245,10 @@ export default function DownloadPage() {
           className="mx-auto mt-12 grid max-w-3xl grid-cols-1 gap-4 sm:mt-14 sm:grid-cols-3 sm:gap-5"
         >
           {HIGHLIGHTS.map((item) => (
-            <li key={item} className="flex items-start gap-3 text-left sm:flex-col sm:items-center sm:text-center">
+            <li
+              key={item}
+              className="flex items-start gap-3 text-left sm:flex-col sm:items-center sm:text-center"
+            >
               <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-amber/15 text-brand-amber">
                 <Check className="h-4 w-4" strokeWidth={2.25} aria-hidden />
               </span>
@@ -257,7 +270,7 @@ export default function DownloadPage() {
           <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-6">
               <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-brand-amber/80">
-                Field apps
+                Phones &amp; tablets
               </p>
               <h2
                 id="mobile-heading"
@@ -266,8 +279,8 @@ export default function DownloadPage() {
                 iPhone &amp; Android for the crew
               </h2>
               <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-400 sm:text-base">
-                Jobs, GPS clocks, checklists, and offline sync — the same stack your desk uses,
-                built for night shifts and multi-site days.
+                Jobs, GPS clocks, checklists, and offline mode — built for night shifts and
+                multi-site days.
               </p>
             </div>
             <div className="lg:col-span-6 lg:justify-self-end">
@@ -276,20 +289,19 @@ export default function DownloadPage() {
           </div>
         </section>
 
-        {/* Quiet trust footer line */}
         <motion.div
           {...fade(0.48)}
           className="mt-12 flex flex-col items-center justify-center gap-3 text-center sm:mt-14 sm:flex-row sm:gap-6"
         >
           <p className="inline-flex items-center gap-2 text-xs text-slate-500">
             <Shield className="h-3.5 w-3.5 text-brand-amber/80" aria-hidden />
-            Official builds · grab updates from this page when new versions ship
+            Official downloads · come back here for the latest version
           </p>
           <Link
             href="/documentation"
             className="text-xs font-semibold text-slate-400 transition-colors hover:text-brand-amber"
           >
-            Setup docs →
+            Help center →
           </Link>
         </motion.div>
       </div>
