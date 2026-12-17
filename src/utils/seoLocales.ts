@@ -723,9 +723,77 @@ export const seoLocales: Record<string, Record<SeoPage, SeoMeta>> = {
 };
 
 export const extraPageSeo: Record<
-  "blog" | "careers",
+  "blog" | "careers" | "download",
   Record<string, { title: string; description: string; keywords: string }>
 > = {
+  download: {
+    en: {
+      title: "Download TidyFlow — Mac, Windows & Mobile Apps",
+      description:
+        "Download TidyFlow for macOS now. Windows desktop coming soon. Get the iOS and Android field apps for schedules, GPS clocks, and offline checklists.",
+      keywords:
+        "download TidyFlow, TidyFlow Mac, TidyFlow Windows, cleaning software download, TidyFlow desktop app, TidyFlow iOS, TidyFlow Android",
+    },
+    pt: {
+      title: "Baixar TidyFlow — Mac, Windows e Apps Móveis",
+      description:
+        "Baixe o TidyFlow para macOS agora. Windows em breve. Apps iOS e Android para equipes de campo.",
+      keywords: "baixar TidyFlow, TidyFlow Mac, TidyFlow Windows, app limpeza",
+    },
+    es: {
+      title: "Descargar TidyFlow — Mac, Windows y Apps Móviles",
+      description:
+        "Descarga TidyFlow para macOS ahora. Windows próximamente. Apps iOS y Android para equipos de campo.",
+      keywords: "descargar TidyFlow, TidyFlow Mac, TidyFlow Windows, app limpieza",
+    },
+    fr: {
+      title: "Télécharger TidyFlow — Mac, Windows et Apps Mobiles",
+      description:
+        "Téléchargez TidyFlow pour macOS. Windows bientôt. Apps iOS et Android pour les équipes terrain.",
+      keywords: "télécharger TidyFlow, TidyFlow Mac, TidyFlow Windows, app nettoyage",
+    },
+    de: {
+      title: "TidyFlow herunterladen — Mac, Windows & Mobile Apps",
+      description:
+        "TidyFlow für macOS jetzt laden. Windows folgt. iOS- und Android-Apps für Außenteams.",
+      keywords: "TidyFlow Download, TidyFlow Mac, TidyFlow Windows, Reinigungs-App",
+    },
+    pl: {
+      title: "Pobierz TidyFlow — Mac, Windows i Aplikacje Mobilne",
+      description:
+        "Pobierz TidyFlow na macOS. Windows wkrótce. Aplikacje iOS i Android dla zespołów terenowych.",
+      keywords: "pobierz TidyFlow, TidyFlow Mac, TidyFlow Windows, aplikacja sprzątanie",
+    },
+    no: {
+      title: "Last ned TidyFlow — Mac, Windows og Mobilapper",
+      description:
+        "Last ned TidyFlow for macOS nå. Windows kommer snart. iOS- og Android-apper for feltteam.",
+      keywords: "last ned TidyFlow, TidyFlow Mac, TidyFlow Windows, rengjøringsapp",
+    },
+    sv: {
+      title: "Ladda ner TidyFlow — Mac, Windows & Mobilappar",
+      description:
+        "Ladda ner TidyFlow för macOS nu. Windows kommer snart. iOS- och Android-appar för fältteam.",
+      keywords: "ladda ner TidyFlow, TidyFlow Mac, TidyFlow Windows, städapp",
+    },
+    it: {
+      title: "Scarica TidyFlow — Mac, Windows e App Mobili",
+      description:
+        "Scarica TidyFlow per macOS ora. Windows in arrivo. App iOS e Android per i team sul campo.",
+      keywords: "scarica TidyFlow, TidyFlow Mac, TidyFlow Windows, app pulizie",
+    },
+    ar: {
+      title: "تحميل TidyFlow — Mac وWindows وتطبيقات الجوال",
+      description:
+        "حمّل TidyFlow لنظام macOS الآن. Windows قريبًا. تطبيقات iOS وAndroid للفرق الميدانية.",
+      keywords: "تحميل TidyFlow, TidyFlow Mac, TidyFlow Windows, تطبيق تنظيف",
+    },
+    cn: {
+      title: "下载 TidyFlow — Mac、Windows 与移动应用",
+      description: "立即下载 macOS 版 TidyFlow。Windows 即将推出。iOS 与 Android 现场应用。",
+      keywords: "下载 TidyFlow, TidyFlow Mac, TidyFlow Windows, 保洁应用",
+    },
+  },
   blog: {
     en: {
       title: "TidyFlow Blog — Cleaning Software Guides & Buying Tips",

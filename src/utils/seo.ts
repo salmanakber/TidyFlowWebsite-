@@ -63,7 +63,7 @@ export function getOgImageAlt(language: string): string {
 }
 
 export function getExtraPageSeo(
-  page: "blog" | "careers",
+  page: "blog" | "careers" | "download",
   language: string
 ): { title: string; description: string; keywords: string } {
   const pack = extraPageSeo[page];

@@ -49,6 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/contact", priority: 0.8, freq: "monthly" },
     { path: "/documentation", priority: 0.9, freq: "weekly" },
     { path: "/careers", priority: 0.7, freq: "weekly" },
+    { path: "/download", priority: 0.85, freq: "weekly" },
     { path: "/blog", priority: 0.8, freq: "weekly" },
     ...SEO_LANDING_SLUGS.map((slug) => ({
       path: `/${slug}`,

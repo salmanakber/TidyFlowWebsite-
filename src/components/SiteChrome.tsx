@@ -23,6 +23,7 @@ const KNOWN_MARKETING_ROOTS = new Set([
   "documentation",
   "blog",
   "careers",
+  "download",
   "whats-new",
   "best-commercial-cleaning-software",
 ]);
@@ -52,7 +53,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
   const marketingPage =
     seoPage === "documentation"
       ? "home"
-      : ["blog", "careers", "whats-new"].includes(pathPageId)
+      : ["blog", "careers", "download", "whats-new"].includes(pathPageId)
         ? pathPageId
         : seoPage === "home"
           ? "home"
@@ -92,6 +93,11 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
     if (pathPageId === "careers") {
       const extra = getExtraPageSeo("careers", language);
       applySeoMeta({ ...extra, canonicalPath: "/careers" }, language);
+      return;
+    }
+    if (pathPageId === "download") {
+      const extra = getExtraPageSeo("download", language);
+      applySeoMeta({ ...extra, canonicalPath: "/download" }, language);
       return;
     }
     if (whatsNewSlug) {
