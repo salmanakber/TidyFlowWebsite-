@@ -7,6 +7,7 @@
 ## Primary pages
 - [Home](https://tidyflowapp.com/): Product overview and interactive demos
 - [Features](https://tidyflowapp.com/features): Scheduling, field app, quality, payroll, AI, integrations
+- [AI Workforce](https://tidyflowapp.com/ai-workforce): Named AI operations agents with Off, Ask, and Auto permissions
 - [What's New](https://tidyflowapp.com/whats-new): Latest releases and feature deep-dives
 - [Pricing](https://tidyflowapp.com/pricing): Startup, Standard, Premium · 14-day free trial
  - Subscribe all plans: https://app.tidyflowapp.com/subscribe

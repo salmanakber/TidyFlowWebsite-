@@ -36,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }[] = [
     { path: "/", priority: 1.0, freq: "weekly" },
     { path: "/features", priority: 0.9, freq: "monthly" },
+    { path: "/ai-workforce", priority: 0.88, freq: "weekly" },
     { path: "/whats-new", priority: 0.9, freq: "weekly" },
     ...NEW_FEATURE_SLUGS.map((slug) => ({
       path: `/whats-new/${slug}`,

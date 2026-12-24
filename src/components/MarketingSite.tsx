@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { getTranslation } from "../utils/translations";
 import { getSheetTranslation } from "../utils/sheetMockupTranslations";
 import { getMarketingTranslation, formatMarketingTranslation } from "../utils/marketingTranslations";
-import { HERO_SUB_LINKS, HOME_LINKS, LINKS } from "../lib/internalLinks";
+import { HERO_SUB_LINKS, HOME_LINKS, INTERNAL_LINK_CLASS, LINKS } from "../lib/internalLinks";
 import { useInViewOnce, useInViewActive, usePrefersReducedMotion } from "../hooks/useInViewOnce";
 
 /** Homepage inline links — inherit body tone (no amber). */
@@ -2030,6 +2030,7 @@ function FeaturesPage({ language }: { language: string }) {
   const [activeTab, setActiveTab] = useState<"scheduling" | "field" | "quality" | "payroll" | "finance" | "ai" | "integrations">("scheduling");
   const st = (key: Parameters<typeof getSheetTranslation>[0]) => getSheetTranslation(key, language);
   const mt = (key: string) => getMarketingTranslation(key, language);
+  const isEn = language === "en";
 
   const categories = [
     { id: "scheduling", label: st("featuresTabScheduling") },
@@ -2041,27 +2042,153 @@ function FeaturesPage({ language }: { language: string }) {
     { id: "integrations", label: st("featuresTabIntegrations") }
   ];
 
-  return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16 text-left relative">
-      
-      {/* Page corner indicator decoration */}
-      <div className="absolute top-10 right-10 w-24 h-24 text-brand-amber/[0.02] pointer-events-none hidden md:block">
-        <svg viewBox="0 0 100 100" fill="currentColor">
-          <circle cx="50" cy="50" r="40" stroke="currentColor" strokeWidth="2" fill="none" strokeDasharray="6 6" />
-        </svg>
-      </div>
+  const overviewCards = [
+    {
+      href: "/cleaning-scheduling-software",
+      keyword: "Cleaning scheduling software",
+      title: "Rotas, recurring jobs, and dispatch",
+      blurb: "Plan mixed books, assign cleaners, and push jobs to the field app.",
+    },
+    {
+      href: "/offline-cleaning-software",
+      keyword: "Offline cleaning software",
+      title: "Field app that works without signal",
+      blurb: "Timers, checklists, photos, and GPS queue locally, then sync.",
+    },
+    {
+      href: "/cleaning-inspection-software",
+      keyword: "Cleaning inspection software",
+      title: "Photo proof and client reports",
+      blurb: "QA scoring, branded PDFs, and shareable proof links.",
+    },
+    {
+      href: "/cleaning-payroll-software",
+      keyword: "Cleaning payroll software",
+      title: "Verified hours into payroll",
+      blurb: "Approve timesheets, apply wage rules, and export payslips.",
+    },
+    {
+      href: "/ai-workforce",
+      keyword: "AI workforce for cleaning companies",
+      title: "Named AI agents with owner control",
+      blurb: "Chat, live standup, and Off / Ask / Auto permissions.",
+    },
+    {
+      href: "/integrations",
+      keyword: "Sheets and QuickBooks integrations",
+      title: "Tools your office already uses",
+      blurb: "Google Sheets two-way sync and QuickBooks invoice export.",
+    },
+  ];
 
-      <div className="space-y-4 max-w-3xl">
-        <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
+  const related = [
+    LINKS.cleaningCompanySoftware,
+    LINKS.commercialCleaningSoftware,
+    LINKS.janitorialSoftware,
+    LINKS.contractCleaningSoftware,
+    LINKS.cleaningSchedulingSoftware,
+    LINKS.cleaningPayrollSoftware,
+    LINKS.cleaningInspectionSoftware,
+    LINKS.offlineCleaningSoftware,
+    LINKS.onlineBooking,
+    LINKS.cleaningTeamChat,
+    LINKS.aiWorkforce,
+    LINKS.howItWorks,
+    LINKS.pricing,
+  ];
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-14 sm:space-y-16 text-left relative">
+      <header className="space-y-5 max-w-3xl">
+        <p className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-brand-amber/25 bg-brand-amber/10 text-brand-amber text-xs font-semibold">
+          <Sparkles size={12} aria-hidden />
+          {isEn ? "Product features" : mt("startFreeTrial")}
+        </p>
+        <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.12]">
           {getTranslation("featuresHeading", language)}
         </h1>
-        <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+        <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
           {getTranslation("featuresSubtitle", language)}
         </p>
-      </div>
+        {isEn ? (
+          <p className="text-sm text-slate-400 leading-relaxed">
+            Use this page as the hub for{" "}
+            <Link href={LINKS.cleaningCompanySoftware.href} title={LINKS.cleaningCompanySoftware.title} className={INTERNAL_LINK_CLASS}>
+              {LINKS.cleaningCompanySoftware.anchor}
+            </Link>
+            , including{" "}
+            <Link href={LINKS.commercialCleaningSoftware.href} title={LINKS.commercialCleaningSoftware.title} className={INTERNAL_LINK_CLASS}>
+              {LINKS.commercialCleaningSoftware.anchor}
+            </Link>
+            ,{" "}
+            <Link href={LINKS.janitorialSoftware.href} title={LINKS.janitorialSoftware.title} className={INTERNAL_LINK_CLASS}>
+              {LINKS.janitorialSoftware.anchor}
+            </Link>
+            , and{" "}
+            <Link href={LINKS.contractCleaningSoftware.href} title={LINKS.contractCleaningSoftware.title} className={INTERNAL_LINK_CLASS}>
+              {LINKS.contractCleaningSoftware.anchor}
+            </Link>
+            . Compare plans on{" "}
+            <Link href={LINKS.pricing.href} title={LINKS.pricing.title} className={INTERNAL_LINK_CLASS}>
+              {LINKS.pricing.anchor}
+            </Link>
+            .
+          </p>
+        ) : null}
+        <div className="flex flex-wrap gap-3 pt-1">
+          <a href={SUBSCRIBE_BASE_URL} className="btn-primary px-6 py-3 text-sm">
+            {mt("startFreeTrial")}
+            <ArrowRight size={15} />
+          </a>
+          <Link
+            href="/how-it-works"
+            className="px-6 py-3 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-200 font-semibold rounded-xl text-sm transition-all"
+          >
+            {isEn ? "See how it works" : getTranslation("featuresHeading", language)}
+          </Link>
+        </div>
+      </header>
+
+      {isEn ? (
+        <section aria-labelledby="features-overview-heading" className="space-y-6">
+          <div className="max-w-2xl space-y-2">
+            <p className="text-[11px] font-mono uppercase tracking-widest text-brand-amber/80">Capability map</p>
+            <h2 id="features-overview-heading" className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">
+              Every module a cleaning company actually runs
+            </h2>
+            <p className="text-sm text-slate-400 leading-relaxed">
+              Jump into the specialist pages, or keep scrolling for live product walkthroughs on scheduling, field work, quality, payroll, billing, AI, and integrations.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {overviewCards.map((card) => (
+              <Link
+                key={card.href}
+                href={card.href}
+                className="group rounded-2xl border border-slate-800 bg-slate-900/40 p-5 hover:border-brand-amber/30 transition-colors"
+              >
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-brand-amber/90">{card.keyword}</p>
+                <h3 className="mt-2 font-display font-bold text-lg text-white group-hover:text-amber-200 transition-colors">
+                  {card.title}
+                </h3>
+                <p className="mt-2 text-sm text-slate-400 leading-relaxed">{card.blurb}</p>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-amber">
+                  Explore <ArrowRight size={12} />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       {/* Feature Navigation Tabs - Unified Pill Control */}
-      <div className="bg-slate-900/40 p-2.5 rounded-2xl border border-slate-900 flex flex-wrap gap-2.5">
+      <div>
+        {isEn ? (
+          <h2 className="font-display font-bold text-xl sm:text-2xl text-white tracking-tight mb-4">
+            Walk through TidyFlow cleaning software features
+          </h2>
+        ) : null}
+      <div className="bg-slate-900/40 p-2.5 rounded-2xl border border-slate-800 flex flex-wrap gap-2.5">
         {categories.map((cat) => (
           <button
             key={cat.id}
@@ -2076,9 +2203,10 @@ function FeaturesPage({ language }: { language: string }) {
           </button>
         ))}
       </div>
+      </div>
 
       {/* Render selected feature specs with active simulations */}
-      <div className="bg-slate-950 p-6 md:p-12 rounded-3xl border border-slate-900 shadow-xl">
+      <div className="bg-slate-950 p-6 md:p-12 rounded-3xl border border-slate-800 shadow-xl">
         {activeTab === "scheduling" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5 space-y-6">
@@ -2096,6 +2224,18 @@ function FeaturesPage({ language }: { language: string }) {
                   <p className="text-[10px] text-slate-400 mt-1 leading-relaxed">{mt("featuresSchedCard2Desc")}</p>
                 </div>
               </div>
+              {isEn ? (
+                <p className="text-xs text-slate-500 leading-relaxed">
+                  Related:{" "}
+                  <Link href={LINKS.cleaningSchedulingSoftware.href} title={LINKS.cleaningSchedulingSoftware.title} className={INTERNAL_LINK_CLASS}>
+                    {LINKS.cleaningSchedulingSoftware.anchor}
+                  </Link>
+                  {" · "}
+                  <Link href={LINKS.janitorialSchedulingSoftware.href} title={LINKS.janitorialSchedulingSoftware.title} className={INTERNAL_LINK_CLASS}>
+                    {LINKS.janitorialSchedulingSoftware.anchor}
+                  </Link>
+                </p>
+              ) : null}
             </div>
             <div className="lg:col-span-7 max-w-full overflow-hidden">
               <SheetIntegrationSimulator />
@@ -2120,6 +2260,18 @@ function FeaturesPage({ language }: { language: string }) {
                   <p className="text-[10px] text-slate-400 mt-1 leading-relaxed">{mt("featuresFieldCard2Desc")}</p>
                 </div>
               </div>
+              {isEn ? (
+                <p className="text-xs text-slate-500 leading-relaxed">
+                  Related:{" "}
+                  <Link href={LINKS.offlineCleaningSoftware.href} title={LINKS.offlineCleaningSoftware.title} className={INTERNAL_LINK_CLASS}>
+                    {LINKS.offlineCleaningSoftware.anchor}
+                  </Link>
+                  {" · "}
+                  <Link href={LINKS.whatsNewOfflineGps.href} title={LINKS.whatsNewOfflineGps.title} className={INTERNAL_LINK_CLASS}>
+                    {LINKS.whatsNewOfflineGps.anchor}
+                  </Link>
+                </p>
+              ) : null}
             </div>
             <div className="lg:col-span-6 flex justify-center">
               <PhoneFrame>
@@ -2146,6 +2298,14 @@ function FeaturesPage({ language }: { language: string }) {
                   <p className="text-[10px] text-slate-400 mt-1 leading-relaxed">{mt("featuresQualityCard2Desc")}</p>
                 </div>
               </div>
+              {isEn ? (
+                <p className="text-xs text-slate-500 leading-relaxed">
+                  Related:{" "}
+                  <Link href={LINKS.cleaningInspectionSoftware.href} title={LINKS.cleaningInspectionSoftware.title} className={INTERNAL_LINK_CLASS}>
+                    {LINKS.cleaningInspectionSoftware.anchor}
+                  </Link>
+                </p>
+              ) : null}
             </div>
             <div className="lg:col-span-6 flex justify-center">
               <PhoneFrame>
@@ -2172,6 +2332,18 @@ function FeaturesPage({ language }: { language: string }) {
                   <p className="text-[10px] text-slate-400 mt-1 leading-relaxed">{mt("featuresPayrollCard2Desc")}</p>
                 </div>
               </div>
+              {isEn ? (
+                <p className="text-xs text-slate-500 leading-relaxed">
+                  Related:{" "}
+                  <Link href={LINKS.cleaningPayrollSoftware.href} title={LINKS.cleaningPayrollSoftware.title} className={INTERNAL_LINK_CLASS}>
+                    {LINKS.cleaningPayrollSoftware.anchor}
+                  </Link>
+                  {" · "}
+                  <Link href={LINKS.whatsNewQuickbooks.href} title={LINKS.whatsNewQuickbooks.title} className={INTERNAL_LINK_CLASS}>
+                    {LINKS.whatsNewQuickbooks.anchor}
+                  </Link>
+                </p>
+              ) : null}
             </div>
             <div className="lg:col-span-6 bg-slate-900/30 p-8 rounded-2xl border border-slate-850 text-xs sm:text-sm text-center text-slate-400 italic backdrop-blur-sm">
               <Users size={32} className="mx-auto text-brand-amber mb-3 animate-pulse" />
@@ -2221,6 +2393,14 @@ function FeaturesPage({ language }: { language: string }) {
                   <p className="text-[10px] text-slate-400 mt-1 leading-relaxed">{mt("featuresAiCard2Desc")}</p>
                 </div>
               </div>
+              <Link
+                href={LINKS.aiWorkforce.href}
+                title={LINKS.aiWorkforce.title}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-amber hover:text-amber-300"
+              >
+                {isEn ? "Meet the TidyFlow AI workforce" : LINKS.aiWorkforce.anchor}
+                <ArrowRight size={14} />
+              </Link>
             </div>
             <div className="lg:col-span-6 flex justify-center">
               <PhoneFrame>
@@ -2240,8 +2420,62 @@ function FeaturesPage({ language }: { language: string }) {
             <div className="max-w-full overflow-hidden rounded-xl border border-slate-850 bg-slate-900/30 p-2.5 shadow-lg">
               <SheetIntegrationSimulator />
             </div>
+            {isEn ? (
+              <p className="text-sm text-slate-400">
+                See the full{" "}
+                <Link href="/integrations" className={INTERNAL_LINK_CLASS} title="TidyFlow integrations">
+                  Sheets, QuickBooks, and Maps integrations
+                </Link>
+                .
+              </p>
+            ) : null}
           </div>
         )}
+      </div>
+
+      {isEn ? (
+        <section aria-labelledby="features-related-heading" className="pt-4 border-t border-slate-800 space-y-5">
+          <h2 id="features-related-heading" className="font-display font-bold text-xl sm:text-2xl text-white tracking-tight">
+            Related cleaning software guides
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {related.map((link) => (
+              <Link
+                key={link.href + link.anchor}
+                href={link.href}
+                title={link.title}
+                className="rounded-xl border border-slate-800 bg-slate-900/40 px-4 py-3 text-sm font-semibold text-slate-200 hover:border-brand-amber/30 hover:text-white transition-colors"
+              >
+                {link.anchor}
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      <div className="rounded-2xl border border-brand-amber/20 bg-gradient-to-br from-brand-amber/5 to-slate-900/40 p-6 sm:p-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+        <div className="space-y-2 max-w-xl">
+          <h2 className="font-display font-bold text-xl sm:text-2xl text-white">
+            {isEn ? "Try every feature on a live 14-day trial" : mt("startFreeTrial")}
+          </h2>
+          <p className="text-sm text-slate-400 leading-relaxed">
+            {isEn
+              ? "No credit card required. Book a walkthrough if you want a guided tour of scheduling, GPS proof, payroll, and AI workforce."
+              : mt("featuresAiDesc")}
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <a href={SUBSCRIBE_BASE_URL} className="btn-primary px-6 py-3 text-sm">
+            {mt("startFreeTrial")}
+            <ArrowRight size={15} />
+          </a>
+          <Link
+            href="/contact"
+            className="px-6 py-3 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-200 font-semibold rounded-xl text-sm transition-all"
+          >
+            {isEn ? "Contact us" : "Contact"}
+          </Link>
+        </div>
       </div>
     </div>
   );

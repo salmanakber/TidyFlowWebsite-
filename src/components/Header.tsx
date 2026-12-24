@@ -99,9 +99,9 @@ export default function Header({
       en: "How It Works", pt: "Como Funciona", es: "Cómo Funciona", ar: "كيف يعمل", cn: "运作原理",
       fr: "Comment ça marche", de: "Anleitung", pl: "Jak działa", no: "Hvordan det virker", sv: "Hur det fungerar", it: "Come funziona",
     },
-    personas: {
-      en: "Who It's For", pt: "Para Quem", es: "Para Quién Es", ar: "لمن هذا", cn: "适用角色",
-      fr: "Pour qui", de: "Für wen", pl: "Dla kogo", no: "For hvem", sv: "För vem", it: "Per chi",
+    contact: {
+      en: "Contact Us", pt: "Contato", es: "Contacto", ar: "تواصل معنا", cn: "联系我们",
+      fr: "Contact", de: "Kontakt", pl: "Kontakt", no: "Kontakt", sv: "Kontakt", it: "Contatti",
     },
     integrations: {
       en: "Integrations", pt: "Integrações", es: "Integraciones", ar: "التكاملات", cn: "集成",
@@ -160,7 +160,7 @@ export default function Header({
     { id: "features", label: t("features") },
     { id: "pricing", label: t("pricing") },
     { id: "how-it-works", label: t("how-it-works") },
-    { id: "personas", label: t("personas") },
+    { id: "contact", label: t("contact") },
     { id: "integrations", label: t("integrations") },
   ];
 

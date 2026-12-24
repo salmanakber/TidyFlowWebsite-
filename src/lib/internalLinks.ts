@@ -24,6 +24,11 @@ export const LINKS = {
     anchor: "TidyFlow features",
     title: "Explore TidyFlow features",
   },
+  aiWorkforce: {
+    href: "/ai-workforce",
+    anchor: "AI workforce for cleaning companies",
+    title: "TidyFlow AI Workforce — named operations agents with Off, Ask, and Auto",
+  },
   pricing: {
     href: "/pricing",
     anchor: "pricing",
@@ -213,6 +218,11 @@ export const SOLUTIONS_NAV: InternalLink[] = [
     anchor: "Team chat",
     title: LINKS.cleaningTeamChat.title,
   },
+  {
+    href: LINKS.aiWorkforce.href,
+    anchor: "AI Workforce",
+    title: LINKS.aiWorkforce.title,
+  },
 ];
 
 /**
@@ -221,6 +231,7 @@ export const SOLUTIONS_NAV: InternalLink[] = [
  */
 export const SOLUTION_RELATED: Record<string, InternalLink[]> = {
   "cleaning-company-software": [
+    LINKS.aiWorkforce,
     LINKS.janitorialSoftware,
     LINKS.janitorialSchedulingSoftware,
     LINKS.commercialCleaningSoftware,

@@ -22,11 +22,11 @@ export const seoLocales: Record<string, Record<SeoPage, SeoMeta>> = {
       canonicalPath: "/documentation",
     },
     features: {
-      title: "Cleaning Software Features — GPS, Checklists & Payroll | TidyFlow",
+      title: "Cleaning Software Features — Scheduling, GPS, Payroll & AI | TidyFlow",
       description:
-        "See every TidyFlow feature: rota scheduling, offline GPS timers, checklists, photo proof, AI dispatch, payroll, QuickBooks, and Sheets sync. Free 14-day trial.",
+        "Explore TidyFlow cleaning software features: rota scheduling, offline GPS timers, inspection checklists, photo proof, payroll, QuickBooks, Sheets sync, and AI workforce agents. Free 14-day trial.",
       keywords:
-        "cleaning software features, janitorial scheduling software, cleaner GPS tracking app, cleaning payroll software, rota builder cleaning, offline field service app, AI dispatch cleaning",
+        "cleaning software features, janitorial scheduling software, cleaner GPS tracking app, cleaning payroll software, cleaning inspection software, offline cleaning software, AI workforce cleaning, commercial cleaning software, rota builder cleaning",
       canonicalPath: "/features",
     },
     pricing: {
@@ -723,9 +723,77 @@ export const seoLocales: Record<string, Record<SeoPage, SeoMeta>> = {
 };
 
 export const extraPageSeo: Record<
-  "blog" | "careers" | "download",
+  "blog" | "careers" | "download" | "ai-workforce",
   Record<string, { title: string; description: string; keywords: string }>
 > = {
+  "ai-workforce": {
+    en: {
+      title: "AI Workforce for Cleaning Companies | TidyFlow AI Operations Team",
+      description:
+        "Hire named AI operations agents inside TidyFlow. Chat, run live standup meetings, and control every action with Off, Ask, and Auto permissions. Included on Standard and Premium plans.",
+      keywords:
+        "AI workforce for cleaning companies, AI operations agents cleaning, cleaning company AI assistant, janitorial AI software, TidyFlow AI workforce, AI dispatch cleaning, cleaning operations AI",
+    },
+    pt: {
+      title: "Força de Trabalho IA para Empresas de Limpeza | TidyFlow",
+      description:
+        "Contrate agentes de IA nomeados no TidyFlow. Chat, reuniões ao vivo e permissões Off, Ask e Auto. Incluído nos planos Standard e Premium.",
+      keywords: "IA empresas limpeza, agentes IA operações, TidyFlow AI workforce",
+    },
+    es: {
+      title: "Fuerza Laboral IA para Empresas de Limpieza | TidyFlow",
+      description:
+        "Contrata agentes de IA con nombre en TidyFlow. Chat, reuniones en vivo y permisos Off, Ask y Auto. Incluido en Standard y Premium.",
+      keywords: "IA empresas limpieza, agentes IA operaciones, TidyFlow AI workforce",
+    },
+    fr: {
+      title: "Workforce IA pour Entreprises de Nettoyage | TidyFlow",
+      description:
+        "Recrutez des agents IA nommés dans TidyFlow. Chat, réunions live et permissions Off, Ask et Auto. Inclus en Standard et Premium.",
+      keywords: "IA entreprises nettoyage, agents IA operations, TidyFlow AI workforce",
+    },
+    de: {
+      title: "KI-Workforce für Reinigungsfirmen | TidyFlow",
+      description:
+        "Benannte KI-Agenten in TidyFlow einstellen. Chat, Live-Standups und Off-, Ask- und Auto-Berechtigungen. Enthalten in Standard und Premium.",
+      keywords: "KI Reinigungsfirma, KI Operations Agenten, TidyFlow AI Workforce",
+    },
+    pl: {
+      title: "Zespół AI dla firm sprzątających | TidyFlow",
+      description:
+        "Zatrudnij nazwanych agentów AI w TidyFlow. Czat, spotkania na żywo i uprawnienia Off, Ask i Auto. W planach Standard i Premium.",
+      keywords: "AI firmy sprzątające, agenci AI operacje, TidyFlow AI workforce",
+    },
+    no: {
+      title: "AI-arbeidsstyrke for rengjøringsbedrifter | TidyFlow",
+      description:
+        "Ansett navngitte AI-agenter i TidyFlow. Chat, live standup og Off, Ask og Auto. Inkludert i Standard og Premium.",
+      keywords: "AI rengjøring, AI operasjonsagenter, TidyFlow AI workforce",
+    },
+    sv: {
+      title: "AI-arbetsstyrka för städföretag | TidyFlow",
+      description:
+        "Anställ namngivna AI-agenter i TidyFlow. Chatt, live standup och Off, Ask och Auto. Ingår i Standard och Premium.",
+      keywords: "AI städföretag, AI driftagenter, TidyFlow AI workforce",
+    },
+    it: {
+      title: "Workforce IA per imprese di pulizia | TidyFlow",
+      description:
+        "Assumi agenti IA con nome in TidyFlow. Chat, standup live e permessi Off, Ask e Auto. Incluso in Standard e Premium.",
+      keywords: "IA imprese pulizie, agenti IA operations, TidyFlow AI workforce",
+    },
+    ar: {
+      title: "فريق عمل بالذكاء الاصطناعي لشركات التنظيف | TidyFlow",
+      description:
+        "وظّف وكلاء ذكاء اصطناعي بأسماء داخل TidyFlow. دردشة واجتماعات مباشرة وصلاحيات Off وAsk وAuto. متاح في Standard وPremium.",
+      keywords: "ذكاء اصطناعي تنظيف, وكلاء عمليات, TidyFlow AI workforce",
+    },
+    cn: {
+      title: "保洁公司 AI 运营团队 | TidyFlow",
+      description: "在 TidyFlow 中聘用具名 AI 运营助手。支持文字、语音会议，并用 Off、Ask、Auto 控制每项操作。Standard 与 Premium 包含。",
+      keywords: "保洁 AI, 运营智能体, TidyFlow AI workforce",
+    },
+  },
   download: {
     en: {
       title: "Download TidyFlow — Mac, Windows & Mobile Apps",

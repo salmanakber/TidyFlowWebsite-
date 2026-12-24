@@ -107,6 +107,9 @@ export default function Footer({ language }: FooterProps) {
               <Link href="/features" className="hover:text-brand-amber transition-colors">
                 {getT("footerFeatures")}
               </Link>
+              <Link href="/ai-workforce" className="hover:text-brand-amber transition-colors">
+                AI Workforce
+              </Link>
               <Link href="/whats-new" className="hover:text-brand-amber transition-colors">
                 {getT("footerWhatsNew")}
               </Link>
