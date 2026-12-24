@@ -3,13 +3,13 @@
 import React from "react";
 import Link from "next/link";
 import Logo from "./Logo";
-import { Mail, Globe, Shield, Scale, ChevronRight, Linkedin, Smartphone } from "lucide-react";
+import { Mail, Globe, Shield, Scale, ChevronRight, Linkedin, Instagram } from "lucide-react";
 import { getMarketingTranslation } from "../utils/marketingTranslations";
-import { LINKEDIN_URL, FACEBOOK_URL } from "../config/appLinks";
+import { LINKEDIN_URL, FACEBOOK_URL, INSTAGRAM_URL, IOS_APP_URL, ANDROID_APP_URL } from "../config/appLinks";
+import { DESKTOP_DOWNLOADS } from "../config/desktopDownloads";
 import { getSeoLandingNavLabel } from "../content/seoLandings";
 import { isSeoLandingSlug } from "../content/seoLandings/registry";
 import { LINKS, SOLUTIONS_NAV } from "../lib/internalLinks";
-import AppStoreButtons from "./AppStoreButtons";
 
 interface FooterProps {
   language: string;
@@ -23,11 +23,69 @@ function FacebookIcon({ size = 14 }: { size?: number }) {
   );
 }
 
+function AppleGlyph({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42.14-.61.32M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .05-2.2.68-2.92 1.5-.63.73-1.18 1.87-1.03 2.98 1.12.09 2.26-.56 2.96-1.42z" />
+    </svg>
+  );
+}
+
+function WindowsGlyph({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d="M3 5.5 10.5 4.4v7.1H3V5.5zm0 13 7.5 1.1v-7.2H3v6.1zM11.7 4.2 21 2.8v8.7h-9.3V4.2zm0 16.9L21 21.7v-8.8h-9.3v8.2z" />
+    </svg>
+  );
+}
+
+function PlayGlyph({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d="M3 5.27v13.46c0 .87.8 1.43 1.57 1.05l14.22-7.06c.64-.32.64-1.24 0-1.55L4.57 4.22C3.8 3.84 3 4.4 3 5.27z" />
+    </svg>
+  );
+}
+
 function ColumnTitle({ children }: { children: React.ReactNode }) {
   return (
     <p className="font-display font-bold text-xs text-slate-100 uppercase tracking-widest border-l-2 border-brand-amber pl-2.5">
       {children}
     </p>
+  );
+}
+
+function DownloadTile({
+  href,
+  label,
+  sub,
+  icon,
+  download,
+  external,
+}: {
+  href: string;
+  label: string;
+  sub: string;
+  icon: React.ReactNode;
+  download?: string;
+  external?: boolean;
+}) {
+  return (
+    <a
+      href={href}
+      download={download}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+      className="flex min-w-0 items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/70 px-2.5 py-2 transition-colors hover:border-brand-amber/40 hover:bg-slate-900"
+    >
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.05] text-slate-100">
+        {icon}
+      </span>
+      <span className="min-w-0 leading-tight">
+        <span className="block text-[9px] font-medium uppercase tracking-wide text-slate-500">{sub}</span>
+        <span className="block truncate text-xs font-semibold text-white">{label}</span>
+      </span>
+    </a>
   );
 }
 
@@ -46,6 +104,9 @@ export default function Footer({ language }: FooterProps) {
       label: LINKS.bestCommercialCleaningSoftware.anchor,
     },
   ];
+
+  const mac = DESKTOP_DOWNLOADS.mac;
+  const windows = DESKTOP_DOWNLOADS.windows;
 
   return (
     <footer className="bg-slate-950 text-slate-400 border-t border-slate-900 pt-12 sm:pt-16 lg:pt-20 pb-8 sm:pb-10 text-left relative overflow-hidden">
@@ -92,6 +153,15 @@ export default function Footer({ language }: FooterProps) {
                   className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-800 bg-slate-900/60 text-slate-300 hover:text-[#1877F2] hover:border-slate-700 transition-colors"
                 >
                   <FacebookIcon size={15} />
+                </a>
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer me"
+                  aria-label="TidyFlow on Instagram"
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-slate-800 bg-slate-900/60 text-slate-300 hover:text-[#E4405F] hover:border-slate-700 transition-colors"
+                >
+                  <Instagram size={15} />
                 </a>
               </div>
             </div>
@@ -162,16 +232,16 @@ export default function Footer({ language }: FooterProps) {
             </div>
           </div>
 
-          {/* Solutions — wider two-column link grid */}
-          <div className="col-span-2 md:col-span-4 lg:col-span-5 space-y-4">
+          {/* Solutions — wrapping chips */}
+          <div className="col-span-2 md:col-span-4 lg:col-span-5 space-y-3">
             <ColumnTitle>{getT("footerSolutions")}</ColumnTitle>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-xs sm:text-sm">
+            <div className="flex flex-wrap gap-2">
               {solutionLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   title={link.title}
-                  className="hover:text-brand-amber transition-colors leading-snug"
+                  className="inline-flex max-w-full rounded-full border border-slate-800 bg-slate-900/55 px-2.5 py-1.5 text-[11px] sm:text-xs font-medium leading-snug text-slate-300 transition-colors hover:border-brand-amber/40 hover:bg-brand-amber/5 hover:text-white"
                 >
                   {link.label}
                 </Link>
@@ -180,38 +250,59 @@ export default function Footer({ language }: FooterProps) {
           </div>
         </div>
 
-        {/* Download app — full-width band below columns */}
+        {/* Download app — compact band */}
         <section
           aria-labelledby="footer-download-heading"
-          className="relative mb-8 sm:mb-10 overflow-hidden rounded-2xl border border-slate-800/90 bg-gradient-to-br from-slate-900 via-slate-900/95 to-slate-950"
+          className="relative mb-6 sm:mb-8 overflow-hidden rounded-xl border border-slate-800/90 bg-gradient-to-br from-slate-900 via-slate-900/95 to-slate-950"
         >
           <div
-            className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-brand-amber/10 blur-3xl"
+            className="pointer-events-none absolute -right-12 -top-16 h-40 w-40 rounded-full bg-brand-amber/10 blur-3xl"
             aria-hidden
           />
-          <div
-            className="pointer-events-none absolute -left-10 bottom-0 h-40 w-40 rounded-full bg-sky-500/10 blur-3xl"
-            aria-hidden
-          />
-          <div className="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 sm:gap-8 px-5 sm:px-8 py-6 sm:py-8">
-            <div className="flex items-start gap-4 min-w-0">
-              <div className="hidden sm:flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-brand-amber/30 bg-brand-amber/10 text-brand-amber">
-                <Smartphone size={22} />
-              </div>
-              <div className="space-y-1.5 min-w-0">
-                <p
-                  id="footer-download-heading"
-                  className="font-display font-bold text-base sm:text-lg text-white tracking-tight"
-                >
-                  {getT("downloadApp")}
-                </p>
-                <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-md">
-                  {getT("minimumOS")}
-                </p>
-              </div>
+          <div className="relative flex flex-col gap-3 px-3.5 py-3.5 sm:px-5 sm:py-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+            <div className="min-w-0 space-y-0.5">
+              <p
+                id="footer-download-heading"
+                className="font-display font-bold text-sm sm:text-base text-white tracking-tight"
+              >
+                {getT("footerDownloadTitle")}
+              </p>
+              <p className="text-[11px] sm:text-xs text-slate-400 leading-relaxed">
+                {getT("footerDownloadBlurb")}{" "}
+                <Link href="/download" className="font-semibold text-brand-amber hover:text-amber-300">
+                  All downloads
+                </Link>
+              </p>
             </div>
-            <div className="shrink-0">
-              <AppStoreButtons language={language} layout="row" size="md" />
+            <div className="grid w-full grid-cols-2 gap-2 lg:grid-cols-4 lg:w-auto lg:min-w-[28.5rem]">
+              <DownloadTile
+                href={mac.href}
+                download={mac.filename}
+                label="macOS"
+                sub="Download"
+                icon={<AppleGlyph className="h-4 w-4" />}
+              />
+              <DownloadTile
+                href={windows.href}
+                download={windows.filename}
+                label="Windows"
+                sub="Download"
+                icon={<WindowsGlyph className="h-4 w-4" />}
+              />
+              <DownloadTile
+                href={IOS_APP_URL}
+                external
+                label="iPhone"
+                sub="App Store"
+                icon={<AppleGlyph className="h-4 w-4" />}
+              />
+              <DownloadTile
+                href={ANDROID_APP_URL}
+                external
+                label="Android"
+                sub="Google Play"
+                icon={<PlayGlyph className="h-4 w-4" />}
+              />
             </div>
           </div>
         </section>

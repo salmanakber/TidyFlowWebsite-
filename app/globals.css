@@ -1298,3 +1298,91 @@ html.light-mode .bg-brand-amber\/10 .text-brand-amber,
 .light-mode .bg-brand-amber\/10 .text-brand-amber {
   color: #b45309 !important;
 }
+
+/* AI agent showcase — standup waveform, scan, floating chips */
+@keyframes ai-wave {
+  0%,
+  100% {
+    transform: scaleY(0.42);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.ai-wave-bar {
+  transform-origin: center bottom;
+  animation: ai-wave 0.95s ease-in-out infinite;
+}
+
+@keyframes ai-scan {
+  0% {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(520%);
+    opacity: 0;
+  }
+}
+.ai-scan-beam {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(245, 163, 15, 0.08),
+    rgba(45, 212, 191, 0.16),
+    transparent
+  );
+  animation: ai-scan 4.2s ease-in-out infinite;
+}
+
+.ai-showcase-grid {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@keyframes ai-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.ai-float-chip {
+  animation: ai-float 3.4s ease-in-out infinite;
+}
+.ai-float-chip-delay {
+  animation: ai-float 3.8s ease-in-out 0.6s infinite;
+}
+
+.ai-showcase-body {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.ai-showcase-agents {
+  border-bottom: 1px solid rgb(30 41 59);
+}
+@media (min-width: 768px) {
+  .ai-showcase-body {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+  }
+  .ai-showcase-agents {
+    border-bottom: 0;
+    border-right: 1px solid rgb(30 41 59);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-wave-bar,
+  .ai-scan-beam,
+  .ai-float-chip,
+  .ai-float-chip-delay {
+    animation: none !important;
+  }
+}

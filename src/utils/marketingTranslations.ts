@@ -21,6 +21,8 @@ export const marketingTranslations: Record<string, any> = {
     sitemapPages: "Product",
     whoItsFor: "Who It's For",
     downloadApp: "Download App",
+    footerDownloadTitle: "Get TidyFlow",
+    footerDownloadBlurb: "Mac, Windows, iPhone, and Android — same account everywhere.",
     appleStore: "Apple App Store",
     playStore: "Google Play Store",
     downloadOn: "Download on the",

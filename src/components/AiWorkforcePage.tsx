@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { motion } from "motion/react";
 import {
   ArrowRight,
   BarChart3,
@@ -23,6 +24,7 @@ import { MarketingShell } from "./MarketingSite";
 import CtaTrustStrip from "./CtaTrustStrip";
 import { SUBSCRIBE_BASE_URL } from "../config/appLinks";
 import { INTERNAL_LINK_CLASS, LINKS } from "../lib/internalLinks";
+import { usePrefersReducedMotion } from "../hooks/useInViewOnce";
 
 type PermState = "off" | "ask" | "auto";
 type CallState = "listening" | "thinking" | "speaking";
@@ -100,7 +102,7 @@ const ROLES = [
     scope: "Tailored to your operation",
     badge: "Owner defined",
     purpose:
-      "Choose exactly what the agent can see and what it can do inside your workspace—built around your company’s workflow.",
+      "Choose exactly what the agent can see and what it can do—built around your company’s workflow.",
     prompts: [
       "Check only our weekend commercial accounts for supply requests before Friday.",
       "Prepare a shift readiness summary for our Northside team lead.",
@@ -127,11 +129,11 @@ const FAQS = [
   },
   {
     q: "Can agents see another company’s data or guess missing numbers?",
-    a: "No. Company data stays inside your company workspace—one company cannot see another company’s records. Agents work from your real operational data and tell you clearly when they need approval or information instead of guessing or pretending work is done.",
+    a: "No. Company data stays inside your company account—one company cannot see another company’s records. Agents work from your real operational data and tell you clearly when they need approval or information instead of guessing or pretending work is done.",
   },
   {
     q: "Who can use AI Workforce, and does it replace cleaners or managers?",
-    a: "AI Workforce is included for Standard and Premium companies on TidyFlow, built for cleaning company owners and operations managers. Agents assist with workspace coordination and status checks—they do not replace your cleaners or managers.",
+    a: "AI Workforce is included for Standard and Premium companies on TidyFlow, built for cleaning company owners and operations managers. Agents assist with coordination and status checks—they do not replace your cleaners or managers.",
   },
 ];
 
@@ -141,6 +143,167 @@ const MATRIX_DEFAULTS: { action: string; sub: string; state: PermState }[] = [
   { action: "Log low-supply site note", sub: "Operations · Supplies", state: "auto" },
   { action: "Prepare ready-to-bill summary", sub: "Finance & billing · Draft review", state: "ask" },
 ];
+
+const SHOWCASE_AGENTS = [
+  { initials: "MO", name: "Maya", role: "Operations", perm: "auto" as PermState, line: "All morning teams clocked in. One low-supply note at Harbor Office, and two afternoon jobs need your assignment approval." },
+  { initials: "LJ", name: "Liam", role: "Job manager", perm: "ask" as PermState, line: "Two commercial cleans tomorrow still have open slots. I can suggest available cleaners for your approval." },
+  { initials: "CF", name: "Claire", role: "Finance", perm: "ask" as PermState, line: "Yesterday’s completed jobs are ready to bill. Invoice send stays with you." },
+];
+
+function AgentShowcase() {
+  const reducedMotion = usePrefersReducedMotion();
+  const [speaker, setSpeaker] = useState(0);
+  const [typed, setTyped] = useState("");
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setTyped(SHOWCASE_AGENTS[0].line);
+      return;
+    }
+    const id = window.setInterval(() => {
+      setSpeaker((n) => (n + 1) % SHOWCASE_AGENTS.length);
+    }, 5200);
+    return () => window.clearInterval(id);
+  }, [reducedMotion]);
+
+  useEffect(() => {
+    const full = SHOWCASE_AGENTS[speaker].line;
+    if (reducedMotion) {
+      setTyped(full);
+      return;
+    }
+    setTyped("");
+    let i = 0;
+    const id = window.setInterval(() => {
+      i += 1;
+      setTyped(full.slice(0, i));
+      if (i >= full.length) window.clearInterval(id);
+    }, 18);
+    return () => window.clearInterval(id);
+  }, [speaker, reducedMotion]);
+
+  const active = SHOWCASE_AGENTS[speaker];
+
+  return (
+    <motion.div
+      className="relative"
+      initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -inset-4 rounded-[1.75rem] bg-[radial-gradient(ellipse_at_center,rgba(245,163,15,0.16),transparent_65%)] blur-2xl"
+      />
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute -right-1 -top-3 z-10 hidden rounded-full border border-brand-amber/35 bg-slate-950/90 px-2.5 py-1 text-[10px] font-semibold text-brand-amber shadow-lg sm:inline-flex ${reducedMotion ? "" : "ai-float-chip"}`}
+      >
+        Off · Ask · Auto
+      </div>
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute -left-2 bottom-10 z-10 hidden rounded-full border border-teal-500/30 bg-slate-950/90 px-2.5 py-1 text-[10px] font-semibold text-teal-300 shadow-lg sm:inline-flex ${reducedMotion ? "" : "ai-float-chip-delay"}`}
+      >
+        Named agents
+      </div>
+      <div
+        className="relative overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-950 shadow-[0_36px_90px_-48px_rgba(0,0,0,0.95)] ring-1 ring-white/10"
+        role="region"
+        aria-label="AI agent standup preview"
+      >
+        <div aria-hidden className="pointer-events-none absolute inset-0 ai-showcase-grid opacity-40" />
+        {!reducedMotion ? <div aria-hidden className="ai-scan-beam pointer-events-none absolute inset-x-0 top-0 h-16" /> : null}
+        <div className="relative flex items-center justify-between gap-3 border-b border-slate-800 bg-slate-900/80 px-3 py-2.5 sm:px-4">
+          <div className="flex items-center gap-1.5" aria-hidden>
+            <span className="h-2.5 w-2.5 rounded-full bg-slate-600" />
+            <span className="h-2.5 w-2.5 rounded-full bg-slate-600" />
+            <span className="h-2.5 w-2.5 rounded-full bg-slate-600" />
+          </div>
+          <p className="truncate text-[11px] text-slate-400">TidyFlow · AI agents live</p>
+          <span className="inline-flex items-center gap-1.5 shrink-0 rounded-full border border-teal-500/30 bg-teal-500/10 px-2 py-0.5 text-[10px] font-semibold text-teal-300">
+            <span className={`h-1.5 w-1.5 rounded-full bg-teal-400 ${reducedMotion ? "" : "animate-pulse"}`} />
+            Live
+          </span>
+        </div>
+
+        <div className="relative ai-showcase-body">
+          <div className="ai-showcase-agents p-3 sm:p-4 space-y-2">
+            <p className="text-[10px] font-mono uppercase tracking-widest text-slate-500">Hired agents</p>
+            {SHOWCASE_AGENTS.map((agent, i) => (
+              <div
+                key={agent.name}
+                className={`flex items-center gap-2.5 rounded-xl border px-2.5 py-2 transition-colors ${
+                  i === speaker
+                    ? "border-brand-amber/40 bg-brand-amber/10"
+                    : "border-slate-800 bg-slate-900/50"
+                }`}
+              >
+                <span className="relative inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-800 text-[11px] font-bold text-white">
+                  {agent.initials}
+                  {i === speaker && !reducedMotion ? (
+                    <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-teal-400 shadow-[0_0_8px_rgba(45,212,191,0.9)]" />
+                  ) : null}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-semibold text-white truncate">{agent.name}</p>
+                  <p className="text-[10px] text-slate-500 truncate">{agent.role}</p>
+                </div>
+                <PermBadge state={agent.perm} />
+              </div>
+            ))}
+          </div>
+
+          <div className="p-3 sm:p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold text-white">Morning standup</p>
+              <span className="text-[10px] font-semibold text-teal-300">Spoken briefing</span>
+            </div>
+            <div className="grid grid-cols-3 gap-2">
+              {SHOWCASE_AGENTS.map((agent, i) => (
+                <div
+                  key={agent.name}
+                  className={`rounded-xl border px-2 py-2.5 text-center transition-all ${
+                    i === speaker
+                      ? "border-teal-500/40 bg-teal-500/10 scale-[1.02]"
+                      : "border-slate-800 bg-slate-900/40"
+                  }`}
+                >
+                  <p className="text-xs font-semibold text-white">{agent.name}</p>
+                  <p className="mt-0.5 text-[10px] text-slate-400">{i === speaker ? "Speaking" : "Listening"}</p>
+                </div>
+              ))}
+            </div>
+            <div className="flex items-end justify-center gap-1 h-8" aria-hidden>
+              {[10, 18, 12, 22, 14, 20, 11, 16, 9].map((h, i) => (
+                <span
+                  key={i}
+                  className={`w-1 rounded-full bg-teal-400/85 ${reducedMotion ? "" : "ai-wave-bar"}`}
+                  style={{
+                    height: h,
+                    animationDelay: `${i * 0.08}s`,
+                    opacity: 0.45 + (i % 3) * 0.18,
+                  }}
+                />
+              ))}
+            </div>
+            <p className="min-h-[5.75rem] sm:min-h-[4.75rem] rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-2.5 text-xs leading-relaxed text-slate-300">
+              <strong className="text-teal-300">
+                {active.name} ({active.role}):
+              </strong>{" "}
+              “{typed}
+              {!reducedMotion && typed.length < active.line.length ? (
+                <span className="ml-0.5 inline-block h-3 w-px animate-pulse bg-brand-amber align-middle" />
+              ) : (
+                "”"
+              )}
+            </p>
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
 
 function PermBadge({ state }: { state: PermState }) {
   const styles = {
@@ -194,7 +357,7 @@ export default function AiWorkforcePage() {
                 Hire an AI operations team for your cleaning company
               </h1>
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                Give named AI agents clear roles inside your TidyFlow workspace. Chat in text, jump on a live voice
+                Give named AI agents clear roles in TidyFlow. Chat in text, jump on a live voice
                 call, or run a morning standup—while you control every action with Off, Ask, and Auto permissions.
                 Built on the same{" "}
                 <Link href={LINKS.cleaningCompanySoftware.href} title={LINKS.cleaningCompanySoftware.title} className={INTERNAL_LINK_CLASS}>
@@ -224,82 +387,7 @@ export default function AiWorkforcePage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div
-                className="relative overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-950 shadow-[0_36px_90px_-48px_rgba(0,0,0,0.95)] ring-1 ring-white/10"
-                role="region"
-                aria-label="AI Workforce standup meeting preview"
-              >
-                <div className="flex items-center justify-between gap-3 border-b border-slate-800 bg-slate-900/80 px-4 py-2.5">
-                  <div className="flex items-center gap-1.5" aria-hidden>
-                    <span className="h-2.5 w-2.5 rounded-full bg-slate-600" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-slate-600" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-slate-600" />
-                  </div>
-                  <p className="truncate text-[11px] text-slate-400">TidyFlow · Standup room</p>
-                  <span className="shrink-0 rounded-full border border-teal-500/30 bg-teal-500/10 px-2 py-0.5 text-[10px] font-semibold text-teal-300">
-                    Live captions
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-5">
-                  <div className="sm:col-span-2 border-b sm:border-b-0 sm:border-r border-slate-800 p-4 space-y-2.5">
-                    <p className="text-[10px] font-mono uppercase tracking-widest text-slate-500">Hired agents</p>
-                    {[
-                      { initials: "MO", name: "Maya", role: "Operations", perm: "auto" as PermState, tone: "bg-teal-500/20 text-teal-200" },
-                      { initials: "LJ", name: "Liam", role: "Job manager", perm: "ask" as PermState, tone: "bg-brand-amber/20 text-amber-200" },
-                      { initials: "CF", name: "Claire", role: "Finance", perm: "ask" as PermState, tone: "bg-slate-700 text-slate-200" },
-                      { initials: "NI", name: "Noah", role: "Insight", perm: "off" as PermState, tone: "bg-slate-700 text-slate-200" },
-                    ].map((agent) => (
-                      <div key={agent.name} className="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-900/50 px-2.5 py-2">
-                        <span className={`inline-flex h-8 w-8 items-center justify-center rounded-lg text-[11px] font-bold ${agent.tone}`}>
-                          {agent.initials}
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <p className="text-xs font-semibold text-white truncate">{agent.name}</p>
-                          <p className="text-[10px] text-slate-500 truncate">{agent.role}</p>
-                        </div>
-                        <PermBadge state={agent.perm === "off" ? "off" : agent.perm} />
-                      </div>
-                    ))}
-                  </div>
-                  <div className="sm:col-span-3 p-4 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <p className="text-xs font-semibold text-white">Morning standup</p>
-                      <span className="text-[10px] font-semibold text-teal-300">Spoken briefing</span>
-                    </div>
-                    <div className="grid grid-cols-3 gap-2">
-                      {[
-                        { name: "Maya", state: "Speaking", live: true },
-                        { name: "Liam", state: "Listening", live: false },
-                        { name: "Claire", state: "Ready", live: false },
-                      ].map((tile) => (
-                        <div
-                          key={tile.name}
-                          className={`rounded-xl border px-2 py-3 text-center ${
-                            tile.live ? "border-teal-500/40 bg-teal-500/10" : "border-slate-800 bg-slate-900/40"
-                          }`}
-                        >
-                          <p className="text-xs font-semibold text-white">{tile.name}</p>
-                          <p className="mt-0.5 text-[10px] text-slate-400">{tile.state}</p>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="flex items-end justify-center gap-1 h-8" aria-hidden>
-                      {[10, 18, 12, 22, 14, 20, 11].map((h, i) => (
-                        <span
-                          key={i}
-                          className="w-1 rounded-full bg-teal-400/80"
-                          style={{ height: h, opacity: 0.45 + (i % 3) * 0.18 }}
-                        />
-                      ))}
-                    </div>
-                    <p className="rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-2.5 text-xs leading-relaxed text-slate-300">
-                      <strong className="text-teal-300">Maya (Operations):</strong> “All morning teams clocked in. One
-                      low-supply note was logged at Harbor Office, and two afternoon jobs are queued for your assignment
-                      approval.”
-                    </p>
-                  </div>
-                </div>
-              </div>
+              <AgentShowcase />
             </div>
           </div>
         </section>
@@ -362,7 +450,7 @@ export default function AiWorkforcePage() {
           <div className="max-w-2xl space-y-3">
             <p className="text-[11px] font-mono uppercase tracking-widest text-brand-amber/80">Built-in roles</p>
             <h2 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">
-              Seven operational roles, hired into your workspace
+              Seven operational agents, hired into your team
             </h2>
             <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
               Give each agent a name, a voice, and a clear scope. Every agent works from your company’s real operational
@@ -419,8 +507,8 @@ export default function AiWorkforcePage() {
                 You set the boundaries before an agent takes a step
               </h2>
               <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
-                Every permission inside a role can be set to Off, Ask, or Auto. Agents act strictly inside your company
-                workspace and strictly inside the limits you approve.
+                Every permission inside a role can be set to Off, Ask, or Auto. Agents act only for your company
+                and only inside the limits you approve.
               </p>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -503,7 +591,7 @@ export default function AiWorkforcePage() {
                   ))}
                   {[
                     { action: "Send invoices & issue refunds", sub: "Protected financial control" },
-                    { action: "Payroll, pricing changes & deleting records", sub: "Protected workspace control" },
+                    { action: "Payroll, pricing changes & deleting records", sub: "Protected owner control" },
                   ].map((row) => (
                     <div key={row.action} className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/40 px-3 py-3">
                       <div>
@@ -631,7 +719,7 @@ export default function AiWorkforcePage() {
               </h2>
               <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
                 While you are away, background agents monitor only assigned areas and act only within Auto permissions.
-                Everything needing your judgment waits cleanly in your workspace.
+                Everything needing your judgment waits cleanly for you.
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -702,7 +790,7 @@ export default function AiWorkforcePage() {
               {[
                 { icon: Shield, title: "Off, Ask, and Auto controls", body: "Every action is explicitly configured per role, with high-risk financial and deletion actions locked to the owner." },
                 { icon: Check, title: "Explicit sign-off before sensitive changes", body: "When an action requires confirmation, agents stop and ask instead of pushing changes through quietly." },
-                { icon: Eye, title: "Strict company data isolation", body: "Company data stays inside that company workspace. One company can never view another company’s records." },
+                { icon: Eye, title: "Strict company data isolation", body: "Each agent only sees that company’s records. One company can never view another company’s data." },
                 { icon: Settings, title: "Pause or limit agents anytime", body: "Pause any agent, downgrade Auto to Ask, or switch off background monitoring in one click." },
               ].map((item) => {
                 const Icon = item.icon;
@@ -750,7 +838,7 @@ export default function AiWorkforcePage() {
               </h2>
               <p className="text-sm text-slate-400 leading-relaxed">
                 Standard and Premium companies can name agents, set Off / Ask / Auto, and run standup meetings from the
-                same workspace as{" "}
+                same TidyFlow account as{" "}
                 <Link href={LINKS.features.href} title={LINKS.features.title} className={INTERNAL_LINK_CLASS}>
                   {LINKS.features.anchor}
                 </Link>
@@ -770,25 +858,27 @@ export default function AiWorkforcePage() {
               </div>
               <CtaTrustStrip />
             </div>
-            <div className="lg:col-span-5 space-y-2">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Related</p>
-              {[
-                LINKS.features,
-                LINKS.cleaningCompanySoftware,
-                LINKS.cleaningSchedulingSoftware,
-                LINKS.commercialCleaningSoftware,
-                LINKS.whatsNewAiSetup,
-                LINKS.pricing,
-              ].map((link) => (
-                <Link
-                  key={link.href + link.anchor}
-                  href={link.href}
-                  title={link.title}
-                  className="block rounded-xl border border-slate-800 bg-slate-950/60 px-4 py-3 text-sm font-semibold text-slate-200 hover:border-brand-amber/30 hover:text-white transition-colors"
-                >
-                  {link.anchor}
-                </Link>
-              ))}
+            <div className="lg:col-span-5">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-3">Related</p>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  LINKS.features,
+                  LINKS.cleaningCompanySoftware,
+                  LINKS.cleaningSchedulingSoftware,
+                  LINKS.commercialCleaningSoftware,
+                  LINKS.whatsNewAiSetup,
+                  LINKS.pricing,
+                ].map((link) => (
+                  <Link
+                    key={link.href + link.anchor}
+                    href={link.href}
+                    title={link.title}
+                    className="inline-flex rounded-full border border-slate-700/80 bg-slate-950/50 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-brand-amber/40 hover:text-white transition-colors"
+                  >
+                    {link.anchor}
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
         </section>

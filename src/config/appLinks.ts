@@ -20,9 +20,10 @@ export const SUBSCRIBE_BASE_URL =
 /** Official social profiles */
 export const LINKEDIN_URL = "https://www.linkedin.com/company/tidyflowapp";
 export const FACEBOOK_URL = "https://www.facebook.com/tidyflowapp";
+export const INSTAGRAM_URL = "https://www.instagram.com/tidyflaw/";
 
 /** Organization `sameAs` for schema.org / SEO */
-export const SOCIAL_SAME_AS = [LINKEDIN_URL, FACEBOOK_URL] as const;
+export const SOCIAL_SAME_AS = [LINKEDIN_URL, FACEBOOK_URL, INSTAGRAM_URL] as const;
 
 export type SubscribePlanSlug = "startup" | "standard" | "premium";
 
