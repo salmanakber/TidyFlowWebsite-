@@ -64,6 +64,7 @@ import AppStoreButtons from "./AppStoreButtons";
 import { FeaturePromoImage, PlatformIntroBand } from "./PlatformIntroBand";
 import IntegrationPartners from "./IntegrationPartners";
 import { McpHeroGraphic, RentalIntegrationsGraphic } from "./MarketingGraphics";
+import { IntegrationsHeroGraphic } from "./MarketingHeroMedia";
 import HeroScrollBackdrop from "./HeroScrollBackdrop";
 import { getPlatformIntro } from "../content/platformIntroI18n";
 
@@ -3047,17 +3048,37 @@ function IntegrationsPage({ language }: { language: string }) {
   const mt = (key: string) => getMarketingTranslation(key, language);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16 text-left relative">
-      <div className="text-center max-w-3xl mx-auto space-y-4">
-        <span className="text-[10px] font-mono font-bold text-brand-amber uppercase tracking-widest bg-brand-amber/5 px-3 py-1.5 rounded-full border border-brand-amber/15">
-          {t("integPageBadge")}
-        </span>
-        <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">
-          {t("integPageTitle")}
-        </h1>
-        <p className="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto">{t("integPageSubtitle")}</p>
-      </div>
+    <div className="text-left relative">
+      <section
+        className="integ-hero relative overflow-hidden"
+        style={{
+          minHeight: "min(86vh, 820px)",
+          boxShadow: "0 48px 100px -42px rgba(0,0,0,0.82), 0 18px 40px -28px rgba(245,163,15,0.28)",
+        }}
+      >
+        <IntegrationsHeroGraphic />
+        <div className="relative z-10 mx-auto flex min-h-[min(86vh,820px)] max-w-7xl items-start px-4 pb-16 pt-14 sm:px-6 sm:pt-16 lg:px-8">
+          <div className="mx-auto max-w-3xl space-y-4 text-center">
+            <span className="text-[10px] font-mono font-bold text-brand-amber uppercase tracking-widest bg-brand-amber/10 px-3 py-1.5 rounded-full border border-brand-amber/20">
+              {t("integPageBadge")}
+            </span>
+            <h1
+              className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight"
+              style={{ textShadow: "0 10px 28px rgba(2,6,23,0.72)" }}
+            >
+              {t("integPageTitle")}
+            </h1>
+            <p
+              className="text-slate-100 text-sm sm:text-base max-w-2xl mx-auto"
+              style={{ textShadow: "0 8px 22px rgba(2,6,23,0.7)" }}
+            >
+              {t("integPageSubtitle")}
+            </p>
+          </div>
+        </div>
+      </section>
 
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
       <div className="max-w-5xl mx-auto space-y-4">
         <h2 className="font-display font-bold text-xl sm:text-2xl text-white tracking-tight text-center sm:text-left">
           Connected tools for cleaning operations
@@ -3158,6 +3179,7 @@ function IntegrationsPage({ language }: { language: string }) {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

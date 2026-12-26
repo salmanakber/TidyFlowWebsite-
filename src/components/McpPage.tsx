@@ -13,8 +13,7 @@ import {
   Users,
 } from "lucide-react";
 import { MarketingShell } from "./MarketingSite";
-import CtaTrustStrip from "./CtaTrustStrip";
-import { McpHeroGraphic } from "./MarketingGraphics";
+import { McpHeroBackdrop, McpHeroVideo } from "./MarketingHeroMedia";
 import { SUBSCRIBE_BASE_URL } from "../config/appLinks";
 import { INTERNAL_LINK_CLASS, LINKS } from "../lib/internalLinks";
 
@@ -64,9 +63,10 @@ export default function McpPage() {
     <MarketingShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <article className="text-left">
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-20">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-6 space-y-5">
+        <section className="relative overflow-hidden pb-16 sm:pb-20">
+          <McpHeroBackdrop />
+          <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+            <div className="lg:col-span-5 space-y-5">
               <p className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-brand-amber/25 bg-brand-amber/10 text-brand-amber text-xs font-semibold">
                 <Sparkles size={12} aria-hidden />
                 New: TidyFlow MCP for ChatGPT and Claude
@@ -85,20 +85,20 @@ export default function McpPage() {
                 </a>
                 <Link
                   href="/contact"
-                  className="px-6 py-3.5 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-200 font-semibold rounded-xl text-sm transition-all"
+                  className="px-6 py-3.5 bg-slate-900/80 border border-slate-700 hover:border-slate-600 text-slate-200 font-semibold rounded-xl text-sm transition-all"
                 >
                   Book a demo
                 </Link>
               </div>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-400">
                 Built for owners and managers · Works alongside{" "}
                 <Link href={LINKS.aiWorkforce.href} title={LINKS.aiWorkforce.title} className={INTERNAL_LINK_CLASS}>
                   AI Workforce
                 </Link>
               </p>
             </div>
-            <div className="lg:col-span-6">
-              <McpHeroGraphic />
+            <div className="lg:col-span-7">
+              <McpHeroVideo />
             </div>
           </div>
         </section>
@@ -268,25 +268,69 @@ export default function McpPage() {
         </section>
 
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-          <div className="rounded-3xl border border-slate-800 bg-slate-900/50 px-6 py-10 text-center space-y-5">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
-              Put ChatGPT and Claude to work on real cleaning operations
-            </h2>
-            <p className="mx-auto max-w-2xl text-sm text-slate-400">
-              Start a 14-day trial or book a demo. We will show how MCP fits your jobs, turnovers, and daily follow-up.
-            </p>
-            <div className="flex flex-wrap justify-center gap-3">
-              <a href={SUBSCRIBE_BASE_URL} className="btn-primary px-6 py-3.5 text-sm">
-                Start free trial
-              </a>
-              <Link
-                href="/contact"
-                className="px-6 py-3.5 rounded-xl border border-slate-700 text-sm font-semibold text-slate-200"
-              >
-                Book a demo
-              </Link>
+          <div
+            className="mcp-footer-cta"
+            style={{
+              position: "relative",
+              overflow: "hidden",
+              borderRadius: "2rem",
+              border: "1px solid rgba(255,255,255,0.1)",
+              background: "linear-gradient(135deg, #10182f 0%, #0b1224 48%, #121a38 100%)",
+              boxShadow: "0 40px 90px -48px rgba(245,163,15,0.55)",
+            }}
+          >
+            <div aria-hidden className="mcp-footer-cta__glow-amber" />
+            <div aria-hidden className="mcp-footer-cta__glow-blue" />
+            <div className="relative grid items-center gap-10 lg:grid-cols-12">
+              <div className="space-y-5 lg:col-span-7">
+                <p className="inline-flex items-center gap-2 rounded-full border border-brand-amber/25 bg-brand-amber/10 px-3 py-1.5 text-xs font-semibold text-brand-amber">
+                  <Sparkles size={12} aria-hidden />
+                  ChatGPT and Claude for cleaning companies
+                </p>
+                <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
+                  Put ChatGPT and Claude to work on real cleaning operations
+                </h2>
+                <p className="max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+                  Start a 14-day trial or book a demo. We will show how MCP helps owners see jobs, turnovers, and
+                  daily follow-up from the assistants they already use.
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <a href={SUBSCRIBE_BASE_URL} className="btn-primary px-6 py-3.5 text-sm">
+                    Start free trial
+                    <ArrowRight size={15} />
+                  </a>
+                  <Link
+                    href="/contact"
+                    className="rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-slate-100 transition-colors hover:border-brand-amber/40 hover:bg-white/10"
+                  >
+                    Book a demo
+                  </Link>
+                </div>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2 lg:col-span-5">
+                {[
+                  { title: "14-day free trial", body: "No credit card required to get started." },
+                  { title: "Built for owners", body: "Ask in everyday language. You stay in control." },
+                  { title: "Web + field app", body: "Office and crews keep working in TidyFlow." },
+                  { title: "Cancel anytime", body: "Self-serve plans with no lock-in." },
+                ].map((item) => (
+                  <div
+                    key={item.title}
+                    className="mcp-footer-cta__card"
+                    style={{
+                      borderRadius: "1rem",
+                      border: "1px solid rgba(255,255,255,0.1)",
+                      background: "rgba(2,6,23,0.45)",
+                      padding: "1rem",
+                      boxShadow: "inset 0 1px 0 rgba(255,255,255,0.06)",
+                    }}
+                  >
+                    <p className="text-sm font-semibold text-white">{item.title}</p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{item.body}</p>
+                  </div>
+                ))}
+              </div>
             </div>
-            <CtaTrustStrip />
           </div>
         </section>
       </article>
