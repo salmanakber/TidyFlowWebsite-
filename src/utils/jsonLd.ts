@@ -1,103 +1,209 @@
 import { SITE_URL, OG_IMAGE } from "./seo";
-import { NEW_FEATURE_SLUGS, getFeatureCopy } from "../content/newFeatures";
-import { SEO_LANDING_SLUGS, getSeoLandingBySlug } from "../content/seoLandings/registry";
-import { getSeoLandingCopy } from "../content/seoLandings";
 import { SOCIAL_SAME_AS } from "../config/appLinks";
 
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+export const SOFTWARE_ID = `${SITE_URL}/#software`;
+
+export const SOFTWARE_OPERATING_SYSTEM = "Web, iOS, Android, Windows, macOS";
+
+export const PLAN_PRICING = {
+  startup: { name: "Startup", price: "29" },
+  standard: { name: "Standard", price: "79" },
+  premium: { name: "Premium", price: "149" },
+} as const;
+
+export const AGGREGATE_OFFER_DESCRIPTION =
+  "14-day free trial · Startup $29/month · Standard $79/month · Premium $149/month";
+
+export function schemaLanguage(language: string) {
+  if (language === "cn") return "zh-CN";
+  if (language === "no") return "nb";
+  return language;
+}
+
+export function withSchemaContext<T extends object>(node: T) {
+  return { "@context": "https://schema.org", ...node };
+}
+
+export function organizationRef() {
+  return { "@id": ORGANIZATION_ID };
+}
+
+/** Article/Blog publisher fields plus the canonical Organization @id. */
+export function organizationPublisher() {
+  return {
+    "@type": "Organization",
+    "@id": ORGANIZATION_ID,
+    name: "TidyFlow",
+    url: SITE_URL,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/logo.png`,
+    },
+  };
+}
+
+export function softwareRef() {
+  return { "@id": SOFTWARE_ID };
+}
+
+export function websiteRef() {
+  return { "@id": WEBSITE_ID };
+}
+
+export function aggregateOfferSchema() {
+  return {
+    "@type": "AggregateOffer",
+    lowPrice: PLAN_PRICING.startup.price,
+    highPrice: PLAN_PRICING.premium.price,
+    priceCurrency: "USD",
+    offerCount: 3,
+    description: AGGREGATE_OFFER_DESCRIPTION,
+    url: `${SITE_URL}/pricing`,
+    offers: [
+      {
+        "@type": "Offer",
+        name: PLAN_PRICING.startup.name,
+        price: PLAN_PRICING.startup.price,
+        priceCurrency: "USD",
+        description: "Startup plan, $29/month",
+        url: `${SITE_URL}/pricing`,
+      },
+      {
+        "@type": "Offer",
+        name: PLAN_PRICING.standard.name,
+        price: PLAN_PRICING.standard.price,
+        priceCurrency: "USD",
+        description: "Standard plan, $79/month",
+        url: `${SITE_URL}/pricing`,
+      },
+      {
+        "@type": "Offer",
+        name: PLAN_PRICING.premium.name,
+        price: PLAN_PRICING.premium.price,
+        priceCurrency: "USD",
+        description: "Premium plan, $149/month",
+        url: `${SITE_URL}/pricing`,
+      },
+    ],
+  };
+}
+
+export function organizationSchema() {
+  return {
+    "@type": "Organization",
+    "@id": ORGANIZATION_ID,
+    name: "TidyFlow",
+    legalName: "TidyFlow Operations Ltd",
+    url: SITE_URL,
+    logo: `${SITE_URL}/logo.png`,
+    image: OG_IMAGE,
+    email: "hello@tidyflowapp.com",
+    description:
+      "All-in-one cleaning company software: offline field app, GPS geofencing, Google Sheets sync, QuickBooks and Xero invoices, Google Calendar, branded booking embed, task chat, payroll, and client proof for janitorial teams.",
+    foundingDate: "2024",
+    founder: {
+      "@type": "Person",
+      name: "Salman Akber",
+    },
+    sameAs: [...SOCIAL_SAME_AS],
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      email: "hello@tidyflowapp.com",
+      url: `${SITE_URL}/contact`,
+      availableLanguage: [
+        "English",
+        "Portuguese",
+        "Spanish",
+        "Arabic",
+        "Chinese",
+        "French",
+        "German",
+        "Polish",
+        "Norwegian",
+        "Swedish",
+        "Italian",
+      ],
+    },
+  };
+}
+
+export function websiteSchema() {
+  return {
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    url: SITE_URL,
+    name: "TidyFlow",
+    description:
+      "Cleaning operations software for commercial and residential cleaning companies worldwide.",
+    publisher: organizationRef(),
+    inLanguage: ["en", "pt", "es", "fr", "de", "pl", "nb", "sv", "it", "ar", "zh-CN"],
+    potentialAction: {
+      "@type": "SearchAction",
+      target: `${SITE_URL}/documentation?q={search_term_string}`,
+      "query-input": "required name=search_term_string",
+    },
+  };
+}
+
+export function softwareApplicationSchema(options?: {
+  name?: string;
+  description?: string;
+  url?: string;
+  featureList?: string[];
+  inLanguage?: string;
+}) {
+  const pageUrl = options?.url || SITE_URL;
+  const isCanonical = pageUrl === SITE_URL;
+  return {
+    "@type": "SoftwareApplication",
+    "@id": isCanonical ? SOFTWARE_ID : `${pageUrl}#software`,
+    name: options?.name || "TidyFlow",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: SOFTWARE_OPERATING_SYSTEM,
+    url: pageUrl,
+    ...(options?.description ? { description: options.description } : {}),
+    ...(options?.inLanguage ? { inLanguage: options.inLanguage } : {}),
+    offers: aggregateOfferSchema(),
+    ...(options?.featureList ? { featureList: options.featureList } : {}),
+    screenshot: OG_IMAGE,
+    publisher: organizationRef(),
+    ...(!isCanonical ? { isPartOf: softwareRef() } : {}),
+  };
+}
+
+export function softwareApplicationJsonLd(options?: {
+  name?: string;
+  description?: string;
+  url?: string;
+  featureList?: string[];
+  inLanguage?: string;
+}) {
+  return withSchemaContext(softwareApplicationSchema(options));
+}
+
+export function breadcrumbSchema(items: Array<{ name: string; path: string }>) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.path === "/" ? SITE_URL : `${SITE_URL}${item.path}`,
+    })),
+  };
+}
+
 export function getSiteJsonLdGraph() {
-  const whatsNewList = NEW_FEATURE_SLUGS.map((slug, index) => {
-    const copy = getFeatureCopy(slug, "en");
-    return {
-      "@type": "ListItem",
-      position: index + 1,
-      name: copy.pillShort,
-      url: `${SITE_URL}/whats-new/${slug}`,
-      description: copy.seoDescription,
-    };
-  });
-
-  const solutionsList = SEO_LANDING_SLUGS.map((slug, index) => {
-    const copy = getSeoLandingCopy(slug, "en");
-    const def = getSeoLandingBySlug(slug);
-    return {
-      "@type": "ListItem",
-      position: index + 1,
-      name: copy.navLabel || def?.targetKeyword || slug,
-      url: `${SITE_URL}/${slug}`,
-      description: copy.seoDescription,
-    };
-  });
-
   return {
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${SITE_URL}/#organization`,
-        name: "TidyFlow",
-        url: SITE_URL,
-        logo: `${SITE_URL}/logo.png`,
-        image: OG_IMAGE,
-        email: "hello@tidyflowapp.com",
-        description:
-          "All-in-one cleaning company software: offline field app, GPS geofencing, Google Sheets sync, QuickBooks and Xero invoices, Google Calendar, branded booking embed, task chat, payroll, and client proof for janitorial teams.",
-        foundingDate: "2024",
-        founder: {
-          "@type": "Person",
-          name: "Salman Akber",
-        },
-        sameAs: [...SOCIAL_SAME_AS],
-        contactPoint: {
-          "@type": "ContactPoint",
-          contactType: "sales",
-          email: "hello@tidyflowapp.com",
-          url: `${SITE_URL}/contact`,
-          availableLanguage: [
-            "English",
-            "Portuguese",
-            "Spanish",
-            "Arabic",
-            "Chinese",
-            "French",
-            "German",
-            "Polish",
-            "Norwegian",
-            "Swedish",
-            "Italian",
-          ],
-        },
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${SITE_URL}/#website`,
-        url: SITE_URL,
-        name: "TidyFlow",
-        description:
-          "Cleaning operations software for commercial and residential cleaning companies worldwide.",
-        publisher: { "@id": `${SITE_URL}/#organization` },
-        inLanguage: ["en", "pt", "es", "fr", "de", "pl", "nb", "sv", "it", "ar", "zh-CN"],
-        potentialAction: {
-          "@type": "SearchAction",
-          target: `${SITE_URL}/documentation?q={search_term_string}`,
-          "query-input": "required name=search_term_string",
-        },
-      },
-      {
-        "@type": "SoftwareApplication",
-        "@id": `${SITE_URL}/#software`,
-        name: "TidyFlow",
-        applicationCategory: "BusinessApplication",
-        operatingSystem: "Web, iOS, Android",
-        url: SITE_URL,
-        offers: {
-          "@type": "AggregateOffer",
-          lowPrice: "29",
-          highPrice: "149",
-          priceCurrency: "USD",
-          offerCount: 3,
-          description: "14-day free trial · Startup from $29/month · Standard $79 · Premium $149",
-          url: `${SITE_URL}/pricing`,
-        },
+      organizationSchema(),
+      websiteSchema(),
+      softwareApplicationSchema({
         featureList: [
           "Offline cleaning field app",
           "GPS geofenced on-site verification",
@@ -121,39 +227,11 @@ export function getSiteJsonLdGraph() {
           "SOS lone-worker safety alerts",
           "Branded PDF client reports",
         ],
-        screenshot: OG_IMAGE,
-        publisher: { "@id": `${SITE_URL}/#organization` },
-      },
-      {
-        "@type": "ItemList",
-        "@id": `${SITE_URL}/whats-new#features`,
-        name: "What's New in TidyFlow",
-        url: `${SITE_URL}/whats-new`,
-        numberOfItems: whatsNewList.length,
-        itemListElement: whatsNewList,
-      },
-      {
-        "@type": "ItemList",
-        "@id": `${SITE_URL}/#solutions`,
-        name: "TidyFlow solution pages",
-        url: `${SITE_URL}/cleaning-company-software`,
-        numberOfItems: solutionsList.length,
-        itemListElement: solutionsList,
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${SITE_URL}/#breadcrumb`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-          { "@type": "ListItem", position: 2, name: "Features", item: `${SITE_URL}/features` },
-          { "@type": "ListItem", position: 3, name: "What's New", item: `${SITE_URL}/whats-new` },
-          { "@type": "ListItem", position: 4, name: "Pricing", item: `${SITE_URL}/pricing` },
-          { "@type": "ListItem", position: 5, name: "Integrations", item: `${SITE_URL}/integrations` },
-          { "@type": "ListItem", position: 6, name: "Online booking", item: `${SITE_URL}/online-cleaning-booking` },
-          { "@type": "ListItem", position: 7, name: "Team chat", item: `${SITE_URL}/cleaning-team-chat` },
-          { "@type": "ListItem", position: 8, name: "Documentation", item: `${SITE_URL}/documentation` },
-        ],
-      },
+      }),
     ],
   };
+}
+
+export function compactJsonLd<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value)) as T;
 }

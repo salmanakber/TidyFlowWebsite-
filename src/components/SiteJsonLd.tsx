@@ -1,8 +1,8 @@
-import { getSiteJsonLdGraph } from "@/src/utils/jsonLd";
+import { compactJsonLd, getSiteJsonLdGraph } from "@/src/utils/jsonLd";
 
 /** Server-rendered JSON-LD for crawlers (Organization, WebSite, SoftwareApplication). */
 export default function SiteJsonLd() {
-  const data = getSiteJsonLdGraph();
+  const data = compactJsonLd(getSiteJsonLdGraph());
   return (
     <script
       type="application/ld+json"

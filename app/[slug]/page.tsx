@@ -9,6 +9,14 @@ import {
 import { getSeoLandingCopy } from "@/src/content/seoLandings";
 import { SITE_URL, buildCustomPageMetadata, resolveSeoLanguage } from "@/src/utils/seo";
 import type { SeoLandingSlug } from "@/src/content/seoLandings/types";
+import {
+  breadcrumbSchema,
+  organizationRef,
+  schemaLanguage,
+  softwareApplicationJsonLd,
+  softwareRef,
+  websiteRef,
+} from "@/src/utils/jsonLd";
 
 type LandingRouteProps = {
   params: Promise<{ slug: string }>;
@@ -49,47 +57,31 @@ export default async function SeoLandingRoute({ params, searchParams }: LandingR
   const language = resolveSeoLanguage(lang);
   const copy = getSeoLandingCopy(slug as SeoLandingSlug, language);
   const def = getSeoLandingBySlug(slug)!;
+  const pageUrl = `${SITE_URL}/${slug}`;
+  const inLanguage = schemaLanguage(language);
 
   const breadcrumbItems = def.isPillar
     ? [
-        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: copy.navLabel,
-          item: `${SITE_URL}/${slug}`,
-        },
+        { name: "Home", path: "/" },
+        { name: copy.navLabel, path: `/${slug}` },
       ]
     : [
-        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Cleaning company software",
-          item: `${SITE_URL}/cleaning-company-software`,
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: copy.navLabel,
-          item: `${SITE_URL}/${slug}`,
-        },
+        { name: "Home", path: "/" },
+        { name: "Cleaning company software", path: "/cleaning-company-software" },
+        { name: copy.navLabel, path: `/${slug}` },
       ];
-
-  const breadcrumb = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: breadcrumbItems,
-  };
 
   const webPage = {
     "@context": "https://schema.org",
     "@type": "WebPage",
+    "@id": `${pageUrl}#webpage`,
     name: copy.seoTitle,
     description: copy.seoDescription,
-    url: `${SITE_URL}/${slug}`,
-    inLanguage: language === "cn" ? "zh-CN" : language === "no" ? "nb" : language,
-    isPartOf: { "@type": "WebSite", name: "TidyFlow", url: SITE_URL },
+    url: pageUrl,
+    inLanguage,
+    isPartOf: websiteRef(),
+    about: softwareRef(),
+    publisher: organizationRef(),
   };
 
   const faqSchema = {
@@ -102,38 +94,26 @@ export default async function SeoLandingRoute({ params, searchParams }: LandingR
     })),
   };
 
-  const softwareSchema = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+  const softwareSchema = softwareApplicationJsonLd({
     name: `TidyFlow — ${copy.navLabel}`,
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web, iOS, Android",
     description: copy.seoDescription,
-    url: `${SITE_URL}/${slug}`,
-    inLanguage: language === "cn" ? "zh-CN" : language === "no" ? "nb" : language,
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-      description: "14-day free trial · Plans from $29/month",
-    },
-    isPartOf: { "@type": "SoftwareApplication", name: "TidyFlow", url: SITE_URL },
-  };
-
-  // New scheduling landing: BreadcrumbList + FAQPage only (no Offer / Review schema).
-  const omitSoftwareOffer = slug === "janitorial-scheduling-software";
+    url: pageUrl,
+    inLanguage,
+  });
 
   return (
     <>
       <SeoLandingPage slug={slug as SeoLandingSlug} />
-      {!omitSoftwareOffer && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPage) }} />
-      )}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPage) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema(breadcrumbItems)) }}
+      />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      {!omitSoftwareOffer && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />
-      )}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
+      />
     </>
   );
 }

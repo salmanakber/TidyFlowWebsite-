@@ -49,23 +49,28 @@
         "@graph": [
           {
             "@type": "Organization",
+            "@id": "https://tidyflowapp.com/#organization",
             "name": "TidyFlow",
             "url": "https://tidyflowapp.com",
-            "logo": "https://tidyflowapp.com/favicon.png",
-            "email": "tidyflaw@gmail.com",
+            "logo": "https://tidyflowapp.com/logo.png",
+            "email": "hello@tidyflowapp.com",
             "description": "All-in-one operations platform for cleaning and facilities companies."
           },
           {
             "@type": "SoftwareApplication",
+            "@id": "https://tidyflowapp.com/#software",
             "name": "TidyFlow",
             "applicationCategory": "BusinessApplication",
-            "operatingSystem": "Web, iOS, Android",
+            "operatingSystem": "Web, iOS, Android, Windows, macOS",
             "description": "Schedule, verify, pay, and prove cleaning operations with offline field app and Google Sheets sync.",
+            "publisher": { "@id": "https://tidyflowapp.com/#organization" },
             "offers": {
-              "@type": "Offer",
-              "price": "25",
+              "@type": "AggregateOffer",
+              "lowPrice": "29",
+              "highPrice": "149",
               "priceCurrency": "USD",
-              "description": "14-day free trial · Startup from $25/month"
+              "offerCount": 3,
+              "description": "14-day free trial · Startup $29/month · Standard $79/month · Premium $149/month"
             },
             "featureList": [
               "Offline field app",

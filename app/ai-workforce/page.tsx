@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AiWorkforcePage from "@/src/components/AiWorkforcePage";
+import PageBreadcrumbJsonLd from "@/src/components/PageBreadcrumbJsonLd";
 import { buildCustomPageMetadata, getExtraPageSeo, resolveSeoLanguage } from "@/src/utils/seo";
 
 type PageProps = {
@@ -18,5 +19,15 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
 }
 
 export default function AiWorkforceRoute() {
-  return <AiWorkforcePage />;
+  return (
+    <>
+      <AiWorkforcePage />
+      <PageBreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "AI Workforce", path: "/ai-workforce" },
+        ]}
+      />
+    </>
+  );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import DownloadPage from "@/src/components/DownloadPage";
+import PageBreadcrumbJsonLd from "@/src/components/PageBreadcrumbJsonLd";
 import { buildCustomPageMetadata, getExtraPageSeo, resolveSeoLanguage } from "@/src/utils/seo";
 
 type DownloadProps = {
@@ -18,5 +19,15 @@ export async function generateMetadata({ searchParams }: DownloadProps): Promise
 }
 
 export default function DownloadRoute() {
-  return <DownloadPage />;
+  return (
+    <>
+      <DownloadPage />
+      <PageBreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Download", path: "/download" },
+        ]}
+      />
+    </>
+  );
 }

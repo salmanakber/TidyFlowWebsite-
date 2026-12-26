@@ -180,6 +180,9 @@ export default function Footer({ language }: FooterProps) {
               <Link href="/ai-workforce" className="hover:text-brand-amber transition-colors">
                 AI Workforce
               </Link>
+              <Link href="/mcp" className="hover:text-brand-amber transition-colors">
+                ChatGPT & Claude
+              </Link>
               <Link href="/whats-new" className="hover:text-brand-amber transition-colors">
                 {getT("footerWhatsNew")}
               </Link>

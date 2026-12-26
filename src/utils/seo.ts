@@ -1,4 +1,3 @@
-import { SOCIAL_SAME_AS } from "../config/appLinks";
 import { extraPageSeo, ogImageAlt, seoLocales } from "./seoLocales";
 import type { SeoMeta, SeoPage } from "./seoTypes";
 
@@ -63,7 +62,7 @@ export function getOgImageAlt(language: string): string {
 }
 
 export function getExtraPageSeo(
-  page: "blog" | "careers" | "download" | "ai-workforce",
+  page: "blog" | "careers" | "download" | "ai-workforce" | "mcp",
   language: string
 ): { title: string; description: string; keywords: string } {
   const pack = extraPageSeo[page];
@@ -278,17 +277,6 @@ function removeCanonicalLinks() {
   document.querySelectorAll('link[rel="canonical"]').forEach((n) => n.remove());
 }
 
-function injectJsonLd(id: string, data: object) {
-  let el = document.getElementById(id) as HTMLScriptElement | null;
-  if (!el) {
-    el = document.createElement("script");
-    el.id = id;
-    el.type = "application/ld+json";
-    document.head.appendChild(el);
-  }
-  el.textContent = JSON.stringify(data);
-}
-
 export function applySeoMeta(meta: SeoMeta, language: string): void {
   const resolved = resolveSeoLanguage(language);
   const queryLang = new URLSearchParams(window.location.search).get("lang");
@@ -343,60 +331,4 @@ export function applySeoMeta(meta: SeoMeta, language: string): void {
     });
   }
 
-  injectJsonLd("seo-org", {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "TidyFlow",
-    url: SITE_URL,
-    logo: `${SITE_URL}/favicon.png`,
-    email: "hello@tidyflowapp.com",
-    description: meta.description,
-    sameAs: [...SOCIAL_SAME_AS],
-  });
-
-  injectJsonLd("seo-software", {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "TidyFlow",
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web, iOS, Android",
-    inLanguage: htmlLang,
-    offers: {
-      "@type": "AggregateOffer",
-      lowPrice: "25",
-      highPrice: "149",
-      priceCurrency: "USD",
-      offerCount: 3,
-      description: "14-day free trial · Startup from $29/month · Standard $79 · Premium $149",
-      url: canonicalUrl("/pricing"),
-    },
-    featureList: [
-      "Offline field app",
-      "GPS geofenced time tracking",
-      "Offline GPS location queue",
-      "Google Sheets two-way sync",
-      "QuickBooks Online invoice sync",
-      "Per-task team chat with voice notes",
-      "Company announcements",
-      "AI cleaner assignment",
-      "Revenue AI profit analysis",
-      "Payroll from verified hours",
-      "Client photo proof PDFs",
-      "SOS lone-worker safety",
-    ],
-  });
-
-  injectJsonLd("seo-website", {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "TidyFlow",
-    url: SITE_URL,
-    description: meta.description,
-    inLanguage: ["en"],
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${SITE_URL}/documentation?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
-  });
 }

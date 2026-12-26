@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CareersPage from "@/src/components/CareersPage";
+import PageBreadcrumbJsonLd from "@/src/components/PageBreadcrumbJsonLd";
 import { buildCustomPageMetadata, getExtraPageSeo, resolveSeoLanguage } from "@/src/utils/seo";
 
 type CareersProps = {
@@ -18,5 +19,15 @@ export async function generateMetadata({ searchParams }: CareersProps): Promise<
 }
 
 export default function CareersRoute() {
-  return <CareersPage />;
+  return (
+    <>
+      <CareersPage />
+      <PageBreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Careers", path: "/careers" },
+        ]}
+      />
+    </>
+  );
 }

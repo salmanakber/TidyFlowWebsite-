@@ -38,11 +38,11 @@ export const seoLocales: Record<string, Record<SeoPage, SeoMeta>> = {
       canonicalPath: "/pricing",
     },
     integrations: {
-      title: "Cleaning Software Integrations | Sheets & QuickBooks",
+      title: "Cleaning Software Integrations | Guesty, Airbnb, Gusto",
       description:
-        "Connect Google Sheets two-way sync, QuickBooks Online invoices, and Google Maps geofencing for cleaning companies.",
+        "Connect TidyFlow with Google Sheets, QuickBooks, Guesty, Airbnb, Gusto, vacation rental calendars, Xero, and Maps so jobs, invoices, and payroll stay in sync.",
       keywords:
-        "Google Sheets cleaning software, QuickBooks Online cleaning invoices, cleaning software integrations, Maps geofencing cleaners, janitorial accounting sync",
+        "cleaning software integrations, Guesty cleaning integration, Airbnb turnover cleaning software, Gusto payroll cleaning, vacation rental calendar cleaning, Google Sheets cleaning software, QuickBooks Online cleaning invoices",
       canonicalPath: "/integrations",
     },
     contact: {
@@ -104,11 +104,11 @@ export const seoLocales: Record<string, Record<SeoPage, SeoMeta>> = {
       canonicalPath: "/pricing",
     },
     integrations: {
-      title: "Integrações Limpeza | Sheets e QuickBooks",
+      title: "Integrações de limpeza | Guesty, Airbnb, Gusto",
       description:
-        "Ligue Google Sheets (dois sentidos), faturas QuickBooks Online e geofence no Maps para empresas de limpeza.",
+        "Ligue o TidyFlow ao Google Sheets, QuickBooks, Guesty, Airbnb, Gusto, calendários de aluguer de férias, Xero e Maps para manter trabalhos, faturas e salários alinhados.",
       keywords:
-        "Google Sheets software limpeza, QuickBooks faturas limpeza, integrações software limpeza, geofence Maps faxineiros",
+        "integrações software limpeza, Guesty limpeza, Airbnb turnover limpeza, Gusto folha de pagamento, calendário aluguer férias limpeza, Google Sheets limpeza, QuickBooks faturas limpeza",
       canonicalPath: "/integrations",
     },
     contact: {
@@ -169,11 +169,11 @@ export const seoLocales: Record<string, Record<SeoPage, SeoMeta>> = {
       canonicalPath: "/pricing",
     },
     integrations: {
-      title: "Integraciones Limpieza | Sheets y QuickBooks",
+      title: "Integraciones de limpieza | Guesty, Airbnb, Gusto",
       description:
-        "Conecta Google Sheets bidireccional, facturas QuickBooks Online y geovalla Maps para empresas de limpieza.",
+        "Conecta TidyFlow con Google Sheets, QuickBooks, Guesty, Airbnb, Gusto, calendarios de alquiler vacacional, Xero y Maps para que trabajos, facturas y nóminas sigan alineados.",
       keywords:
-        "Google Sheets software limpieza, QuickBooks facturas limpieza, integraciones software limpieza, geovalla Maps",
+        "integraciones software limpieza, Guesty limpieza, Airbnb turnover limpieza, Gusto nómina limpieza, calendario alquiler vacacional, Google Sheets limpieza, QuickBooks facturas limpieza",
       canonicalPath: "/integrations",
     },
     contact: {
@@ -234,11 +234,11 @@ export const seoLocales: Record<string, Record<SeoPage, SeoMeta>> = {
       canonicalPath: "/pricing",
     },
     integrations: {
-      title: "Intégrations Nettoyage | Sheets et QuickBooks",
+      title: "Intégrations nettoyage | Guesty, Airbnb, Gusto",
       description:
-        "Connectez Google Sheets bidirectionnel, factures QuickBooks Online et géofence Maps pour entreprises de nettoyage.",
+        "Connectez TidyFlow à Google Sheets, QuickBooks, Guesty, Airbnb, Gusto, calendriers de location saisonnière, Xero et Maps pour garder jobs, factures et paie alignés.",
       keywords:
-        "Google Sheets logiciel nettoyage, QuickBooks factures nettoyage, intégrations logiciel nettoyage",
+        "intégrations logiciel nettoyage, Guesty nettoyage, Airbnb rotation nettoyage, Gusto paie nettoyage, calendrier location saisonnière, Google Sheets nettoyage, QuickBooks factures nettoyage",
       canonicalPath: "/integrations",
     },
     contact: {
@@ -299,11 +299,11 @@ export const seoLocales: Record<string, Record<SeoPage, SeoMeta>> = {
       canonicalPath: "/pricing",
     },
     integrations: {
-      title: "Integrationen Reinigung | Sheets und QuickBooks",
+      title: "Integrationen Reinigung | Guesty, Airbnb, Gusto",
       description:
-        "Google Sheets bidirektional, QuickBooks-Online-Rechnungen und Maps-Geofence für Reinigungsunternehmen.",
+        "Verbinden Sie TidyFlow mit Google Sheets, QuickBooks, Guesty, Airbnb, Gusto, Ferienvermietungskalendern, Xero und Maps, damit Jobs, Rechnungen und Löhne zusammenpassen.",
       keywords:
-        "Google Sheets Reinigungssoftware, QuickBooks Rechnungen Reinigung, Integrationen Reinigungssoftware",
+        "Integrationen Reinigungssoftware, Guesty Reinigung, Airbnb Turnover Reinigung, Gusto Lohn Reinigung, Ferienvermietung Kalender, Google Sheets Reinigung, QuickBooks Rechnungen Reinigung",
       canonicalPath: "/integrations",
     },
     contact: {
@@ -364,11 +364,11 @@ export const seoLocales: Record<string, Record<SeoPage, SeoMeta>> = {
       canonicalPath: "/pricing",
     },
     integrations: {
-      title: "Integracje Sprzątanie | Sheets i QuickBooks",
+      title: "Integracje sprzątania | Guesty, Airbnb, Gusto",
       description:
-        "Połącz dwukierunkowy Google Sheets, faktury QuickBooks Online i geofence Maps dla firm sprzątających.",
+        "Połącz TidyFlow z Google Sheets, QuickBooks, Guesty, Airbnb, Gusto, kalendarzami wynajmu wakacyjnego, Xero i Maps, aby zlecenia, faktury i płace pozostały spójne.",
       keywords:
-        "Google Sheets software sprzątanie, QuickBooks faktury sprzątanie, integracje software sprzątanie",
+        "integracje software sprzątanie, Guesty sprzątanie, Airbnb turnover sprzątanie, Gusto płace sprzątanie, kalendarz wynajmu wakacyjnego, Google Sheets sprzątanie, QuickBooks faktury sprzątanie",
       canonicalPath: "/integrations",
     },
     contact: {
@@ -429,11 +429,11 @@ export const seoLocales: Record<string, Record<SeoPage, SeoMeta>> = {
       canonicalPath: "/pricing",
     },
     integrations: {
-      title: "Integrasjoner Rengjøring | Sheets og QuickBooks",
+      title: "Integrasjoner rengjøring | Guesty, Airbnb, Gusto",
       description:
-        "Koble toveis Google Sheets, QuickBooks Online-fakturaer og Maps-geofence for rengjøringsbedrifter.",
+        "Koble TidyFlow til Google Sheets, QuickBooks, Guesty, Airbnb, Gusto, ferieutleiekalendere, Xero og Maps slik at jobber, fakturaer og lønn holder tritt.",
       keywords:
-        "Google Sheets rengjøringsprogramvare, QuickBooks fakturaer rengjøring, integrasjoner rengjøring",
+        "integrasjoner rengjøring, Guesty rengjøring, Airbnb turnover rengjøring, Gusto lønn rengjøring, ferieutleiekalender, Google Sheets rengjøring, QuickBooks fakturaer rengjøring",
       canonicalPath: "/integrations",
     },
     contact: {
@@ -494,11 +494,11 @@ export const seoLocales: Record<string, Record<SeoPage, SeoMeta>> = {
       canonicalPath: "/pricing",
     },
     integrations: {
-      title: "Integrationer Städning | Sheets och QuickBooks",
+      title: "Integrationer städning | Guesty, Airbnb, Gusto",
       description:
-        "Koppla tvåvägs Google Sheets, QuickBooks Online-fakturor och Maps-geofence för städföretag.",
+        "Koppla TidyFlow till Google Sheets, QuickBooks, Guesty, Airbnb, Gusto, semesteruthyrningskalendrar, Xero och Maps så att jobb, fakturor och löner hänger ihop.",
       keywords:
-        "Google Sheets städprogramvara, QuickBooks fakturor städning, integrationer städprogramvara",
+        "integrationer städprogramvara, Guesty städning, Airbnb turnover städning, Gusto lön städning, semesteruthyrningskalender, Google Sheets städning, QuickBooks fakturor städning",
       canonicalPath: "/integrations",
     },
     contact: {
@@ -559,11 +559,11 @@ export const seoLocales: Record<string, Record<SeoPage, SeoMeta>> = {
       canonicalPath: "/pricing",
     },
     integrations: {
-      title: "Integrazioni Pulizie | Sheets e QuickBooks",
+      title: "Integrazioni pulizie | Guesty, Airbnb, Gusto",
       description:
-        "Collega Google Sheets bidirezionale, fatture QuickBooks Online e geofence Maps per imprese di pulizie.",
+        "Collega TidyFlow a Google Sheets, QuickBooks, Guesty, Airbnb, Gusto, calendari di affitti vacanza, Xero e Maps così lavori, fatture e paghe restano allineati.",
       keywords:
-        "Google Sheets software pulizie, QuickBooks fatture pulizie, integrazioni software pulizie",
+        "integrazioni software pulizie, Guesty pulizie, Airbnb turnover pulizie, Gusto paghe pulizie, calendario affitti vacanza, Google Sheets pulizie, QuickBooks fatture pulizie",
       canonicalPath: "/integrations",
     },
     contact: {
@@ -624,11 +624,11 @@ export const seoLocales: Record<string, Record<SeoPage, SeoMeta>> = {
       canonicalPath: "/pricing",
     },
     integrations: {
-      title: "تكاملات التنظيف | Sheets وQuickBooks",
+      title: "تكاملات التنظيف | Guesty وAirbnb وGusto",
       description:
-        "اربط Google Sheets باتجاهين، فواتير QuickBooks Online وسياج Maps الجغرافي لشركات التنظيف.",
+        "اربط TidyFlow مع Google Sheets وQuickBooks وGuesty وAirbnb وGusto وتقويمات الإيجار السياحي وXero وMaps حتى تبقى المهام والفواتير والرواتب متناسقة.",
       keywords:
-        "Google Sheets برنامج تنظيف, QuickBooks فواتير تنظيف, تكاملات برنامج تنظيف",
+        "تكاملات برنامج تنظيف, Guesty تنظيف, Airbnb تنظيف, Gusto رواتب تنظيف, تقويم إيجار سياحي, Google Sheets تنظيف, QuickBooks فواتير تنظيف",
       canonicalPath: "/integrations",
     },
     contact: {
@@ -689,11 +689,11 @@ export const seoLocales: Record<string, Record<SeoPage, SeoMeta>> = {
       canonicalPath: "/pricing",
     },
     integrations: {
-      title: "保洁软件集成 | 表格与 QuickBooks",
+      title: "保洁软件集成 | Guesty、Airbnb、Gusto",
       description:
-        "连接双向 Google 表格、QuickBooks Online 发票以及 Maps 地理围栏。",
+        "将 TidyFlow 连接到 Google 表格、QuickBooks、Guesty、Airbnb、Gusto、度假租赁日历、Xero 和地图，让任务、发票和工资保持同步。",
       keywords:
-        "Google 表格保洁软件, QuickBooks 保洁发票, 保洁软件集成",
+        "保洁软件集成, Guesty 保洁, Airbnb 退房保洁, Gusto 保洁工资, 度假租赁日历, Google 表格保洁, QuickBooks 保洁发票",
       canonicalPath: "/integrations",
     },
     contact: {
@@ -723,7 +723,7 @@ export const seoLocales: Record<string, Record<SeoPage, SeoMeta>> = {
 };
 
 export const extraPageSeo: Record<
-  "blog" | "careers" | "download" | "ai-workforce",
+  "blog" | "careers" | "download" | "ai-workforce" | "mcp",
   Record<string, { title: string; description: string; keywords: string }>
 > = {
   "ai-workforce": {
@@ -792,6 +792,74 @@ export const extraPageSeo: Record<
       title: "保洁公司 AI 运营团队 | TidyFlow",
       description: "在 TidyFlow 中聘用具名 AI 运营助手。支持文字、语音会议，并用 Off、Ask、Auto 控制每项操作。Standard 与 Premium 包含。",
       keywords: "保洁 AI, 运营智能体, TidyFlow AI workforce",
+    },
+  },
+  mcp: {
+    en: {
+      title: "TidyFlow MCP — Run Cleaning Operations from ChatGPT & Claude",
+      description:
+        "Connect ChatGPT and Claude to TidyFlow. Ask about jobs, turnovers, late crews, and billing in plain language, then keep your cleaning company moving.",
+      keywords:
+        "TidyFlow MCP, ChatGPT cleaning software, Claude AI cleaning operations, automate cleaning company with AI, connect ChatGPT to cleaning schedule, cleaning company AI assistant",
+    },
+    pt: {
+      title: "TidyFlow MCP — Operações de limpeza no ChatGPT e Claude",
+      description:
+        "Ligue o ChatGPT e o Claude ao TidyFlow. Pergunte sobre trabalhos, turnovers e faturação em linguagem simples.",
+      keywords: "TidyFlow MCP, ChatGPT limpeza, Claude operações limpeza",
+    },
+    es: {
+      title: "TidyFlow MCP — Opera la limpieza desde ChatGPT y Claude",
+      description:
+        "Conecta ChatGPT y Claude con TidyFlow. Pregunta por trabajos, rotaciones y facturación en lenguaje claro.",
+      keywords: "TidyFlow MCP, ChatGPT limpieza, Claude operaciones limpieza",
+    },
+    fr: {
+      title: "TidyFlow MCP — Pilotez le nettoyage depuis ChatGPT et Claude",
+      description:
+        "Connectez ChatGPT et Claude à TidyFlow. Demandez les jobs, rotations et factures en langage simple.",
+      keywords: "TidyFlow MCP, ChatGPT nettoyage, Claude opérations nettoyage",
+    },
+    de: {
+      title: "TidyFlow MCP — Reinigungseinsätze mit ChatGPT und Claude steuern",
+      description:
+        "Verbinden Sie ChatGPT und Claude mit TidyFlow. Fragen Sie nach Jobs, Turnovers und Abrechnung in klarer Sprache.",
+      keywords: "TidyFlow MCP, ChatGPT Reinigung, Claude Reinigungsbetrieb",
+    },
+    pl: {
+      title: "TidyFlow MCP — Prowadź sprzątanie z ChatGPT i Claude",
+      description:
+        "Połącz ChatGPT i Claude z TidyFlow. Pytaj o zlecenia, turnover i faktury prostym językiem.",
+      keywords: "TidyFlow MCP, ChatGPT sprzątanie, Claude operacje",
+    },
+    no: {
+      title: "TidyFlow MCP — Styr renhold fra ChatGPT og Claude",
+      description:
+        "Koble ChatGPT og Claude til TidyFlow. Spør om jobber, turnovers og fakturering på vanlig språk.",
+      keywords: "TidyFlow MCP, ChatGPT renhold, Claude drift",
+    },
+    sv: {
+      title: "TidyFlow MCP — Styr städningen från ChatGPT och Claude",
+      description:
+        "Koppla ChatGPT och Claude till TidyFlow. Fråga om jobb, turnovers och fakturering på vanlig svenska.",
+      keywords: "TidyFlow MCP, ChatGPT städ, Claude drift",
+    },
+    it: {
+      title: "TidyFlow MCP — Gestisci le pulizie da ChatGPT e Claude",
+      description:
+        "Collega ChatGPT e Claude a TidyFlow. Chiedi di lavori, turnover e fatture in linguaggio semplice.",
+      keywords: "TidyFlow MCP, ChatGPT pulizie, Claude operazioni",
+    },
+    ar: {
+      title: "TidyFlow MCP — إدارة التنظيف عبر ChatGPT وClaude",
+      description:
+        "اربط ChatGPT وClaude مع TidyFlow. اسأل عن المهام والتسليم والفوترة بلغة واضحة.",
+      keywords: "TidyFlow MCP, ChatGPT تنظيف, Claude عمليات",
+    },
+    cn: {
+      title: "TidyFlow MCP — 用 ChatGPT 与 Claude 管理保洁运营",
+      description: "将 ChatGPT 与 Claude 连接到 TidyFlow。用日常语言询问任务、退房保洁与开票进度。",
+      keywords: "TidyFlow MCP, ChatGPT 保洁, Claude 运营",
     },
   },
   download: {

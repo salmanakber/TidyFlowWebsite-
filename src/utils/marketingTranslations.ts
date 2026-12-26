@@ -382,7 +382,7 @@ export const marketingTranslations: Record<string, any> = {
       "Create client invoices in TidyFlow, then sync customers, line items, and totals into QuickBooks Online. OAuth connect, bulk sync, and optional rules on create, send, or mark-paid — so bookkeepers stop re-typing every job.",
     integExtraHubTitle: "In-app Integrations hub",
     integExtraHubDesc:
-      "This page explains what TidyFlow connects to. Inside the product, owners use the Integrations hub to see live Sheets, QuickBooks, Google Calendar, Xero, and Maps status, recent sync activity, and one-tap reconnect when a token expires.",
+      "This page explains what TidyFlow connects to. Inside the product, owners use the Integrations hub to see live Sheets, QuickBooks, Google Calendar, Xero, Maps, Guesty, Airbnb, Gusto, and vacation rental calendar status, recent sync activity, and one-tap reconnect when a connection needs attention.",
     integExtraMapsMore:
       "Smart address autocomplete follows your company country and geocodes new properties (including Sheet imports) so geofence pins match the real site entrance — not a guessed city centroid.",
 

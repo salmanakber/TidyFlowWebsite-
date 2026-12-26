@@ -15,6 +15,7 @@ import {
 import { SUBSCRIBE_BASE_URL } from "@/src/config/appLinks";
 import { SOLUTION_RELATED } from "@/src/lib/internalLinks";
 import { SITE_URL, buildCustomPageMetadata, resolveSeoLanguage } from "@/src/utils/seo";
+import { ORGANIZATION_ID, organizationPublisher } from "@/src/utils/jsonLd";
 import CtaTrustStrip from "@/src/components/CtaTrustStrip";
 
 const HERO_IMG = "/images/best-commercial-cleaning-software-hero.jpg";
@@ -201,18 +202,10 @@ export default async function BestCommercialCleaningSoftwarePage(_props: PagePro
     },
     author: {
       "@type": "Organization",
+      "@id": ORGANIZATION_ID,
       name: "TidyFlow",
-      url: SITE_URL,
     },
-    publisher: {
-      "@type": "Organization",
-      name: "TidyFlow",
-      url: SITE_URL,
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE_URL}/logo.png`,
-      },
-    },
+    publisher: organizationPublisher(),
     image: `${SITE_URL}${HERO_IMG}`,
   };
 

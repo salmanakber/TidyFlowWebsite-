@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { MarketingPageView } from "@/src/components/MarketingSite";
 import { getMarketingTranslation } from "@/src/utils/marketingTranslations";
 import { SITE_URL, buildPageMetadata, resolveSeoLanguage } from "@/src/utils/seo";
+import { schemaLanguage, softwareRef, websiteRef } from "@/src/utils/jsonLd";
 
 type HomeProps = {
   searchParams: Promise<{ lang?: string }>;
@@ -35,9 +36,9 @@ export default async function HomePage({ searchParams }: HomeProps) {
     url: SITE_URL,
     name: homeMeta.title,
     description: homeMeta.description,
-    inLanguage: language === "cn" ? "zh-CN" : language === "no" ? "nb" : language,
-    isPartOf: { "@id": `${SITE_URL}/#website` },
-    about: { "@id": `${SITE_URL}/#software` },
+    inLanguage: schemaLanguage(language),
+    isPartOf: websiteRef(),
+    about: softwareRef(),
   };
 
   return (

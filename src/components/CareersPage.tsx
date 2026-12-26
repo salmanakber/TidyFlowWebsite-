@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Briefcase, Send } from "lucide-react";
 import TurnstileWidget from "./TurnstileWidget";
 import { SITE_URL } from "@/src/utils/seo";
+import { organizationRef, websiteRef } from "@/src/utils/jsonLd";
 import { useSite } from "../context/SiteContext";
 import { getMarketingTranslation } from "../utils/marketingTranslations";
 
@@ -151,12 +152,8 @@ export default function CareersPage() {
     url: `${SITE_URL}/careers`,
     description:
       "Join TidyFlow — remote-first roles in operations, customer success, engineering, and growth.",
-    isPartOf: { "@type": "WebSite", name: "TidyFlow", url: SITE_URL },
-    about: {
-      "@type": "Organization",
-      name: "TidyFlow",
-      url: SITE_URL,
-    },
+    isPartOf: websiteRef(),
+    about: organizationRef(),
     mainEntity: {
       "@type": "ItemList",
       name: "Open roles at TidyFlow",

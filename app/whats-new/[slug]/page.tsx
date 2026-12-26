@@ -9,6 +9,7 @@ import {
 } from "@/src/content/newFeatures";
 import { getFeaturePageExtra } from "@/src/content/featurePageExtra";
 import { SITE_URL, buildCustomPageMetadata, resolveSeoLanguage } from "@/src/utils/seo";
+import { breadcrumbSchema, schemaLanguage, softwareApplicationJsonLd } from "@/src/utils/jsonLd";
 
 type FeaturePageProps = {
   params: Promise<{ slug: string }>;
@@ -51,43 +52,19 @@ export default async function WhatsNewFeatureRoute({ params, searchParams }: Fea
   const language = resolveSeoLanguage(lang);
   const copy = getFeatureCopy(feature.slug, language);
   const extra = getFeaturePageExtra(feature.slug);
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+  const schema = softwareApplicationJsonLd({
     name: `TidyFlow — ${copy.pillShort}`,
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web, iOS, Android",
     description: copy.seoDescription,
     url: `${SITE_URL}/whats-new/${feature.slug}`,
-    inLanguage: language === "cn" ? "zh-CN" : language === "no" ? "nb" : language,
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-      description: "Included with applicable TidyFlow plans · 14-day free trial",
-    },
+    inLanguage: schemaLanguage(language),
     featureList: copy.bullets,
-    isPartOf: {
-      "@type": "SoftwareApplication",
-      name: "TidyFlow",
-      url: SITE_URL,
-    },
-  };
+  });
 
-  const breadcrumb = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "What’s New", item: `${SITE_URL}/whats-new` },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: copy.pillShort,
-        item: `${SITE_URL}/whats-new/${feature.slug}`,
-      },
-    ],
-  };
+  const breadcrumb = breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "What's New", path: "/whats-new" },
+    { name: copy.pillShort, path: `/whats-new/${feature.slug}` },
+  ]);
 
   const faqSchema = {
     "@context": "https://schema.org",

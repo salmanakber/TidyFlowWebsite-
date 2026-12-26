@@ -63,6 +63,7 @@ import { motion, AnimatePresence } from "motion/react";
 import AppStoreButtons from "./AppStoreButtons";
 import { FeaturePromoImage, PlatformIntroBand } from "./PlatformIntroBand";
 import IntegrationPartners from "./IntegrationPartners";
+import { McpHeroGraphic, RentalIntegrationsGraphic } from "./MarketingGraphics";
 import HeroScrollBackdrop from "./HeroScrollBackdrop";
 import { getPlatformIntro } from "../content/platformIntroI18n";
 
@@ -1404,6 +1405,35 @@ function HomePage({
         <WhatsNewHomeStrip language={language} />
       </DeferredMount>
 
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl border border-slate-800 bg-slate-900/40 p-6 sm:p-8 space-y-6">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+            <div className="space-y-3 lg:max-w-2xl">
+              <p className="text-[11px] font-mono uppercase tracking-widest text-brand-amber/80">New for owners</p>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                Ask ChatGPT or Claude to help run today’s cleaning operations
+              </h2>
+              <p className="text-sm text-slate-400 leading-relaxed max-w-2xl">
+                TidyFlow MCP connects the assistants you already use to live jobs, turnovers, and team status.
+                Vacation rental teams can also keep Guesty, Airbnb, Gusto, and booking calendars in the same flow.
+              </p>
+            </div>
+            <div className="flex flex-col gap-3 lg:w-64 shrink-0">
+              <Link href="/mcp" className="btn-primary px-5 py-3 text-sm text-center">
+                See ChatGPT & Claude
+              </Link>
+              <Link
+                href="/integrations"
+                className="px-5 py-3 rounded-xl border border-slate-700 text-center text-sm font-semibold text-slate-200 hover:border-brand-amber/40"
+              >
+                View integrations
+              </Link>
+            </div>
+          </div>
+          <McpHeroGraphic />
+        </div>
+      </section>
+
       {/* SECTION 2: LANDING SHOWCASE - FEATURE STEPS */}
       <section className="space-y-48">
 
@@ -2075,9 +2105,9 @@ function FeaturesPage({ language }: { language: string }) {
     },
     {
       href: "/integrations",
-      keyword: "Sheets and QuickBooks integrations",
+      keyword: "Guesty, Airbnb, Gusto, and Sheets integrations",
       title: "Tools your office already uses",
-      blurb: "Google Sheets two-way sync and QuickBooks invoice export.",
+      blurb: "Connect Sheets, QuickBooks, Guesty, Airbnb, Gusto, and vacation rental calendars.",
     },
   ];
 
@@ -2424,7 +2454,7 @@ function FeaturesPage({ language }: { language: string }) {
               <p className="text-sm text-slate-400">
                 See the full{" "}
                 <Link href="/integrations" className={INTERNAL_LINK_CLASS} title="TidyFlow integrations">
-                  Sheets, QuickBooks, and Maps integrations
+                  Sheets, Guesty, Airbnb, Gusto, and Maps integrations
                 </Link>
                 .
               </p>
@@ -3032,7 +3062,58 @@ function IntegrationsPage({ language }: { language: string }) {
         <h2 className="font-display font-bold text-xl sm:text-2xl text-white tracking-tight text-center sm:text-left">
           Connected tools for cleaning operations
         </h2>
+        <p className="text-sm text-slate-400 max-w-3xl">
+          Keep the office tools you already trust, and add the rental, payroll, and guest-turnover connections
+          vacation cleaning teams need. Every connection is here to save retyping, missed turns, and payday disputes.
+        </p>
         <IntegrationPartners />
+      </div>
+
+      <div className="max-w-5xl mx-auto space-y-6">
+        <div className="space-y-3">
+          <p className="text-[11px] font-mono uppercase tracking-widest text-brand-amber/80">Vacation rentals & payroll</p>
+          <h2 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">
+            Guesty, Airbnb, Gusto, and your rental calendar
+          </h2>
+          <p className="text-sm sm:text-base text-slate-400 leading-relaxed max-w-3xl">
+            Short-stay cleans live and die by timing. TidyFlow helps hosts and cleaning companies keep checkout
+            jobs, next-guest arrivals, and approved hours in one flow — so a same-day turn does not depend on
+            screenshots and group chats.
+          </p>
+        </div>
+        <RentalIntegrationsGraphic />
+        <div className="grid gap-4 md:grid-cols-2">
+          {[
+            {
+              title: "Guesty",
+              body: "When a guest stay is managed in Guesty, the matching turnover clean can be planned with the right property, time window, and proof for the next arrival.",
+            },
+            {
+              title: "Airbnb",
+              body: "Airbnb turnovers need a finished clean before the next guest walks in. TidyFlow keeps that job visible to managers and crews, with checklists and photos attached.",
+            },
+            {
+              title: "Vacation rental calendar",
+              body: "See checkout days, blocked dates, and same-day arrivals on the cleaning calendar your team actually works from.",
+            },
+            {
+              title: "Gusto",
+              body: "After hours are approved, send them toward Gusto payroll so cleaners are paid from verified work, not reconstructed timesheets.",
+            },
+          ].map((item) => (
+            <article key={item.title} className="rounded-2xl border border-slate-800 bg-slate-900/30 p-5 space-y-2">
+              <h3 className="font-display text-lg font-bold text-white">{item.title}</h3>
+              <p className="text-sm leading-relaxed text-slate-400">{item.body}</p>
+            </article>
+          ))}
+        </div>
+        <p className="text-sm text-slate-400">
+          Want to ask about today’s turnovers in ChatGPT or Claude? See{" "}
+          <Link href="/mcp" className={INTERNAL_LINK_CLASS} title="TidyFlow MCP for ChatGPT and Claude">
+            TidyFlow MCP
+          </Link>
+          .
+        </p>
       </div>
 
       <div className="max-w-5xl mx-auto">

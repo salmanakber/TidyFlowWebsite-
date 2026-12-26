@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source "../src/components/MarketingGraphics.tsx";
+@source "../src/components/McpPage.tsx";
 
 @theme {
   /* next/font CSS variables — keep Arabic off the default stack so EN does not download it */

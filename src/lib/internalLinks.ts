@@ -29,6 +29,16 @@ export const LINKS = {
     anchor: "AI workforce for cleaning companies",
     title: "TidyFlow AI Workforce — named operations agents with Off, Ask, and Auto",
   },
+  mcp: {
+    href: "/mcp",
+    anchor: "ChatGPT and Claude for cleaning operations",
+    title: "TidyFlow MCP — run cleaning operations from ChatGPT and Claude",
+  },
+  integrations: {
+    href: "/integrations",
+    anchor: "cleaning software integrations",
+    title: "TidyFlow integrations for Sheets, Guesty, Airbnb, Gusto, and payroll",
+  },
   pricing: {
     href: "/pricing",
     anchor: "pricing",

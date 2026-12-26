@@ -867,6 +867,7 @@ export default function AiWorkforcePage() {
                   LINKS.cleaningSchedulingSoftware,
                   LINKS.commercialCleaningSoftware,
                   LINKS.whatsNewAiSetup,
+                  LINKS.mcp,
                   LINKS.pricing,
                 ].map((link) => (
                   <Link

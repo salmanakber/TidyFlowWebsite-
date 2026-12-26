@@ -5,6 +5,7 @@ import { notFound, redirect } from "next/navigation";
 import { Sparkles } from "lucide-react";
 import { BLOG_SLUG_REDIRECTS, getAllPosts, getPostBySlug } from "@/src/content/blogPosts";
 import { SITE_URL, buildCustomPageMetadata, OG_IMAGE, resolveSeoLanguage } from "@/src/utils/seo";
+import { ORGANIZATION_ID, organizationPublisher } from "@/src/utils/jsonLd";
 import { BlogArticleNav } from "@/src/components/BlogArticleNav";
 import { BlogRichText } from "@/src/components/BlogRichText";
 import { BlogTrialBanner, BlogTrialLink } from "@/src/components/BlogTrialBanner";
@@ -97,17 +98,10 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
     dateModified: post.publishedAt,
     author: {
       "@type": "Organization",
-      name: post.author,
-      url: SITE_URL,
-    },
-    publisher: {
-      "@type": "Organization",
+      "@id": ORGANIZATION_ID,
       name: "TidyFlow",
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE_URL}/logo.png`,
-      },
     },
+    publisher: organizationPublisher(),
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": `${SITE_URL}/blog/${post.slug}`,

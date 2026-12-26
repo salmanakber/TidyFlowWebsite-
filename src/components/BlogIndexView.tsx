@@ -8,6 +8,7 @@ import { useSite } from "../context/SiteContext";
 import { getMarketingTranslation } from "../utils/marketingTranslations";
 import { SUBSCRIBE_BASE_URL } from "../config/appLinks";
 import { SITE_URL } from "../utils/seo";
+import { organizationRef } from "../utils/jsonLd";
 import { BlogTrialBanner, BlogTrialLink } from "./BlogTrialBanner";
 
 const DATE_LOCALES: Record<string, string> = {
@@ -39,12 +40,7 @@ export default function BlogIndexView() {
     description: mt("blogIndexSub"),
     url: `${SITE_URL}/blog`,
     inLanguage: language === "cn" ? "zh-CN" : language === "no" ? "nb" : language,
-    publisher: {
-      "@type": "Organization",
-      name: "TidyFlow",
-      url: SITE_URL,
-      logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` },
-    },
+    publisher: organizationRef(),
     blogPost: posts.map((post) => ({
       "@type": "BlogPosting",
       headline: post.title,
