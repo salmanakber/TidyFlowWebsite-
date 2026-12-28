@@ -79,6 +79,10 @@ const nextConfig: NextConfig = {
         source: "/og-image.png",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, immutable" }],
       },
+      {
+        source: "/favicon.ico",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
+      },
     ];
   },
 };
